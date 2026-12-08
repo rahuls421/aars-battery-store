@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AARS Enterprise — Kolkata Doorstep Battery Store (Amaron & Exide)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up { animation: slideUp 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- ==================== TOP STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+    <div class="max-w-3xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <!-- AARS Enterprise Brand Logo (Royal Blue + Red Swoosh A) -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0F3D99] to-[#1347B8] flex items-center justify-center shadow-sm shrink-0 border border-blue-800/30">
+          <svg viewBox="0 0 64 64" class="w-8 h-8" aria-label="AARS Enterprise Logo">
+            <path d="M32 8 L52 54 L41 54 L36.8 43 L27.2 43 L23 54 L12 54 Z M29.5 34 L34.5 34 L32 25.5 Z" fill="#FFFFFF"/>
+            <path d="M9 36 C21 24, 39 20, 56 22 C41 25, 25 31, 14 41 Z" fill="#E11D2E"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-sm sm:text-base font-black tracking-tight text-[#0F3D99] truncate">AARS ENTERPRISE</h1>
+            <span class="hidden sm:inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">KOLKATA</span>
+          </div>
+          <p class="text-[11px] text-slate-500 font-medium truncate">Amaron &amp; Exide Doorstep Fitment • 153A APC Rd</p>
+        </div>
+      </div>
+
+      <!-- Direct Call & WhatsApp Buttons -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="tel:7003514908"
+           class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition flex items-center gap-1">
+          <span>📞</span><span class="hidden sm:inline">7003514908</span>
+        </a>
+        <a id="navWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-2 rounded-xl bg-[#009944] hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs transition flex items-center gap-1">
+          <span>💬</span><span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO BANNER ==================== -->
+  <section class="bg-gradient-to-br from-[#0B2A6F] via-[#0F3D99] to-[#164EC4] text-white">
+    <div class="max-w-3xl mx-auto px-4 pt-5 pb-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <!-- Hero Copy -->
+        <div class="md:col-span-7 space-y-3">
+          <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-xs border border-white/20 px-2.5 py-1 rounded-full text-[11px] font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Kolkata Doorstep Delivery &amp; Installation (700001–700163)
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black leading-tight tracking-tight">
+            Dead Battery in Kolkata?<br />
+            <span class="text-amber-300">Technician at Your Spot in 60 Mins.</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
+            100% Genuine <strong>Amaron</strong> &amp; <strong>Exide</strong> batteries for Cars, 2-Wheelers &amp; Home Inverters with official GST invoice, digital warranty &amp; instant old-battery exchange.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="text-[11px] font-bold bg-emerald-500/20 border border-emerald-300/30 text-emerald-100 px-2.5 py-1 rounded-lg">⚡ 15% OFF 2-Wheelers</span>
+            <span class="text-[11px] font-bold bg-white/15 border border-white/20 text-white px-2.5 py-1 rounded-lg">🚗 10% OFF Cars &amp; Inverters</span>
+            <span class="text-[11px] font-bold bg-red-500/25 border border-red-300/30 text-red-100 px-2.5 py-1 rounded-lg">📍 Live GPS Dispatch</span>
+          </div>
+        </div>
+
+        <!-- Hero Real-Life Photo Card -->
+        <div class="md:col-span-5">
+          <div class="relative rounded-2xl overflow-hidden border-2 border-white/20 shadow-xl bg-slate-900 aspect-[16/10] md:aspect-[4/3]">
+            <img id="heroWorkshopImg"
+                 src="AARS Enterprise Battery Workshop-4.png"
+                 alt="AARS Enterprise technician installing a car battery in Kolkata"
+                 class="w-full h-full object-cover"
+                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&q=80';}else{this.src='https://placehold.co/800x600/0F3D99/FFFFFF?text=AARS+Enterprise+Kolkata';}" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/20 pointer-events-none"></div>
+
+            <!-- Local Photo Preview Picker -->
+            <label for="localHeroPicker"
+                   class="absolute top-2 right-2 bg-slate-900/80 hover:bg-slate-900 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg border border-white/25 cursor-pointer backdrop-blur-xs transition">
+              📷 Preview My Photo
+            </label>
+            <input id="localHeroPicker" type="file" accept="image/*" class="hidden" onchange="previewLocalHero(event)" />
+
+            <div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[10px] font-bold text-white">
+              <span class="bg-black/55 px-2 py-0.5 rounded-md backdrop-blur-xs">🔧 Trained AARS Fitment Team</span>
+              <span class="bg-[#E11D2E] px-2 py-0.5 rounded-md">GST: 19AJRPS0835P1Z8</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Step Fitment Strip -->
+      <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+        <div class="bg-white/10 border border-white/15 rounded-xl p-2">
+          <div class="text-xs font-extrabold">1. Pick Battery</div>
+          <div class="text-[10px] text-blue-100">Car, Bike or Inverter</div>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-xl p-2">
+          <div class="text-xs font-extrabold">2. Share Live GPS</div>
+          <div class="text-[10px] text-blue-100">+ Small UPI Advance</div>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-xl p-2">
+          <div class="text-xs font-extrabold">3. Doorstep Fitment</div>
+          <div class="text-[10px] text-blue-100">Pay Balance on Spot</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CATALOGUE SECTION ==================== -->
+  <main class="max-w-3xl mx-auto px-3.5 py-5 space-y-4">
+
+    <!-- Category Tabs + Search + Brand Filter + Exchange Toggle -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-3.5 space-y-3">
+      <!-- Category Tabs -->
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
+        <button id="tab4W" type="button" onclick="setCategory('4-Wheeler')"
+                class="py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-slate-900 text-white shadow-sm">
+          🚗 4-Wheeler
+        </button>
+        <button id="tab2W" type="button" onclick="setCategory('2-Wheeler')"
+                class="py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer text-slate-600 hover:text-slate-900">
+          🛵 2-Wheeler
+        </button>
+        <button id="tabInv" type="button" onclick="setCategory('Home Inverter')"
+                class="py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer text-slate-600 hover:text-slate-900">
+          🏠 Inverter
+        </button>
+      </div>
+
+      <!-- Search + Brand Filter -->
+      <div class="flex flex-col sm:flex-row gap-2">
+        <div class="relative flex-1">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+          <input id="searchInput" type="text" oninput="handleSearch(this.value)"
+                 placeholder="Search vehicle (Swift, Activa, Creta, Bolero) or code (40B20L, BTZ5L)..."
+                 class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-[#1347B8] focus:ring-2 focus:ring-blue-100 outline-none text-xs sm:text-sm font-medium" />
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="brandAll" type="button" onclick="setBrandFilter('All')"
+                  class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-slate-900 text-white">
+            All
+          </button>
+          <button id="brandAmaron" type="button" onclick="setBrandFilter('Amaron')"
+                  class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-emerald-50 text-[#009944] border border-emerald-200 hover:bg-emerald-100">
+            Amaron
+          </button>
+          <button id="brandExide" type="button" onclick="setBrandFilter('Exide')"
+                  class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-red-50 text-[#D9232A] border border-red-200 hover:bg-red-100">
+            Exide
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Wheeler Series Sub-Filter Bar -->
+      <div id="seriesFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+      <!-- Old Battery Exchange Toggle Bar (Final rebate only, no per-kg formula) -->
+      <div class="flex items-center justify-between gap-3 bg-emerald-50/80 border border-emerald-200 rounded-xl px-3.5 py-2.5">
+        <div class="min-w-0">
+          <div class="text-xs sm:text-sm font-extrabold text-emerald-900 flex items-center gap-1.5">
+            <span>♻️</span><span>Exchange Old Battery (Same Ah)</span>
+          </div>
+          <p class="text-[11px] text-emerald-700">Instant exchange rebate deducted directly from your final bill.</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+          <input id="exchangeToggle" type="checkbox" checked onchange="toggleExchange(this.checked)" class="sr-only peer" />
+          <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#009944]"></div>
+        </label>
+      </div>
+    </section>
+
+    <!-- Result Count & Category Policy Notice -->
+    <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+      <div class="text-xs sm:text-sm font-extrabold text-slate-800">
+        Showing <span id="resultCount" class="text-[#1347B8]">0</span> models
+      </div>
+      <div id="categoryPolicyBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-[#0F3D99] border border-blue-200">
+        10% OFF MRP • FREE Kolkata Delivery • ₹500 Advance
+      </div>
+    </div>
+
+    <!-- Battery Cards Grid -->
+    <section id="catalogueGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></section>
+
+    <!-- ==================== KOLKATA SERVICES PHOTO SHOWCASE ==================== -->
+    <section class="pt-3 space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <h3 class="text-sm sm:text-base font-black text-slate-900">Why Kolkata Trusts AARS Enterprise</h3>
+        <span class="text-[11px] font-bold text-[#1347B8]">100% Genuine Stock</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- Card 1: Car Fitment -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+          <div class="h-32 bg-slate-200 overflow-hidden">
+            <img src="Service Areas _ RS Battery – Car Battery NCR.jpg"
+                 alt="Car battery doorstep fitment in Kolkata"
+                 class="w-full h-full object-cover"
+                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80';}else{this.src='https://placehold.co/600x400/0F3D99/FFFFFF?text=Car+Battery+Fitment';}" />
+          </div>
+          <div class="p-3">
+            <div class="text-xs font-extrabold text-slate-900">🚗 Car Battery Fitment</div>
+            <p class="text-[11px] text-slate-500 mt-0.5">Free alternator &amp; voltage check with every doorstep car installation.</p>
+          </div>
+        </div>
+        <!-- Card 2: 2-Wheeler Replacement -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+          <div class="h-32 bg-slate-200 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=80"
+                 alt="2-Wheeler bike and scooter battery replacement"
+                 class="w-full h-full object-cover"
+                 onerror="this.src='https://placehold.co/600x400/009944/FFFFFF?text=2-Wheeler+Battery+Service';" />
+          </div>
+          <div class="p-3">
+            <div class="text-xs font-extrabold text-slate-900">🛵 2-Wheeler Express</div>
+            <p class="text-[11px] text-slate-500 mt-0.5">Factory-charged Amaron Pro Rider &amp; Exide Xplore fitted at your doorstep.</p>
+          </div>
+        </div>
+        <!-- Card 3: Home Inverter -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+          <div class="h-32 bg-slate-200 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80"
+                 alt="Home inverter tubular battery installation"
+                 class="w-full h-full object-cover"
+                 onerror="this.src='https://placehold.co/600x400/1E293B/FFFFFF?text=Home+Inverter+Setup';" />
+          </div>
+          <div class="p-3">
+            <div class="text-xs font-extrabold text-slate-900">🏠 Home Inverter Setup</div>
+            <p class="text-[11px] text-slate-500 mt-0.5">Heavy-duty tall tubular batteries delivered &amp; wired safely at home.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BUSINESS FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 rounded-2xl p-4 sm:p-5 mt-4 space-y-3">
+      <div class="flex items-start justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0F3D99] to-[#1347B8] flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 64 64" class="w-7 h-7" aria-hidden="true">
+              <path d="M32 8 L52 54 L41 54 L36.8 43 L27.2 43 L23 54 L12 54 Z M29.5 34 L34.5 34 L32 25.5 Z" fill="#FFFFFF"/>
+              <path d="M9 36 C21 24, 39 20, 56 22 C41 25, 25 31, 14 41 Z" fill="#E11D2E"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-sm font-black text-white">AARS ENTERPRISE</div>
+            <div class="text-[11px] text-slate-400">Authorized Multi-Brand Battery Dealer • Kolkata</div>
+          </div>
+        </div>
+        <div class="text-[11px] font-bold bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-lg text-emerald-400">
+          GSTIN: 19AJRPS0835P1Z8
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs border-t border-slate-800 pt-3">
+        <div>
+          <span class="text-slate-400 font-semibold">Shop Address:</span><br />
+          <span class="text-white font-medium">153A, Acharya Prafulla Chandra Road, Kolkata – 700006</span>
+        </div>
+        <div>
+          <span class="text-slate-400 font-semibold">Helpline / WhatsApp / UPI:</span><br />
+          <a href="tel:7003514908" class="text-amber-300 font-bold hover:underline">+91 70035 14908</a>
+          <span class="text-slate-400"> • Kolkata Pincodes 700001–700163</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== CHECKOUT SLIDE-UP DRAWER ==================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-950/65 backdrop-blur-xs" onclick="closeCheckout()"></div>
+    <div class="relative z-10 flex items-end sm:items-center justify-center min-h-full p-0 sm:p-4">
+      <div class="animate-slide-up bg-white w-full max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+
+        <!-- Drawer Header -->
+        <div class="px-5 py-3.5 bg-gradient-to-r from-[#0F3D99] to-[#1347B8] text-white flex items-center justify-between shrink-0">
+          <div>
+            <h3 class="text-sm sm:text-base font-black">Complete Doorstep Order</h3>
+            <p class="text-[11px] text-blue-100">AARS Enterprise • Kolkata Express Dispatch</p>
+          </div>
+          <button type="button" onclick="closeCheckout()"
+                  class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <!-- Drawer Body (Scrollable) -->
+        <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+
+          <!-- Selected Battery Price Breakdown -->
+          <div id="checkoutSummaryCard" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2"></div>
+
+          <!-- Customer Details -->
+          <div class="space-y-3">
+            <div class="text-xs font-black uppercase tracking-wider text-slate-500">1. Customer &amp; Vehicle Details</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Full Name *</label>
+                <input id="custName" type="text" oninput="validateCheckout()" placeholder="Your name"
+                       class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:border-[#1347B8] outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">10-Digit Mobile Number *</label>
+                <input id="custPhone" type="tel" maxlength="10" oninput="validateCheckout()" placeholder="98300XXXXX"
+                       class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:border-[#1347B8] outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label id="vehicleLabel" class="block text-[11px] font-bold text-slate-700 mb-1">Vehicle Model &amp; Fuel *</label>
+                <input id="custVehicle" type="text" oninput="validateCheckout()" placeholder="e.g., 2021 Maruti Swift Petrol"
+                       class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:border-[#1347B8] outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Kolkata Pincode (700001–700163) *</label>
+                <input id="custPincode" type="text" maxlength="6" oninput="validateCheckout()" placeholder="e.g., 700006"
+                       class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:border-[#1347B8] outline-none" />
+                <div id="pincodeStatus" class="text-[11px] font-semibold mt-1"></div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Full Address &amp; Landmark *</label>
+              <textarea id="custAddress" rows="2" oninput="validateCheckout()"
+                        placeholder="Flat/House No., Street, Area & nearby landmark..."
+                        class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:border-[#1347B8] outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Installation Time Slot</label>
+              <select id="custSlot" onchange="state.selectedSlot = this.value; validateCheckout();"
+                      class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:border-[#1347B8] outline-none">
+                <option value="🚨 Emergency — ASAP (45–60 mins)">🚨 Emergency — ASAP (45–60 mins)</option>
+                <option value="Today — Morning (9 AM – 12 PM)">Today — Morning (9 AM – 12 PM)</option>
+                <option value="Today — Afternoon (12 PM – 4 PM)">Today — Afternoon (12 PM – 4 PM)</option>
+                <option value="Today — Evening (4 PM – 8 PM)">Today — Evening (4 PM – 8 PM)</option>
+                <option value="Tomorrow — Morning (9 AM – 12 PM)">Tomorrow — Morning (9 AM – 12 PM)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Mandatory GPS Coordinate Capture -->
+          <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-black text-[#0F3D99]">2. Mandatory Vehicle GPS Location *</div>
+                <p class="text-[11px] text-slate-600">Required so our rider reaches your exact parked vehicle without delay.</p>
+              </div>
+              <span id="gpsBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 shrink-0">REQUIRED</span>
+            </div>
+
+            <button id="gpsCaptureBtn" type="button" onclick="captureGPS()"
+                    class="w-full py-2.5 px-3 rounded-xl bg-[#1347B8] hover:bg-[#0F3D99] text-white text-xs font-extrabold transition flex items-center justify-center gap-2 cursor-pointer shadow-xs">
+              <span>📍</span><span id="gpsBtnText">Share My Live GPS Coordinates</span>
+            </button>
+
+            <div id="gpsStatusBox" class="hidden text-[11px] rounded-xl p-2.5 font-semibold"></div>
+
+            <!-- Manual Coordinate / Maps Link Fallback -->
+            <div id="gpsManualFallback" class="hidden space-y-1.5 pt-1 border-t border-blue-200">
+              <label class="block text-[11px] font-bold text-slate-700">GPS blocked by preview/browser? Paste Coordinates or Google Maps Pin Link *</label>
+              <input id="manualGpsInput" type="text" oninput="handleManualGps(this.value)"
+                     placeholder="e.g., 22.5726, 88.3639 or https://maps.app.goo.gl/..."
+                     class="w-full px-3 py-2 rounded-xl border border-blue-300 bg-white text-xs focus:border-[#1347B8] outline-none" />
+            </div>
+          </div>
+
+          <!-- Compulsory UPI Advance Payment Section -->
+          <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-black text-amber-950">3. Compulsory Booking Advance (Adjusted in Final Bill) *</div>
+                <p id="advanceNoteText" class="text-[11px] text-amber-800">Pay nominal advance via UPI to confirm immediate rider dispatch.</p>
+              </div>
+              <span id="advanceAmountPill" class="text-sm font-black px-2.5 py-1 rounded-xl bg-amber-500 text-white shrink-0">₹500</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-white rounded-xl p-3 border border-amber-200">
+              <div class="sm:col-span-5 flex flex-col items-center">
+                <div class="w-36 h-36 rounded-xl border border-slate-200 bg-white p-1.5 flex items-center justify-center overflow-hidden shadow-xs">
+                  <img id="upiQrImg" src="" alt="AARS Enterprise UPI Payment QR Code"
+                       class="w-full h-full object-contain" />
+                </div>
+                <span class="text-[10px] font-bold text-slate-500 mt-1">Scan via GPay / PhonePe / Paytm</span>
+              </div>
+              <div class="sm:col-span-7 space-y-2 text-xs">
+                <div class="bg-slate-50 border border-slate-200 rounded-lg p-2">
+                  <div class="text-[10px] text-slate-500 font-semibold">UPI Number / Merchant</div>
+                  <div class="font-black text-slate-900">7003514908 • AARS Enterprise</div>
+                </div>
+                <a id="upiDeepLink" href="#"
+                   class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                  <span>💳</span><span id="upiPayBtnLabel">Pay ₹500 via UPI App</span>
+                </a>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Enter UPI UTR / Transaction Ref No. *</label>
+                  <input id="custUtr" type="text" oninput="validateCheckout()"
+                         placeholder="Last 6–12 digits of UPI Ref / UTR"
+                         class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:border-amber-600 outline-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Missing Requirements Checklist -->
+          <div id="missingBox" class="bg-red-50 border border-red-200 rounded-xl p-3 text-xs text-red-800 space-y-1">
+            <div class="font-extrabold">Complete these required items to unlock WhatsApp Order:</div>
+            <ul id="missingList" class="list-disc pl-4 space-y-0.5 text-[11px] font-medium"></ul>
+          </div>
+
+          <!-- Dispatch Buttons -->
+          <div class="space-y-2 pt-1">
+            <a id="whatsappOrderBtn" href="#" target="_blank" rel="noopener noreferrer"
+               onclick="return handleOrderClick(event)"
+               class="w-full py-3.5 px-4 rounded-2xl bg-slate-300 text-slate-500 pointer-events-none text-sm font-black flex items-center justify-center gap-2 transition shadow-sm">
+              <span>📲</span><span>Confirm &amp; Send Order on WhatsApp</span>
+            </a>
+            <button id="copyOrderBtn" type="button" onclick="copyOrderMessage()"
+                    class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
+              📋 Copy Order Message (Manual WhatsApp Backup)
+            </button>
+            <div id="copyFeedback" class="hidden text-center text-xs font-bold text-emerald-700"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. BUSINESS CONFIG & CATEGORY RULES
+    // =========================================================================
+    const BUSINESS = {
+      name: "AARS Enterprise",
+      address: "153A, Acharya Prafulla Chandra Road, Kolkata 700006",
+      phone: "7003514908",
+      whatsappPhone: "917003514908",
+      gstNo: "19AJRPS0835P1Z8",
+      upiId: "7003514908@upi",
+    };
+
+    const CATEGORY_RULES = {
+      "4-Wheeler": { discountPct: 10, deliveryFee: 0, advance: 500, vehiclePlaceholder: "e.g., 2021 Maruti Swift Petrol / Creta Diesel" },
+      "2-Wheeler": { discountPct: 15, deliveryFee: 100, advance: 200, vehiclePlaceholder: "e.g., Honda Activa 6G / Royal Enfield Classic 350" },
+      "Home Inverter": { discountPct: 10, deliveryFee: 0, advance: 2000, vehiclePlaceholder: "e.g., Luminous 900VA / Microtek 1100VA Home Inverter" },
+    };
+
+    const INSTALLATION_SLOTS = [
+      "🚨 Emergency — ASAP (45–60 mins)",
+      "Today — Morning (9 AM – 12 PM)",
+      "Today — Afternoon (12 PM – 4 PM)",
+      "Today — Evening (4 PM – 8 PM)",
+      "Tomorrow — Morning (9 AM – 12 PM)",
+    ];
+
+    // =========================================================================
+    // 2. COMPLETE BATTERY CATALOGUE (14 Amaron 2W + 108 Amaron Auto + Exide + Inverter)
+    //    Rebates are pre-calculated internally (35Ah = ₹800, scaled by capacity)
+    // =========================================================================
+    const CATALOGUE = [
+      // ---------------- 2-WHEELERS: ALL 14 AMARON 2W MRPs (w.e.f. 18.10.26) + EXIDE ----------------
+      { id: "ABR-PR-12APBTX25", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTX25", ah: "2.5 Ah", mrp: 1202, rebate: 80, warranty: "48M (24F+24P)", fits: "Kick-Start Bikes: Bajaj CT100, Platina KS, Hero Splendor KS, Passion KS, Honda Shine KS, TVS Star City KS" },
+      { id: "ABR-PR-APBTZ4L", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ4L", ah: "3-4 Ah", mrp: 1361, rebate: 100, warranty: "48M (24F+24P)", fits: "Honda Activa (3G/4G/5G/6G), Dio, Aviator, Shine ES, Hero Splendor+ ES, HF Deluxe, Suzuki Access 125 BS6, TVS Jupiter" },
+      { id: "AAM-BA-APBTZ4A", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ4A", ah: "4 Ah", mrp: 1361, rebate: 100, warranty: "48M (24F+24P)", fits: "Honda Activa, Dio, Hero Splendor+, Passion Pro, TVS Scooty/Jupiter (4Ah VRLA)" },
+      { id: "ABR-PR-HMATZ4L", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider HMATZ4L", ah: "4 Ah", mrp: 1414, rebate: 100, warranty: "48M (24F+24P)", fits: "Hero & Honda Scooters/Motorcycles (4Ah VRLA Fitment)" },
+      { id: "AAM-PB-AP48KTZ4L", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider AP48KTZ4L", ah: "4 Ah", mrp: 1309, rebate: 100, warranty: "48M (24F+24P)", fits: "Commuter 100–125cc ES Bikes & Scooters (4Ah)" },
+      { id: "ABR-PR-APBTZ5L", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ5L", ah: "4-5 Ah", mrp: 1622, rebate: 100, warranty: "48M (24F+24P)", fits: "Honda Activa 125 BS6, Grazia, Bajaj Pulsar 125/150, Discover ES, Platina ES, Hero Maestro/Destini, TVS Ntorq/Jupiter BS6, Yamaha FZ/MT-15/R15 V3" },
+      { id: "ABR-PR-HMATZ5L", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider HMATZ5L", ah: "5 Ah", mrp: 1676, rebate: 100, warranty: "48M (24F+24P)", fits: "Hero/Honda 125cc–160cc ES Scooters & Bikes (5Ah VRLA)" },
+      { id: "ABR-PR-12APBTX50", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTX50", ah: "5 Ah", mrp: 1705, rebate: 100, warranty: "48M (24F+24P)", fits: "TVS Apache, Jupiter BS4, Scooty Pep+, Yamaha RayZR/Fascino, Suzuki Access BS4, Vespa ES, Royal Enfield KS" },
+      { id: "AAM-BA-0A48ATZ6L", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider ATZ6L", ah: "6 Ah", mrp: 1647, rebate: 100, warranty: "48M (24F+24P)", fits: "150cc–160cc Motorcycles & Premium Scooters (6Ah)" },
+      { id: "ABR-PR-12APBTX7R", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTX7R", ah: "7 Ah", mrp: 1792, rebate: 150, warranty: "48M (24F+24P)", fits: "Yamaha FZ25, Fazer 25, YZF-R3, Mahindra Rodeo/Duro" },
+      { id: "ABR-PR-APBTZ7L", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ7L", ah: "6-7 Ah", mrp: 2117, rebate: 150, warranty: "48M (24F+24P)", fits: "Hero Karizma/Xpulse/Xtreme, Honda CBR 150/250R, Suzuki Gixxer 250, TVS Apache RTR 160/180/200, Yamaha FZ25 BS6" },
+      { id: "ABR-PR-12APBTX90", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTX90", ah: "9 Ah", mrp: 2525, rebate: 200, warranty: "48M (24F+24P)", fits: "TVS Apache RTR 160/200/310, Suzuki GS150R, Kinetic Nova/Blaze" },
+      { id: "ABR-PR-APBTZ9R", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ9R", ah: "8-9 Ah", mrp: 2536, rebate: 200, warranty: "48M (24F+24P)", fits: "Royal Enfield Classic 350/Bullet 350/Himalayan, Bajaj Pulsar 180/200NS/220F/Dominar 250/400, Avenger 220, KTM Duke/RC 200/390, Jawa, Benelli" },
+      { id: "AAM-BA-A48ATZ14R", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider ATZ14R", ah: "14 Ah", mrp: 3633, rebate: 300, warranty: "48M (24F+24P)", fits: "Royal Enfield Interceptor 650, Continental GT 650, Superbikes & 500cc+ Cruisers" },
+      { id: "EX-XLTZ4", brand: "Exide", series: "Xplore", category: "2-Wheeler", model: "Exide Xplore XLTZ4", ah: "4 Ah", mrp: 1380, rebate: 100, warranty: "48M (24F+24P)", fits: "Honda Activa, Dio, Shine, Hero Splendor+, TVS Jupiter" },
+      { id: "EX-XLTZ9", brand: "Exide", series: "Xplore", category: "2-Wheeler", model: "Exide Xplore XLTZ9", ah: "9 Ah", mrp: 2550, rebate: 200, warranty: "48M (24F+24P)", fits: "Royal Enfield Classic 350, Bajaj Pulsar 180/220F, Dominar" },
+
+      // ---------------- 4-WHEELERS: ALL 108 AMARON AUTO MRPs (w.e.f. 18.10.26) + EXIDE ----------------
+      // --- AMARON PRO (6 Models) ---
+      { id: "AAM-PR-00050B20L", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 50B20L", ah: "35 Ah", mrp: 6438, rebate: 800, warranty: "66M (36F+30P)", fits: "Maruti Swift, Dzire, Baleno, WagonR, Alto, Ertiga, Brezza (P), Honda City, Amaze, Jazz (P), Toyota Innova/Glanza (P)" },
+      { id: "AAM-PR-00050B20R", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 50B20R", ah: "35 Ah", mrp: 6438, rebate: 800, warranty: "66M (36F+30P)", fits: "Hyundai Santro/Xing (P), Maruti Omni, Alto K10, Tata Altroz, Indica, Nano (P)" },
+      { id: "AAM-PR-0055B24LS", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 55B24LS", ah: "45 Ah", mrp: 9765, rebate: 1050, warranty: "66M (36F+30P)", fits: "Honda City (D), Amaze (D), Jazz (D), Civic, Accord, CR-V, WR-V (D), Toyota Yaris AT" },
+      { id: "AAM-PR-574102069", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN74", ah: "74 Ah", mrp: 14350, rebate: 1650, warranty: "66M (36F+30P)", fits: "Tata Harrier, Jeep Compass, Ford Endeavour (2018+ D), Skoda Superb/Octavia/Kodiaq, Audi A4/A6/Q3, BMW 3/5 Series" },
+      { id: "AAM-PR-600109087", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN100", ah: "100 Ah", mrp: 24019, rebate: 2100, warranty: "66M (36F+30P)", fits: "Mercedes-Benz C/E/S-Class, BMW X3/X5/X7, Audi Q5/Q7, Jaguar XF/XE/F-Pace, Volvo XC60, Porsche Cayenne" },
+      { id: "AAM-PR-0BH80D31L", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO BH80D31L", ah: "80 Ah", mrp: 20805, rebate: 1850, warranty: "66M (36F+30P)", fits: "Premium SUVs & Heavy Diesel Passenger Vehicles (D31L)" },
+
+      // --- AMARON FLO (21 Models) ---
+      { id: "AAM-FL-00040B20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 40B20L", ah: "35 Ah", mrp: 5486, rebate: 800, warranty: "55M (30F+25P)", fits: "Maruti Swift, Baleno, WagonR, Alto, Celerio, Eeco, Ciaz, Ertiga (P), Honda City, Amaze, Jazz (P)" },
+      { id: "AAM-FL-00040B20R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 40B20R", ah: "35 Ah", mrp: 5486, rebate: 800, warranty: "55M (30F+25P)", fits: "Hyundai Santro (P), Maruti Omni, Alto K10, Tata Indica, Nano (P)" },
+      { id: "AAM-FL-00042B20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 42B20L", ah: "35 Ah", mrp: 5843, rebate: 800, warranty: "55M (30F+25P)", fits: "Maruti Swift, Dzire, Baleno, WagonR, Brezza (P), Honda City, Amaze, WR-V (P), Toyota Etios, Glanza, Innova (P), Renault Triber" },
+      { id: "AAM-FL-00042B20R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 42B20R", ah: "35 Ah", mrp: 5843, rebate: 800, warranty: "55M (30F+25P)", fits: "Hyundai Santro (pre-2015 P), Maruti Omni, Alto K10, Swift (pre-2012 P), Tata Altroz, Indica, Nano (P)" },
+      { id: "AAM-FL-0BH40B20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO BH40B20L", ah: "40 Ah", mrp: 6237, rebate: 950, warranty: "55M (30F+25P)", fits: "Hyundai i10, Grand i10, Grand i10 NIOS, Aura, Xcent, Elite i20, Verna (2017+ P), Santro (2018+ P/CNG), Venue (P), Renault Kwid" },
+      { id: "AAM-FL-0BH45D20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO BH45D20L", ah: "45 Ah", mrp: 8186, rebate: 1050, warranty: "55M (30F+25P)", fits: "Hyundai Creta (P), i20 (2008-14 P), Fluidic Verna (P), Grand i10 (D), Xcent (D)" },
+      { id: "AAM-FL-0BH90D23L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO BH90D23L", ah: "70 Ah", mrp: 8931, rebate: 1650, warranty: "55M (30F+25P)", fits: "Hyundai Creta (D), Elite i20 (D), Verna (D), Elantra (D), Tucson (D), Toyota Corolla Altis (D)" },
+      { id: "AAM-FL-545106036", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN45 (545106036)", ah: "45 Ah", mrp: 7621, rebate: 1050, warranty: "55M (30F+25P)", fits: "VW Polo (P), Ameo (P), Vento (P), Ford Figo, Fiesta, EcoSport (pre-2016), Fiat Punto/Linea (P)" },
+      { id: "AAM-FL-555112054", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN55 (555112054)", ah: "55 Ah", mrp: 9560, rebate: 1200, warranty: "55M (30F+25P)", fits: "Tata Nexon (D), Ford EcoSport (2017+ D), Figo Aspire/Freestyle (D)" },
+      { id: "AAM-FL-566112060", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN66 (566112060)", ah: "66 Ah", mrp: 9770, rebate: 1450, warranty: "55M (30F+25P)", fits: "Kia Seltos (D), Hyundai Venue (D), Mahindra XUV300 (P/D), VW Polo/Vento (D), Skoda Rapid/Octavia (P), Renault Duster (P)" },
+      { id: "AAM-FL-00080D23L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 80D23L", ah: "55 Ah", mrp: 8490, rebate: 1200, warranty: "55M (30F+25P)", fits: "Toyota Etios (D), Etios Liva (D), Camry (P), Corolla 1.4L (D), MG Hector" },
+      { id: "AAM-FL-550113042", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN50 (550113042)", ah: "50 Ah", mrp: 8395, rebate: 1200, warranty: "55M (30F+25P)", fits: "Tata Tiago (P), Tigor (P)" },
+      { id: "AAM-FL-550114042", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN50 (550114042)", ah: "50 Ah", mrp: 8395, rebate: 1200, warranty: "55M (30F+25P)", fits: "Maruti Swift/Dzire/Baleno/Brezza/Ertiga/Ciaz (2015+ D), Kia Seltos (P), Sonet, Hyundai NIOS (D), Aura (D), Renault Duster 110PS (D)" },
+      { id: "AAM-FL-555111054", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN55 (555111054)", ah: "55 Ah", mrp: 9560, rebate: 1200, warranty: "55M (30F+25P)", fits: "Tata Tiago (D), Tigor (D), Zest (D), Bolt (D), Indica Vista (D), Platinum Etios (D)" },
+      { id: "AAM-FL-565106590", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN65 (565106590)", ah: "65 Ah", mrp: 9837, rebate: 1450, warranty: "55M (30F+25P)", fits: "Toyota Innova Crysta (D), Fortuner (2017+ D), Maruti Swift/Dzire/Ertiga (pre-2014 D)" },
+      { id: "AAM-FL-580112073", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN80 (580112073)", ah: "80 Ah", mrp: 14603, rebate: 1850, warranty: "55M (30F+25P)", fits: "BMW X1/X4, Mercedes A-Class, Toyota Fortuner (P AT), Chevrolet Cruze/Captiva (D), Volvo XC60" },
+      { id: "AMS-FL-00040B20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 40B20L (AMS)", ah: "35 Ah", mrp: 5486, rebate: 800, warranty: "55M (30F+25P)", fits: "Maruti Suzuki Petrol/CNG Cars (Swift, Baleno, WagonR, Alto, Celerio, Ertiga)" },
+      { id: "AMS-FL-00042B20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 42B20L (AMS)", ah: "35 Ah", mrp: 5843, rebate: 800, warranty: "55M (30F+25P)", fits: "Maruti Suzuki & Honda Petrol Hatchbacks/Sedans (B20L)" },
+      { id: "AMS-FL-00042B20R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 42B20R (AMS)", ah: "35 Ah", mrp: 5843, rebate: 800, warranty: "55M (30F+25P)", fits: "Maruti Omni, Alto K10, Hyundai Santro, Tata Altroz (B20R)" },
+      { id: "AMS-FL-550114042", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN50 (AMS)", ah: "50 Ah", mrp: 8395, rebate: 1200, warranty: "55M (30F+25P)", fits: "Maruti Diesel Cars (2015+), Kia Seltos/Sonet, Hyundai Diesel (DIN50)" },
+      { id: "AMS-FL-565106590", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN65 (AMS)", ah: "65 Ah", mrp: 9837, rebate: 1450, warranty: "55M (30F+25P)", fits: "Maruti Diesel (pre-2014), Toyota Innova Crysta/Fortuner (DIN65)" },
+
+      // --- AMARON GO (17 Models) ---
+      { id: "AAM-GO-00034B20L", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 34B20L", ah: "32-35 Ah", mrp: 4972, rebate: 800, warranty: "44M (24F+20P)", fits: "Maruti Alto 800, Alto K10, WagonR, Celerio (P/CNG)" },
+      { id: "AAM-GO-00034B20R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 34B20R", ah: "32-35 Ah", mrp: 4972, rebate: 800, warranty: "44M (24F+20P)", fits: "Maruti 800 (Non-AC), Alto K10 (P), WagonR Stingray, Ritz (P)" },
+      { id: "AAM-GO-00038B20L", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 38B20L", ah: "35 Ah", mrp: 5267, rebate: 800, warranty: "44M (24F+20P)", fits: "Maruti Alto, WagonR, Swift, Baleno, Celerio, Dzire (P), Honda City, Amaze, Brio (P), Toyota Etios (P)" },
+      { id: "AAM-GO-00038B20R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 38B20R", ah: "35 Ah", mrp: 5267, rebate: 800, warranty: "44M (24F+20P)", fits: "Hyundai Santro (P), Maruti Omni, Esteem, Swift (pre-2012 P), Tata Indica, Nano, Altroz (P)" },
+      { id: "AAMGO--MV038B20L", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO MV38B20L", ah: "35 Ah", mrp: 5267, rebate: 800, warranty: "44M (24F+20P)", fits: "Maruti Suzuki & Small Petrol Hatchbacks (35 Ah B20L)" },
+      { id: "AAMGO--0BH38B20R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO BH38B20R", ah: "35 Ah", mrp: 5805, rebate: 800, warranty: "44M (24F+20P)", fits: "Hyundai Eon 0.8L (P), Renault Kwid (P)" },
+      { id: "AAMGO--00050B24L", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 50B24L", ah: "50 Ah", mrp: 7946, rebate: 1200, warranty: "44M (24F+20P)", fits: "Maruti Celerio (D), Baleno RS, Versa, Eeco Ambulance, Nissan Magnite (P), Renault Triber RXZ" },
+      { id: "AAM-GO-00095D26L", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 95D26L", ah: "65 Ah", mrp: 9111, rebate: 1450, warranty: "44M (24F+20P)", fits: "Toyota Innova (D), Qualis (P & D)" },
+      { id: "AAM-GO-00095D26R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 95D26R", ah: "65 Ah", mrp: 9111, rebate: 1450, warranty: "44M (24F+20P)", fits: "Mahindra Scorpio (D), Bolero (D), Thar (D), Xylo, Pickup, Chevrolet Tavera, Ambassador" },
+      { id: "AAM-GO-565106590", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO DIN65 (565106590)", ah: "65 Ah", mrp: 9197, rebate: 1450, warranty: "44M (24F+20P)", fits: "Toyota Innova Crysta (D), Fortuner (2017+ D), Maruti Swift/Dzire/Ertiga (pre-2014 D)" },
+      { id: "AAMGO--00085D23R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 85D23R", ah: "60 Ah", mrp: 8678, rebate: 1450, warranty: "44M (24F+20P)", fits: "Mid-Size Diesel Sedans & SUVs (D23R)" },
+      { id: "AAMGO--00105D26R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 105D26R", ah: "72 Ah", mrp: 10062, rebate: 1650, warranty: "44M (24F+20P)", fits: "Mahindra Scorpio/Bolero/TUV300 Micro-Hybrid Start-Stop (D)" },
+      { id: "AAMGO--00105D26L", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 105D26L", ah: "72 Ah", mrp: 10062, rebate: 1650, warranty: "44M (24F+20P)", fits: "Heavy Diesel SUVs & MUVs (D26L)" },
+      { id: "AAMGO--00105D31R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 105D31R", ah: "86 Ah", mrp: 9814, rebate: 1850, warranty: "44M (24F+20P)", fits: "Tata Safari Dicor, Sumo Gold/Grande, Mahindra Bolero (old), Force One/Gurkha, Hindustan Ambassador (D), Pajero" },
+      { id: "AAM-GO-00105D31L", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 105D31L", ah: "86 Ah", mrp: 9814, rebate: 1850, warranty: "44M (24F+20P)", fits: "Toyota Fortuner (D), Land Cruiser, Tata Safari Storme/Hexa/Aria, Hyundai Santa Fe (D)" },
+      { id: "AAMGO--00135D31R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 135D31R", ah: "90 Ah", mrp: 10740, rebate: 2100, warranty: "44M (24F+20P)", fits: "Mahindra XUV500 (D), TUV300 AT (D), Ford Endeavour (pre-2016 D), Mercedes Old Diesel" },
+      { id: "AAMGO--00135D31L", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 135D31L", ah: "90 Ah", mrp: 10740, rebate: 2100, warranty: "44M (24F+20P)", fits: "Heavy Diesel SUVs & Commercial MUVs (D31L)" },
+
+      // --- AMARON DURO & JADE (9 Models — EFB / AGM Start-Stop) ---
+      { id: "AAM-DR-EFB60B20L", brand: "Amaron", series: "DURO & JADE", category: "4-Wheeler", model: "Amaron DURO EFB 60B20L", ah: "38-40 Ah", mrp: 6205, rebate: 950, warranty: "48M (24F+24P)", fits: "Idle Start-Stop & Smart Hybrid Petrol Cars (Maruti Baleno/Swift/Brezza/Ertiga/Grand Vitara Hybrid)" },
+      { id: "AAM-DR-EFB80B24L", brand: "Amaron", series: "DURO & JADE", category: "4-Wheeler", model: "Amaron DURO EFB 80B24L", ah: "45-50 Ah", mrp: 8247, rebate: 1200, warranty: "48M (24F+24P)", fits: "Start-Stop Hybrid Cars & Compact SUVs (B24L EFB)" },
+      { id: "AAM-DR-EFBDIN70L", brand: "Amaron", series: "DURO & JADE", category: "4-Wheeler", model: "Amaron DURO EFB DIN70L", ah: "70 Ah", mrp: 10927, rebate: 1650, warranty: "48M (24F+24P)", fits: "Start-Stop Diesel/Turbo SUVs (XUV700, Scorpio-N, Jeep Compass, VW/Skoda EFB)" },
+      { id: "AAM-DR-EF100D23R", brand: "Amaron", series: "DURO & JADE", category: "4-Wheeler", model: "Amaron DURO EFB 100D23R", ah: "65 Ah", mrp: 9131, rebate: 1450, warranty: "48M (24F+24P)", fits: "Start-Stop SUVs & MPVs (D23R EFB)" },
+      { id: "AAM-DR-EFBDIN47R", brand: "Amaron", series: "DURO & JADE", category: "4-Wheeler", model: "Amaron DURO EFB DIN47R", ah: "47 Ah", mrp: 8829, rebate: 1050, warranty: "48M (24F+24P)", fits: "Start-Stop Compact Cars & Turbo Petrol Models (DIN47R EFB)" },
+      { id: "AAM-JD-AGMDIN50L", brand: "Amaron", series: "DURO & JADE", category: "4-Wheeler", model: "Amaron JADE AGM DIN50L", ah: "50 Ah", mrp: 9184, rebate: 1200, warranty: "48M (24F+24P)", fits: "Premium Start-Stop & Luxury Cars requiring AGM DIN50" },
+      { id: "AAM-JD-AGMDIN60L", brand: "Amaron", series: "DURO & JADE", category: "4-Wheeler", model: "Amaron JADE AGM DIN60L", ah: "60 Ah", mrp: 12594, rebate: 1450, warranty: "48M (24F+24P)", fits: "Luxury & European Start-Stop Cars requiring AGM DIN60 (Audi, BMW, Mercedes, VW)" },
+      { id: "AAM-DR-EFBDIN52R", brand: "Amaron", series: "DURO & JADE", category: "4-Wheeler", model: "Amaron DURO EFB DIN52R", ah: "52 Ah", mrp: 9141, rebate: 1200, warranty: "48M (24F+24P)", fits: "Start-Stop Cars & Crossovers (DIN52R EFB)" },
+      { id: "AAM-OE-00EFBN55L", brand: "Amaron", series: "DURO & JADE", category: "4-Wheeler", model: "Amaron OE EFB N55L", ah: "55 Ah", mrp: 8022, rebate: 1200, warranty: "48M (24F+24P)", fits: "OE Spec Idle Start-Stop Cars (Maruti/Toyota Smart Hybrid N55L)" },
+
+      // --- AMARON BLACK (NEW) (21 Models) ---
+      { id: "AAM-BL-BL0030RMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL30RMF", ah: "32 Ah", mrp: 3907, rebate: 800, warranty: "18M", fits: "3-Wheelers (Bajaj RE, TVS King, Atul Shakti CNG) & Compact Commercials" },
+      { id: "AAM-BL-BL0040LMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL40LMF", ah: "35 Ah", mrp: 4246, rebate: 800, warranty: "18M", fits: "Maruti Alto, WagonR, Swift, Eeco, Commercial Taxi (P/CNG), Tata Ace/Magic" },
+      { id: "AAM-BL-BL0040RMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL40RMF", ah: "35 Ah", mrp: 4246, rebate: 800, warranty: "18M", fits: "Maruti Super Carry, Omni, Hyundai Santro, Tata Indica, Piaggio Ape CNG" },
+      { id: "AAM-BL-0BL0050LS", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL50LS", ah: "45 Ah", mrp: 7225, rebate: 1050, warranty: "18M", fits: "45Ah Passenger Cars & Commercial Sedans (Left Layout)" },
+      { id: "AAM-BL-OBL0050RS", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL50RS", ah: "45 Ah", mrp: 7225, rebate: 1050, warranty: "18M", fits: "45Ah Passenger Cars & Commercial Sedans (Right Layout)" },
+      { id: "AAM-BL-BL0060LMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL60LMF", ah: "60 Ah", mrp: 6633, rebate: 1450, warranty: "18M", fits: "Force Minidor/Trump, Atul GEM (D), 60Ah LCV & Tractors (Left)" },
+      { id: "AAM-BL-BL0060RMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL60RMF", ah: "60 Ah", mrp: 6633, rebate: 1450, warranty: "18M", fits: "Ashok Leyland Dost, Mahindra Gio/Maxximo, Alfa, Champion, Bajaj Maxima (D)" },
+      { id: "AAM-BL-BL0070LMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL70LMF", ah: "65 Ah", mrp: 7946, rebate: 1450, warranty: "18M", fits: "Toyota Innova (D), Qualis, Tata Super Ace (Left), VST Tractors" },
+      { id: "AAM-BL-BL0070RMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL70RMF", ah: "65 Ah", mrp: 7946, rebate: 1450, warranty: "18M", fits: "Mahindra Bolero, Scorpio, Pickup, Tavera, Tata Super Ace, 5 KVA Gensets" },
+      { id: "AAM-BL-BL0080LMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL80LMF", ah: "75-80 Ah", mrp: 8091, rebate: 1850, warranty: "18M", fits: "Tata 407/207, Force Traveller, Sumo, Tractors (Left Layout)" },
+      { id: "AAM-BL-BL0080RMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL80RMF", ah: "75-80 Ah", mrp: 8091, rebate: 1850, warranty: "18M", fits: "Tata 407/207, Ashok Leyland Partner, Eicher LCV, Force Traveller, Tractors" },
+      { id: "AAM-BL-BL0090LMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL90LMF", ah: "90 Ah", mrp: 8683, rebate: 2100, warranty: "18M", fits: "Tata 709/909/1109, Heavy Tractors & Gensets (Left)" },
+      { id: "AAM-BL-BL0090RMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL90RMF", ah: "90 Ah", mrp: 8683, rebate: 2100, warranty: "18M", fits: "Tata 709/909/1109, Ashok Leyland Guru/Ecomet, 10–30 KVA Gensets" },
+      { id: "AAM-BL-BL090E41L", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL090E41L", ah: "90 Ah", mrp: 8897, rebate: 2100, warranty: "18M", fits: "Heavy Commercials, Tractors & E41L Fitment" },
+      { id: "AAM-BL-BL090E41R", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL090E41R", ah: "90 Ah", mrp: 8897, rebate: 2100, warranty: "18M", fits: "Heavy Commercials, Tractors & E41R Fitment" },
+      { id: "AAM-BL-BL100E41L", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL100E41L", ah: "100 Ah", mrp: 9702, rebate: 2100, warranty: "18M", fits: "Heavy Trucks, Buses, Tractors & Earthmovers (E41L)" },
+      { id: "AAM-BL-BL100E41R", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL100E41R", ah: "100 Ah", mrp: 9702, rebate: 2100, warranty: "18M", fits: "Heavy Trucks, Buses, Tractors & Earthmovers (E41R)" },
+      { id: "AAM-BL-0BL100LMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL100LMF", ah: "90-100 Ah", mrp: 9577, rebate: 2100, warranty: "18M", fits: "Force Trax, Heavy Tractors, Harvesters, JCB/Cranes (Left)" },
+      { id: "AAM-BL-0BL100RMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL100RMF", ah: "90-100 Ah", mrp: 9577, rebate: 2100, warranty: "18M", fits: "Tata/Ashok Leyland Trucks, John Deere/Swaraj Tractors, 35–63 KVA Gensets" },
+      { id: "AAM-BL-0BL130RMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL130RMF", ah: "120-130 Ah", mrp: 13113, rebate: 2600, warranty: "18M", fits: "Tata LPT/LPK 1613/2518, Ashok Leyland Trucks, JCB 3DX, 75–125 KVA Gensets" },
+      { id: "AAM-BL-0BL150RMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", model: "Amaron BLACK (New) BL150RMF", ah: "150 Ah", mrp: 15631, rebate: 2900, warranty: "18M", fits: "Heavy Buses, Multi-Axle Trucks & 150Ah Commercial Equipment" },
+
+      // --- AMARON BLACK (OLD) (19 Models) ---
+      { id: "AAM-BL-BL0300RMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL300RMF", ah: "32 Ah", mrp: 4133, rebate: 800, warranty: "18M", fits: "3-Wheelers (Bajaj RE, TVS King) & Compact Commercials" },
+      { id: "AAM-BL-0BL400LMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL400LMF", ah: "35 Ah", mrp: 4837, rebate: 800, warranty: "18M", fits: "Maruti Alto, WagonR, Swift, Eeco, Commercial Taxi (P/CNG), Tata Ace" },
+      { id: "AAM-BL-0BL400RMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL400RMF", ah: "35 Ah", mrp: 4837, rebate: 800, warranty: "18M", fits: "Maruti Omni, Super Carry, Hyundai Santro, Tata Indica, Piaggio Ape" },
+      { id: "AAM-BL-BL00500LS", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL500LS", ah: "45 Ah", mrp: 7533, rebate: 1050, warranty: "18M", fits: "45Ah Passenger Cars & Commercial Vehicles (Left)" },
+      { id: "AAM-BL-BL00500RS", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL500RS", ah: "45 Ah", mrp: 7533, rebate: 1050, warranty: "18M", fits: "45Ah Passenger Cars & Commercial Vehicles (Right)" },
+      { id: "AAM-BL-0BL600LMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL600LMF", ah: "60 Ah", mrp: 6809, rebate: 1450, warranty: "18M", fits: "Force Minidor, Atul GEM (D), 60Ah LCV & Tractors (Left)" },
+      { id: "AAM-BL-0BL600RMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL600RMF", ah: "60 Ah", mrp: 6809, rebate: 1450, warranty: "18M", fits: "Ashok Leyland Dost, Mahindra Gio/Maxximo, Alfa, Champion, Bajaj Maxima" },
+      { id: "AAM-BL-0BL700LMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL700LMF", ah: "65 Ah", mrp: 8265, rebate: 1450, warranty: "18M", fits: "Toyota Innova (D), Qualis, Tata Super Ace (Left)" },
+      { id: "AAM-BL-0BL700RMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL700RMF", ah: "65 Ah", mrp: 8265, rebate: 1450, warranty: "18M", fits: "Mahindra Bolero, Scorpio, Pickup, Tavera, Tata Super Ace, 5 KVA Gensets" },
+      { id: "AAM-BL-0BL800LMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL800LMF", ah: "75-80 Ah", mrp: 8412, rebate: 1850, warranty: "18M", fits: "Tata 407/207, Force Traveller, Sumo, Tractors (Left)" },
+      { id: "AAM-BL-0BL800RMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL800RMF", ah: "75-80 Ah", mrp: 8412, rebate: 1850, warranty: "18M", fits: "Tata 407/207, Ashok Leyland Partner, Eicher LCV, Force Traveller, Tractors" },
+      { id: "AAM-BL-BL880D31L", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL880D31L", ah: "80-88 Ah", mrp: 9361, rebate: 1850, warranty: "18M", fits: "Heavy SUVs, LCVs & Tractors (D31L)" },
+      { id: "AAM-BL-BL880D31R", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL880D31R", ah: "80-88 Ah", mrp: 9361, rebate: 1850, warranty: "18M", fits: "Heavy SUVs, LCVs & Tractors (D31R)" },
+      { id: "AAM-BL-0BL900LMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL900LMF", ah: "90 Ah", mrp: 9122, rebate: 2100, warranty: "18M", fits: "Tata 709/909/1109, Heavy Tractors & Gensets (Left)" },
+      { id: "AAM-BL-0BL900RMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL900RMF", ah: "90 Ah", mrp: 9122, rebate: 2100, warranty: "18M", fits: "Tata 709/909/1109, Ashok Leyland Guru/Ecomet, 10–30 KVA Gensets" },
+      { id: "AAM-BL-BL1000LMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL1000LMF", ah: "90-100 Ah", mrp: 9863, rebate: 2100, warranty: "18M", fits: "Force Trax, Heavy Tractors, Harvesters, JCB/Cranes (Left)" },
+      { id: "AAM-BL-BL1000RMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL1000RMF", ah: "90-100 Ah", mrp: 9863, rebate: 2100, warranty: "18M", fits: "Tata/Ashok Leyland Trucks, John Deere/Swaraj Tractors, 35–63 KVA Gensets" },
+      { id: "AAM-BL-BL1300RMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL1300RMF", ah: "120-130 Ah", mrp: 13536, rebate: 2600, warranty: "18M", fits: "Tata LPT/LPK 1613/2518, Ashok Leyland Trucks, JCB 3DX, 75–125 KVA Gensets" },
+      { id: "AAM-BL-BL1500RMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL1500RMF", ah: "150 Ah", mrp: 16084, rebate: 2900, warranty: "18M", fits: "Heavy Buses, Multi-Axle Trucks & 150Ah Commercial Equipment" },
+
+      // --- AMARON HIWAY (9 Models — Commercial Trucks, Buses & Gensets) ---
+      { id: "AAM-HW-HC620D31R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY HC620D31R", ah: "80 Ah", mrp: 9082, rebate: 1850, warranty: "24M (18F+6P)", fits: "Ashok Leyland Partner/Mitr, BharatBenz Medium Trucks, Eicher 10.50–11.12, SML Isuzu, Force Trump" },
+      { id: "AAM-HW-NT650H29R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY NT650H29R", ah: "90 Ah", mrp: 9886, rebate: 2100, warranty: "24M (18F+6P)", fits: "Tata 709/909/1109, Ashok Leyland Guru/Ecomet, 10–30 KVA Gensets" },
+      { id: "AAM-HW-NT700E41R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY NT700E41R", ah: "100 Ah", mrp: 11430, rebate: 2100, warranty: "24M (18F+6P)", fits: "Tata/Ashok Leyland Boss/Captain, Force Traveller 26-Seater, JCB 2DX/3DXL, 35–63 KVA Gensets" },
+      { id: "AAM-HW-NT800E41R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY NT800E41R", ah: "110-120 Ah", mrp: 12943, rebate: 2600, warranty: "24M (18F+6P)", fits: "Heavy Commercial Trucks, Tippers & Construction Loaders (E41R)" },
+      { id: "AAM-HW-NT800F51R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY NT800F51R", ah: "120 Ah", mrp: 14287, rebate: 2600, warranty: "24M (18F+6P)", fits: "Tata 1613/2518/3518, Ashok Leyland 3118/4923, BharatBenz 2523/3123, JCB 3DX/4DX, 75–125 KVA Gensets" },
+      { id: "AAM-HW-NT800D04R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY NT800D04R", ah: "130 Ah", mrp: 16130, rebate: 2600, warranty: "24M (18F+6P)", fits: "Tata 1618/2518/3723, Ashok Leyland 3518/4923, Eicher 20.16/30.25, JCB Excavators" },
+      { id: "AAM-HW-NTX00D04R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY NTX00D04R", ah: "150 Ah", mrp: 18454, rebate: 2900, warranty: "24M (18F+6P)", fits: "Ashok Leyland Viking/Lynx/Cheetah/Captain, Tata LPT/LPK 2518/3118/4923, BharatBenz 2823–5528, 160–400 KVA Gensets" },
+      { id: "AAM-HW-HC180D04R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY HC180D04R", ah: "180 Ah", mrp: 21332, rebate: 3300, warranty: "24M (18F+6P)", fits: "Volvo B7R/B9R/B11R/FM/FH Buses & Trucks, Heavy Excavators, 250–625 KVA Gensets" },
+      { id: "AAM-HW-HCX20H52R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY HCX20H52R", ah: "200 Ah", mrp: 22131, rebate: 3700, warranty: "24M (18F+6P)", fits: "BharatBenz 16T Bus Chassis, Ashok Leyland 12M FE, Mining Dumpers, Caterpillar/BEML/Komatsu Heavy Machinery" },
+
+      // --- AMARON HARVEST (6 Models — Tractors & Agricultural) ---
+      { id: "AAM-HR-TR500D31L", brand: "Amaron", series: "HARVEST", category: "4-Wheeler", model: "Amaron HARVEST TR500D31L", ah: "75-80 Ah", mrp: 8989, rebate: 1850, warranty: "36M (18F+18P)", fits: "Eicher, Escorts Farmtrac/Powertrac, HMT, Indo Farm, Mahindra Yuvo, Same Deutz-Fahr Tractors (Left)" },
+      { id: "AAM-HR-TR500D31R", brand: "Amaron", series: "HARVEST", category: "4-Wheeler", model: "Amaron HARVEST TR500D31R", ah: "75-80 Ah", mrp: 8989, rebate: 1850, warranty: "36M (18F+18P)", fits: "Sonalika DI, Massey Ferguson, New Holland, Preet, Standard, Escorts, Mahindra Tractors (Right)" },
+      { id: "AAM-HR-NT600H29L", brand: "Amaron", series: "HARVEST", category: "4-Wheeler", model: "Amaron HARVEST NT600H29L", ah: "90 Ah", mrp: 9691, rebate: 2100, warranty: "36M (18F+18P)", fits: "Heavy 50–90 HP Tractors (HMT 4022/5022, Farmtrac, John Deere — Left)" },
+      { id: "AAM-HR-NT600H29R", brand: "Amaron", series: "HARVEST", category: "4-Wheeler", model: "Amaron HARVEST NT600H29R", ah: "90 Ah", mrp: 9691, rebate: 2100, warranty: "36M (18F+18P)", fits: "Heavy 50–90 HP Tractors (HMT 4022/5022, Sonalika, Swaraj, New Holland — Right)" },
+      { id: "AAM-HR-NT600E41R", brand: "Amaron", series: "HARVEST", category: "4-Wheeler", model: "Amaron HARVEST NT600E41R", ah: "90-100 Ah", mrp: 10062, rebate: 2100, warranty: "36M (18F+18P)", fits: "High-HP Tractors & Combine Harvesters (E41R)" },
+      { id: "AAM-HR-NT600E41L", brand: "Amaron", series: "HARVEST", category: "4-Wheeler", model: "Amaron HARVEST NT600E41L", ah: "90-100 Ah", mrp: 10062, rebate: 2100, warranty: "36M (18F+18P)", fits: "High-HP Tractors & Combine Harvesters (E41L)" },
+
+      // --- EXIDE 4-WHEELERS ---
+      { id: "EX-ML38B20L", brand: "Exide", series: "Mileage", category: "4-Wheeler", model: "Exide Mileage ML38B20L", ah: "35 Ah", mrp: 5400, rebate: 800, warranty: "60M (30F+30P)", fits: "Maruti Swift, Dzire, Baleno, WagonR, Alto, Honda City, Amaze (P)" },
+      { id: "EX-MLDIN55", brand: "Exide", series: "Mileage", category: "4-Wheeler", model: "Exide Mileage MLDIN55", ah: "55 Ah", mrp: 9400, rebate: 1200, warranty: "60M (30F+30P)", fits: "Hyundai Creta, Tata Nexon, VW Polo, Skoda Rapid" },
+
+      // ---------------- HOME INVERTER (10% OFF MRP, FREE DELIVERY, ₹2,000 ADVANCE) ----------------
+      { id: "AM-CR-150TT", brand: "Amaron", series: "Current", category: "Home Inverter", model: "Amaron Current CR-TT150 (150 Ah)", ah: "150 Ah", mrp: 17900, rebate: 2900, warranty: "60M (36F+24P)", fits: "Tall Tubular Home Inverter • 2BHK/3BHK Flats, Luminous/Microtek/Amaron Sine Wave UPS" },
+      { id: "AM-CR-165TT", brand: "Amaron", series: "Current", category: "Home Inverter", model: "Amaron Current CR-TT165 (165 Ah)", ah: "165 Ah", mrp: 19400, rebate: 3100, warranty: "60M (36F+24P)", fits: "High-Backup Tall Tubular Inverter • 3BHK Homes, Shops & Offices" },
+      { id: "EX-IMTT1500", brand: "Exide", series: "InvaMaster", category: "Home Inverter", model: "Exide InvaMaster IMTT1500 (150 Ah)", ah: "150 Ah", mrp: 17500, rebate: 2900, warranty: "60M (36F+24P)", fits: "Tall Tubular Home Inverter • Reliable Backup for Fans, Lights, Wi-Fi & TV" },
+      { id: "EX-IT500", brand: "Exide", series: "InvaTubular", category: "Home Inverter", model: "Exide InvaTubular IT500 (150 Ah)", ah: "150 Ah", mrp: 18600, rebate: 2900, warranty: "66M (42F+24P)", fits: "Heavy-Duty Tall Tubular • Extra-Long Life for Frequent Power Cuts" },
+      { id: "EX-IT750", brand: "Exide", series: "InvaTubular", category: "Home Inverter", model: "Exide InvaTubular IT750 (200 Ah)", ah: "200 Ah", mrp: 22900, rebate: 3500, warranty: "66M (42F+24P)", fits: "200 Ah Jumbo Tall Tubular • Large Homes, Clinics & Commercial Backups" },
+    ];
+
+    // =========================================================================
+    // 3. STATE & PRICING CALCULATOR
+    // =========================================================================
+    const SERIES_LIST = ["All", "PRO", "FLO", "GO", "DURO & JADE", "BLACK (New)", "BLACK (Old)", "HIWAY", "HARVEST"];
+
+    const state = {
+      category: "4-Wheeler",
+      brandFilter: "All",
+      seriesFilter: "All",
+      searchQuery: "",
+      exchangeOld: true,
+      selectedBattery: null,
+      selectedSlot: INSTALLATION_SLOTS[0],
+      gps: null,
+    };
+
+    function calcPricing(item, exchangeOld) {
+      const rules = CATEGORY_RULES[item.category];
+      const discountAmt = Math.round(item.mrp * (rules.discountPct / 100));
+      const sellingPrice = item.mrp - discountAmt;
+      const rebateAmt = exchangeOld ? item.rebate : 0;
+      const deliveryFee = rules.deliveryFee;
+      const finalPayable = Math.max(0, sellingPrice - rebateAmt + deliveryFee);
+      const advance = rules.advance;
+      const balanceOnSpot = Math.max(0, finalPayable - advance);
+      return {
+        mrp: item.mrp,
+        discountPct: rules.discountPct,
+        discountAmt,
+        sellingPrice,
+        rebateAmt,
+        deliveryFee,
+        finalPayable,
+        advance,
+        balanceOnSpot,
+      };
+    }
+
+    function isKolkataPincode(pin) {
+      const cleaned = (pin || "").trim();
+      return /^\d{6}$/.test(cleaned) && Number(cleaned) >= 700001 && Number(cleaned) <= 700163;
+    }
+
+    // =========================================================================
+    // 4. LOCAL PHOTO PREVIEW HANDLER
+    // =========================================================================
+    function previewLocalHero(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById("heroWorkshopImg").src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================================
+    // 5. FILTERS & CATALOGUE RENDERING
+    // =========================================================================
+    function setCategory(cat) {
+      state.category = cat;
+      state.seriesFilter = "All";
+      const map = {
+        "4-Wheeler": "tab4W",
+        "2-Wheeler": "tab2W",
+        "Home Inverter": "tabInv",
+      };
+      Object.entries(map).forEach(([key, id]) => {
+        const btn = document.getElementById(id);
+        if (key === cat) {
+          btn.className = "py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-slate-900 text-white shadow-sm";
+        } else {
+          btn.className = "py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer text-slate-600 hover:text-slate-900";
+        }
+      });
+
+      const rules = CATEGORY_RULES[cat];
+      const delText = rules.deliveryFee > 0 ? `₹${rules.deliveryFee} Delivery` : "FREE Kolkata Delivery";
+      document.getElementById("categoryPolicyBadge").textContent =
+        `${rules.discountPct}% OFF MRP • ${delText} • ₹${rules.advance.toLocaleString("en-IN")} Advance`;
+
+      renderSeriesBar();
+      renderCatalogue();
+    }
+
+    function setBrandFilter(brand) {
+      state.brandFilter = brand;
+      const styles = {
+        All: brand === "All"
+          ? "px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-slate-900 text-white"
+          : "px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200",
+        Amaron: brand === "Amaron"
+          ? "px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-[#009944] text-white shadow-xs"
+          : "px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-emerald-50 text-[#009944] border border-emerald-200 hover:bg-emerald-100",
+        Exide: brand === "Exide"
+          ? "px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-[#D9232A] text-white shadow-xs"
+          : "px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-red-50 text-[#D9232A] border border-red-200 hover:bg-red-100",
+      };
+      document.getElementById("brandAll").className = styles.All;
+      document.getElementById("brandAmaron").className = styles.Amaron;
+      document.getElementById("brandExide").className = styles.Exide;
+      renderCatalogue();
+    }
+
+    function setSeriesFilter(series) {
+      state.seriesFilter = series;
+      renderSeriesBar();
+      renderCatalogue();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      renderCatalogue();
+    }
+
+    function toggleExchange(checked) {
+      state.exchangeOld = checked;
+      renderCatalogue();
+    }
+
+    function renderSeriesBar() {
+      const bar = document.getElementById("seriesFilterBar");
+      if (!bar) return;
+      if (state.category !== "4-Wheeler") {
+        bar.classList.add("hidden");
+        return;
+      }
+      bar.classList.remove("hidden");
+      bar.innerHTML = SERIES_LIST.map((s) => {
+        const active = state.seriesFilter === s;
+        const label = s === "All" ? "All Auto Series" : s;
+        return `
+          <button type="button" onclick="setSeriesFilter('${s}')"
+                  class="px-3 py-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap transition-all cursor-pointer border ${
+                    active
+                      ? "bg-[#1347B8] text-white border-[#1347B8] shadow-xs"
+                      : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                  }">
+            ${label}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderCatalogue() {
+      const grid = document.getElementById("catalogueGrid");
+      const filtered = CATALOGUE.filter((item) => {
+        if (item.category !== state.category) return false;
+        if (state.brandFilter !== "All" && item.brand !== state.brandFilter) return false;
+        if (state.category === "4-Wheeler" && state.seriesFilter !== "All" && item.series !== state.seriesFilter) return false;
+        if (!state.searchQuery) return true;
+        const hay = `${item.model} ${item.id} ${item.ah} ${item.brand} ${item.series || ""} ${item.fits}`.toLowerCase();
+        return hay.includes(state.searchQuery);
+      });
+
+      document.getElementById("resultCount").textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+            <div class="text-2xl">🔋</div>
+            <div class="text-sm font-extrabold text-slate-800">No matching battery found</div>
+            <p class="text-xs text-slate-500">Try clearing the search box or switching the Series/Brand filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        const p = calcPricing(item, state.exchangeOld);
+        const isAmaron = item.brand === "Amaron";
+        const brandAccent = isAmaron
+          ? "bg-emerald-50 text-[#009944] border-emerald-200"
+          : "bg-red-50 text-[#D9232A] border-red-200";
+        const topStripe = isAmaron ? "bg-[#009944]" : "bg-[#D9232A]";
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="h-1.5 ${topStripe}"></div>
+              <div class="p-3.5 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md border ${brandAccent}">${item.brand}</span>
+                    ${item.series ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">${item.series}</span>` : ""}
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-50 text-[#0F3D99]">${item.ah}</span>
+                  </div>
+                  <span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md shrink-0">
+                    ${p.discountPct}% OFF
+                  </span>
+                </div>
+
+                <div>
+                  <h4 class="text-sm font-black text-slate-900 leading-snug">${item.model}</h4>
+                  <div class="text-[10px] font-mono text-slate-400 mt-0.5">Code: ${item.id}</div>
+                </div>
+
+                <div class="text-[11px] text-slate-600 bg-slate-50 rounded-xl p-2 border border-slate-100 space-y-1">
+                  <div class="font-semibold text-slate-800">🛡️ Warranty: ${item.warranty}</div>
+                  <div class="line-clamp-2"><span class="font-semibold text-slate-700">Fits:</span> ${item.fits}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-100 space-y-2.5">
+              <div class="flex items-end justify-between gap-2">
+                <div>
+                  <div class="text-[11px] text-slate-400">
+                    MRP <span class="line-through">₹${p.mrp.toLocaleString("en-IN")}</span>
+                    ${state.exchangeOld ? `<span class="text-emerald-700 font-bold ml-1">• Exchange -₹${p.rebateAmt.toLocaleString("en-IN")}</span>` : ""}
+                  </div>
+                  <div class="text-xl font-black text-slate-900 leading-none mt-0.5">
+                    ₹${p.finalPayable.toLocaleString("en-IN")}
+                  </div>
+                  <div class="text-[10px] font-semibold text-slate-500 mt-1">
+                    ${p.deliveryFee > 0 ? `Includes ₹${p.deliveryFee} 2W Delivery` : "FREE Kolkata Doorstep Fitment"}
+                  </div>
+                </div>
+                <button type="button" onclick="openCheckout('${item.id}')"
+                        class="px-4 py-2.5 rounded-xl bg-[#0F3D99] hover:bg-[#0B2A6F] text-white text-xs font-extrabold transition cursor-pointer shadow-xs shrink-0">
+                  Order Now →
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 6. CHECKOUT MODAL, GPS & UPI QR
+    // =========================================================================
+    function openCheckout(batteryId) {
+      const item = CATALOGUE.find((b) => b.id === batteryId);
+      if (!item) return;
+      state.selectedBattery = item;
+
+      const p = calcPricing(item, state.exchangeOld);
+      const rules = CATEGORY_RULES[item.category];
+
+      document.getElementById("vehicleLabel").textContent =
+        item.category === "Home Inverter" ? "Inverter Brand & Model *" : "Vehicle Model & Fuel *";
+      document.getElementById("custVehicle").placeholder = rules.vehiclePlaceholder;
+
+      // Summary Breakdown
+      document.getElementById("checkoutSummaryCard").innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-black uppercase text-[#1347B8]">${item.brand} • ${item.category} • ${item.ah}</div>
+            <div class="text-sm font-black text-slate-900">${item.model}</div>
+            <div class="text-[10px] font-mono text-slate-500">${item.id} • Warranty: ${item.warranty}</div>
+          </div>
+          <span class="text-xs font-black bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-lg shrink-0">${p.discountPct}% OFF</span>
+        </div>
+        <div class="border-t border-slate-200 pt-2 space-y-1 text-xs">
+          <div class="flex justify-between text-slate-600">
+            <span>Official MRP (Incl. GST)</span><span>₹${p.mrp.toLocaleString("en-IN")}</span>
+          </div>
+          <div class="flex justify-between text-emerald-700 font-semibold">
+            <span>AARS Discount (${p.discountPct}%)</span><span>- ₹${p.discountAmt.toLocaleString("en-IN")}</span>
+          </div>
+          ${state.exchangeOld ? `
+          <div class="flex justify-between text-emerald-700 font-semibold">
+            <span>Old Battery Exchange Rebate</span><span>- ₹${p.rebateAmt.toLocaleString("en-IN")}</span>
+          </div>` : `
+          <div class="flex justify-between text-slate-500">
+            <span>Old Battery Exchange</span><span>Not Selected</span>
+          </div>`}
+          <div class="flex justify-between text-slate-700 font-semibold">
+            <span>Doorstep Delivery &amp; Installation</span>
+            <span>${p.deliveryFee > 0 ? `+ ₹${p.deliveryFee}` : `<span class="text-emerald-700">FREE</span>`}</span>
+          </div>
+          <div class="flex justify-between text-sm font-black text-slate-900 border-t border-slate-200 pt-1.5">
+            <span>Final Bill Amount</span><span>₹${p.finalPayable.toLocaleString("en-IN")}</span>
+          </div>
+          <div class="flex justify-between text-amber-800 font-bold">
+            <span>Compulsory Booking Advance (UPI Now)</span><span>₹${p.advance.toLocaleString("en-IN")}</span>
+          </div>
+          <div class="flex justify-between text-[#0F3D99] font-extrabold">
+            <span>Balance Payable After Installation</span><span>₹${p.balanceOnSpot.toLocaleString("en-IN")}</span>
+          </div>
+        </div>
+      `;
+
+      // UPI QR & Deep Link
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(BUSINESS.upiId)}&pn=${encodeURIComponent(BUSINESS.name)}&am=${p.advance}&cu=INR&tn=${encodeURIComponent("Advance " + item.id)}`;
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUrl)}`;
+      const qrImg = document.getElementById("upiQrImg");
+      qrImg.onerror = () => { qrImg.src = qrSrc; };
+      qrImg.src = "upi-qr.png";
+
+      document.getElementById("advanceAmountPill").textContent = `₹${p.advance.toLocaleString("en-IN")}`;
+      document.getElementById("upiPayBtnLabel").textContent = `Pay ₹${p.advance.toLocaleString("en-IN")} via UPI App`;
+      document.getElementById("upiDeepLink").href = upiUrl;
+
+      document.getElementById("copyFeedback").classList.add("hidden");
+      document.getElementById("checkoutModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      validateCheckout();
+    }
+
+    function closeCheckout() {
+      document.getElementById("checkoutModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    // Mandatory GPS Capture
+    function captureGPS() {
+      const btnText = document.getElementById("gpsBtnText");
+      const statusBox = document.getElementById("gpsStatusBox");
+      const manualBox = document.getElementById("gpsManualFallback");
+
+      if (!navigator.geolocation) {
+        statusBox.className = "text-[11px] rounded-xl p-2.5 font-semibold bg-amber-100 text-amber-900";
+        statusBox.textContent = "⚠️ Browser geolocation is unavailable. Please paste your coordinates or Google Maps link below.";
+        statusBox.classList.remove("hidden");
+        manualBox.classList.remove("hidden");
+        return;
+      }
+
+      btnText.textContent = "Fetching live GPS coordinates...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(6);
+          const lng = pos.coords.longitude.toFixed(6);
+          const acc = Math.round(pos.coords.accuracy);
+          state.gps = {
+            text: `${lat}, ${lng}`,
+            link: `https://maps.google.com/?q=${lat},${lng}`,
+            accuracy: acc,
+          };
+          btnText.textContent = "🔄 Re-capture Live GPS Location";
+          statusBox.className = "text-[11px] rounded-xl p-2.5 font-semibold bg-emerald-100 text-emerald-900";
+          statusBox.innerHTML = `✅ GPS Locked: <span class="font-mono">${lat}, ${lng}</span> (±${acc}m)`;
+          statusBox.classList.remove("hidden");
+          document.getElementById("gpsBadge").className =
+            "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 shrink-0";
+          document.getElementById("gpsBadge").textContent = "GPS LOCKED ✓";
+          validateCheckout();
+        },
+        () => {
+          btnText.textContent = "📍 Retry Live GPS Capture";
+          statusBox.className = "text-[11px] rounded-xl p-2.5 font-semibold bg-amber-100 text-amber-900";
+          statusBox.textContent = "⚠️ Live GPS was blocked or timed out. Allow location permission or paste your Maps pin/coordinates below.";
+          statusBox.classList.remove("hidden");
+          manualBox.classList.remove("hidden");
+          validateCheckout();
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+
+    function handleManualGps(val) {
+      const cleaned = val.trim();
+      if (cleaned.length >= 8) {
+        const isUrl = /^https?:\/\//i.test(cleaned);
+        state.gps = {
+          text: cleaned,
+          link: isUrl ? cleaned : `https://maps.google.com/?q=${encodeURIComponent(cleaned)}`,
+        };
+        document.getElementById("gpsBadge").className =
+          "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 shrink-0";
+        document.getElementById("gpsBadge").textContent = "LOCATION ADDED ✓";
+      } else {
+        state.gps = null;
+        document.getElementById("gpsBadge").className =
+          "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 shrink-0";
+        document.getElementById("gpsBadge").textContent = "REQUIRED";
+      }
+      validateCheckout();
+    }
+
+    function buildOrderMessage() {
+      const item = state.selectedBattery;
+      if (!item) return "";
+      const p = calcPricing(item, state.exchangeOld);
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const vehicle = document.getElementById("custVehicle").value.trim();
+      const pin = document.getElementById("custPincode").value.trim();
+      const addr = document.getElementById("custAddress").value.trim();
+      const utr = document.getElementById("custUtr").value.trim();
+      const gpsLine = state.gps ? `${state.gps.text}\nMap: ${state.gps.link}` : "Pending";
+
+      return [
+        `🔋 *NEW DOORSTEP BATTERY ORDER — ${BUSINESS.name}*`,
+        `GSTIN: ${BUSINESS.gstNo}`,
+        `----------------------------------`,
+        `*Battery:* ${item.model} (${item.ah})`,
+        `*Part Code:* ${item.id}`,
+        `*Category:* ${item.category}`,
+        `*MRP:* ₹${p.mrp.toLocaleString("en-IN")} | *Discount (${p.discountPct}%):* -₹${p.discountAmt.toLocaleString("en-IN")}`,
+        `*Old Battery Exchange:* ${state.exchangeOld ? `Yes (-₹${p.rebateAmt.toLocaleString("en-IN")})` : "No"}`,
+        `*Delivery Charge:* ${p.deliveryFee > 0 ? `₹${p.deliveryFee}` : "FREE"}`,
+        `*Final Bill:* ₹${p.finalPayable.toLocaleString("en-IN")}`,
+        `*Booking Advance Paid (UPI):* ₹${p.advance.toLocaleString("en-IN")} (UTR: ${utr})`,
+        `*Balance Payable on Installation:* ₹${p.balanceOnSpot.toLocaleString("en-IN")}`,
+        `----------------------------------`,
+        `*Customer:* ${name}`,
+        `*Mobile:* ${phone}`,
+        `*Vehicle/Inverter:* ${vehicle}`,
+        `*Slot:* ${state.selectedSlot}`,
+        `*Address:* ${addr}`,
+        `*Kolkata Pincode:* ${pin}`,
+        `*GPS Coordinates:* ${gpsLine}`,
+      ].join("\n");
+    }
+
+    function validateCheckout() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const vehicle = document.getElementById("custVehicle").value.trim();
+      const pin = document.getElementById("custPincode").value.trim();
+      const addr = document.getElementById("custAddress").value.trim();
+      const utr = document.getElementById("custUtr").value.trim();
+
+      const pinStatus = document.getElementById("pincodeStatus");
+      const pinOk = isKolkataPincode(pin);
+      if (!pin) {
+        pinStatus.textContent = "";
+      } else if (pinOk) {
+        pinStatus.className = "text-[11px] font-bold mt-1 text-emerald-700";
+        pinStatus.textContent = "✅ Serviceable Kolkata pincode!";
+      } else {
+        pinStatus.className = "text-[11px] font-bold mt-1 text-red-600";
+        pinStatus.textContent = "❌ Kolkata pincodes (700001–700163) only.";
+      }
+
+      const missing = [];
+      if (!name) missing.push("Your Full Name");
+      if (!/^\d{10}$/.test(phone)) missing.push("Valid 10-digit Mobile Number");
+      if (!vehicle) missing.push("Vehicle or Inverter Model");
+      if (!pinOk) missing.push("Valid Kolkata Pincode (700001–700163)");
+      if (!addr) missing.push("Full Address & Landmark");
+      if (!state.gps) missing.push("Mandatory Live GPS Location");
+      if (utr.length < 6) missing.push("Compulsory UPI Advance UTR / Ref No. (min 6 chars)");
+
+      const missingBox = document.getElementById("missingBox");
+      const missingList = document.getElementById("missingList");
+      const waBtn = document.getElementById("whatsappOrderBtn");
+
+      if (missing.length > 0) {
+        missingBox.classList.remove("hidden");
+        missingList.innerHTML = missing.map((m) => `<li>${m}</li>`).join("");
+        waBtn.className = "w-full py-3.5 px-4 rounded-2xl bg-slate-200 text-slate-400 pointer-events-none text-sm font-black flex items-center justify-center gap-2 transition";
+        waBtn.href = "#";
+      } else {
+        missingBox.classList.add("hidden");
+        const msg = buildOrderMessage();
+        waBtn.href = `https://api.whatsapp.com/send?phone=${BUSINESS.whatsappPhone}&text=${encodeURIComponent(msg)}`;
+        waBtn.className = "w-full py-3.5 px-4 rounded-2xl bg-[#009944] hover:bg-emerald-700 text-white text-sm font-black flex items-center justify-center gap-2 transition shadow-md cursor-pointer";
+      }
+    }
+
+    function handleOrderClick(e) {
+      const btn = document.getElementById("whatsappOrderBtn");
+      if (btn.getAttribute("href") === "#") {
+        e.preventDefault();
+        return false;
+      }
+      return true;
+    }
+
+    function copyOrderMessage() {
+      const msg = buildOrderMessage();
+      const fb = document.getElementById("copyFeedback");
+      const ta = document.createElement("textarea");
+      ta.value = msg;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        fb.textContent = "✅ Order message copied! Paste it into WhatsApp (7003514908).";
+        fb.classList.remove("hidden");
+      } catch (err) {
+        fb.textContent = "⚠️ Could not copy automatically. Please use the WhatsApp button above.";
+        fb.classList.remove("hidden");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE ON LOAD
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      const navWa = document.getElementById("navWhatsappBtn");
+      const helloMsg = `Hi ${BUSINESS.name}, I need doorstep battery assistance in Kolkata.`;
+      navWa.href = `https://api.whatsapp.com/send?phone=${BUSINESS.whatsappPhone}&text=${encodeURIComponent(helloMsg)}`;
+      renderSeriesBar();
+      renderCatalogue();
+    });
+  </script>
+</body>
+</html>
