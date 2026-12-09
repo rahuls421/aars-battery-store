@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <style>
     body { font-family: 'Inter', sans-serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -142,7 +143,7 @@
         </div>
         <div class="bg-white/10 border border-white/15 rounded-xl p-2.5 sm:p-3">
           <div class="text-xs sm:text-sm font-extrabold">2. Share Live GPS</div>
-          <div class="text-[10px] sm:text-xs text-blue-100">+ Small UPI Advance</div>
+          <div class="text-[10px] sm:text-xs text-blue-100">+ 1-Tap Razorpay Advance</div>
         </div>
         <div class="bg-white/10 border border-white/15 rounded-xl p-2.5 sm:p-3">
           <div class="text-xs sm:text-sm font-extrabold">3. Doorstep Fitment</div>
@@ -621,43 +622,41 @@
         <div class="p-4 sm:p-5 lg:p-6 overflow-y-auto">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
 
-            <!-- LEFT COLUMN (Desktop): Summary + UPI Advance Payment -->
+            <!-- LEFT COLUMN (Desktop): Summary + Razorpay Instant Advance Payment -->
             <div class="lg:col-span-5 space-y-4">
               <div id="checkoutSummaryCard" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2"></div>
 
               <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                   <div>
-                    <div class="text-xs font-black text-amber-950">Compulsory Booking Advance (Adjusted in Final Bill) *</div>
-                    <p id="advanceNoteText" class="text-[11px] text-amber-800">Pay nominal advance via UPI to confirm immediate rider dispatch.</p>
+                    <div class="text-xs font-black text-amber-950">Instant Advance Payment (Adjusted in Final Bill) *</div>
+                    <p id="advanceNoteText" class="text-[11px] text-amber-800">Pay via GPay, PhonePe, Paytm, UPI or Card — auto-confirmed in 1 second (no UTR needed).</p>
                   </div>
                   <span id="advanceAmountPill" class="text-sm font-black px-2.5 py-1 rounded-xl bg-amber-500 text-white shrink-0">₹500</span>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-12 lg:grid-cols-1 gap-3 items-center bg-white rounded-xl p-3 border border-amber-200">
-                  <div class="sm:col-span-5 lg:col-span-1 flex flex-col items-center">
-                    <div class="w-36 h-36 rounded-xl border border-slate-200 bg-white p-1.5 flex items-center justify-center overflow-hidden shadow-xs">
-                      <img id="upiQrImg" src="" alt="AARS Enterprise UPI Payment QR Code" class="w-full h-full object-contain" />
-                    </div>
-                    <span class="text-[10px] font-bold text-slate-500 mt-1">Scan via GPay / PhonePe / Paytm</span>
+                <!-- Razorpay Pay Box (Hidden once verified) -->
+                <div id="rzpPayActionBox" class="bg-white rounded-xl p-3.5 border border-amber-200 space-y-2.5">
+                  <div class="flex items-center justify-between text-[11px] font-bold text-slate-600">
+                    <span>Secured by Razorpay</span>
+                    <span class="text-emerald-700">UPI • GPay • PhonePe • Cards</span>
                   </div>
-                  <div class="sm:col-span-7 lg:col-span-1 space-y-2 text-xs">
-                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-2">
-                      <div class="text-[10px] text-slate-500 font-semibold">UPI Number / Merchant</div>
-                      <div class="font-black text-slate-900">7003514908 • AARS Enterprise</div>
-                    </div>
-                    <a id="upiDeepLink" href="#"
-                       class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
-                      <span>💳</span><span id="upiPayBtnLabel">Pay ₹500 via UPI App</span>
-                    </a>
-                    <div>
-                      <label class="block text-[11px] font-bold text-slate-700 mb-1">Enter UPI UTR / Transaction Ref No. *</label>
-                      <input id="custUtr" type="text" oninput="validateCheckout()"
-                             placeholder="Last 6–12 digits of UPI Ref / UTR"
-                             class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:border-amber-600 outline-none" />
-                    </div>
-                  </div>
+                  <button id="rzpPayBtn" type="button" onclick="startRazorpayPayment()" disabled
+                          class="w-full py-3 px-4 rounded-xl bg-slate-200 text-slate-400 text-xs sm:text-sm font-black flex items-center justify-center gap-2 transition shadow-xs cursor-not-allowed">
+                    <span>💳</span><span id="rzpPayBtnLabel">Pay ₹500 Advance &amp; Auto-Confirm</span>
+                  </button>
+                  <div id="rzpPayStatusBox" class="hidden text-[11px] font-bold rounded-xl p-2.5"></div>
                 </div>
+
+                <!-- Verified Payment Receipt Box (Shown once Razorpay succeeds) -->
+                <div id="rzpPaidReceiptBox" class="hidden bg-emerald-50 border border-emerald-300 rounded-xl p-3.5 space-y-1">
+                  <div class="text-xs font-black text-emerald-900 flex items-center gap-1.5">
+                    <span>✅</span><span>Advance Paid &amp; Order Auto-Confirmed!</span>
+                  </div>
+                  <div id="rzpPaymentIdText" class="text-[11px] font-mono font-bold text-emerald-800"></div>
+                  <p class="text-[10px] text-emerald-700">Your order is saved to AARS Enterprise. Tap WhatsApp on the right to share live location with the rider.</p>
+                </div>
+
                 <p class="text-[10px] leading-relaxed text-amber-900 font-medium border-t border-amber-200/80 pt-2">
                   <strong>Disclaimer:</strong> Prices may change without prior notice based on updated company rates, and availability depends on distributor stock. If stock is unavailable, the order may be cancelled and your paid advance/order money will be refunded in full.
                 </p>
@@ -810,6 +809,7 @@
     };
 
     const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwJM5PNQPxtzmRNNXmWLGFCe_aucupBr-VAvVbHPSlPWirVcftCr4rfEV97jiE5bb7c/exec";
+    const RAZORPAY_KEY_ID = "rzp_live_U9x6U51MfMXJoN";
 
     const BUSINESS = {
       name: "AARS Enterprise",
@@ -1038,6 +1038,8 @@
       selectedBattery: null,
       selectedSlot: INSTALLATION_SLOTS[0],
       gps: null,
+      paymentVerified: null,
+      paymentInProgress: false,
 
       // Option C: Auth, Profile & CRM State
       authUser: null,
@@ -1541,7 +1543,7 @@
             </span>
           </div>
           <div class="text-[11px] text-slate-600">
-            Vehicle: <strong>${o.vehicle}</strong> • Advance Paid: <strong>₹${Number(o.advance || 0).toLocaleString("en-IN")}</strong> (UTR: <span class="font-mono">${o.utr}</span>)
+            Vehicle: <strong>${o.vehicle}</strong> • Advance Paid: <strong>₹${Number(o.advance || 0).toLocaleString("en-IN")}</strong> (Ref: <span class="font-mono">${o.utr}</span>)
           </div>
         </div>
       `).join("");
@@ -1654,7 +1656,7 @@
                   <th class="py-2.5 pr-3">Customer</th>
                   <th class="py-2.5 pr-3">Battery</th>
                   <th class="py-2.5 pr-3">Bill / Advance</th>
-                  <th class="py-2.5 pr-3">UTR</th>
+                  <th class="py-2.5 pr-3">Payment ID</th>
                   <th class="py-2.5">GPS &amp; Address</th>
                 </tr>
               </thead>
@@ -1746,7 +1748,7 @@
         ]);
         filename = `AARS_Customer_Leads_${new Date().toISOString().slice(0, 10)}.csv`;
       } else {
-        headers = ["Order ID", "Date & Time", "Customer Name", "Email", "Mobile", "Vehicle", "Category", "Battery Model", "Part Code", "MRP", "Discount", "Old Battery Exchange", "Rebate", "Delivery Charge", "Final Bill", "Advance Paid", "Balance On Spot", "UPI UTR", "Slot", "Pincode", "Address", "GPS Coordinates", "Google Maps Link"];
+        headers = ["Order ID", "Date & Time", "Customer Name", "Email", "Mobile", "Vehicle", "Category", "Battery Model", "Part Code", "MRP", "Discount", "Old Battery Exchange", "Rebate", "Delivery Charge", "Final Bill", "Advance Paid", "Balance On Spot", "Payment ID", "Slot", "Pincode", "Address", "GPS Coordinates", "Google Maps Link"];
         rows = state.allOrders.map((o) => [
           o.orderId || "",
           formatDateTime(o.createdAt),
@@ -2002,7 +2004,7 @@
     }
 
     // =========================================================================
-    // 10. CHECKOUT MODAL, AUTO-FILL, LOGGING, GPS & UPI QR
+    // 10. CHECKOUT MODAL, AUTO-FILL, LOGGING, GPS & RAZORPAY AUTO-CONFIRM
     // =========================================================================
     async function logBatteryPriceView(item, pricing) {
       if (!state.profile) return;
@@ -2051,6 +2053,8 @@
       const item = CATALOGUE.find((b) => b.id === batteryId);
       if (!item) return;
       state.selectedBattery = item;
+      state.paymentVerified = null;
+      state.paymentInProgress = false;
 
       const p = calcPricing(item, state.exchangeOld);
       const rules = CATEGORY_RULES[item.category];
@@ -2100,7 +2104,7 @@
             <span>Final Bill Amount</span><span>₹${p.finalPayable.toLocaleString("en-IN")}</span>
           </div>
           <div class="flex justify-between text-amber-800 font-bold">
-            <span>Compulsory Booking Advance (UPI Now)</span><span>₹${p.advance.toLocaleString("en-IN")}</span>
+            <span>Compulsory Booking Advance (UPI / Card)</span><span>₹${p.advance.toLocaleString("en-IN")}</span>
           </div>
           <div class="flex justify-between text-[#0F3D99] font-extrabold">
             <span>Balance Payable After Installation</span><span>₹${p.balanceOnSpot.toLocaleString("en-IN")}</span>
@@ -2108,15 +2112,11 @@
         </div>
       `;
 
-      const upiUrl = `upi://pay?pa=${encodeURIComponent(BUSINESS.upiId)}&pn=${encodeURIComponent(BUSINESS.name)}&am=${p.advance}&cu=INR&tn=${encodeURIComponent("Advance " + item.id)}`;
-      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUrl)}`;
-      const qrImg = document.getElementById("upiQrImg");
-      qrImg.onerror = () => { qrImg.src = qrSrc; };
-      qrImg.src = "upi-qr.png";
-
       document.getElementById("advanceAmountPill").textContent = `₹${p.advance.toLocaleString("en-IN")}`;
-      document.getElementById("upiPayBtnLabel").textContent = `Pay ₹${p.advance.toLocaleString("en-IN")} via UPI App`;
-      document.getElementById("upiDeepLink").href = upiUrl;
+      document.getElementById("rzpPayBtnLabel").textContent = `Pay ₹${p.advance.toLocaleString("en-IN")} Advance & Auto-Confirm`;
+      document.getElementById("rzpPayActionBox").classList.remove("hidden");
+      document.getElementById("rzpPaidReceiptBox").classList.add("hidden");
+      document.getElementById("rzpPayStatusBox").classList.add("hidden");
 
       document.getElementById("copyFeedback").classList.add("hidden");
       document.getElementById("checkoutModal").classList.remove("hidden");
@@ -2199,7 +2199,7 @@
       validateCheckout();
     }
 
-    async function saveOrderToCloud() {
+    async function saveOrderToCloud(skipSheetOrderAppend = false) {
       const item = state.selectedBattery;
       if (!item) return;
       const p = calcPricing(item, state.exchangeOld);
@@ -2211,7 +2211,7 @@
       const vehicle = document.getElementById("custVehicle").value.trim();
       const pin = document.getElementById("custPincode").value.trim();
       const addr = document.getElementById("custAddress").value.trim();
-      const utr = document.getElementById("custUtr").value.trim();
+      const paymentRef = state.paymentVerified?.paymentId || "RAZORPAY_VERIFIED";
 
       const orderData = {
         uid: state.profile?.uid || "guest",
@@ -2240,8 +2240,9 @@
         finalPayable: p.finalPayable,
         advance: p.advance,
         balanceOnSpot: p.balanceOnSpot,
-        utr,
-        status: "Confirmed (WhatsApp Dispatched)",
+        utr: paymentRef,
+        razorpayOrderId: state.paymentVerified?.razorpayOrderId || "",
+        status: "Paid & Auto-Confirmed (Razorpay)",
       };
 
       if (state.profile) {
@@ -2262,9 +2263,167 @@
         state.allOrders.unshift(orderData);
       }
 
-      syncToGoogleSheet("order", { ...orderData, timestampText: formatDateTime(now) });
+      if (!skipSheetOrderAppend) {
+        syncToGoogleSheet("order", { ...orderData, timestampText: formatDateTime(now) });
+      }
       if (state.profile) {
         syncToGoogleSheet("lead", { ...state.profile, timestampText: formatDateTime(now) });
+      }
+      return orderData;
+    }
+
+    async function startRazorpayPayment() {
+      if (state.paymentInProgress || state.paymentVerified) return;
+      const item = state.selectedBattery;
+      if (!item) return;
+
+      const statusBox = document.getElementById("rzpPayStatusBox");
+      const payBtn = document.getElementById("rzpPayBtn");
+      const payLabel = document.getElementById("rzpPayBtnLabel");
+      const p = calcPricing(item, state.exchangeOld);
+
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const vehicle = document.getElementById("custVehicle").value.trim();
+      const pin = document.getElementById("custPincode").value.trim();
+      const addr = document.getElementById("custAddress").value.trim();
+
+      state.paymentInProgress = true;
+      payBtn.disabled = true;
+      payLabel.textContent = "Creating secure Razorpay checkout...";
+      statusBox.classList.add("hidden");
+
+      try {
+        if (typeof window.Razorpay === "undefined") {
+          throw new Error("Razorpay checkout script is still loading. Please try again in a second.");
+        }
+
+        const createRes = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "create_razorpay_order",
+            payload: {
+              batteryId: item.id,
+              category: item.category,
+              finalPayable: p.finalPayable,
+              customerName: name,
+              phone,
+              email: state.profile?.email || "",
+            },
+          }),
+        });
+        const orderInfo = await createRes.json();
+        if (!orderInfo.ok || !orderInfo.orderId) {
+          throw new Error(orderInfo.error || "Could not create Razorpay order.");
+        }
+
+        const rzp = new window.Razorpay({
+          key: RAZORPAY_KEY_ID,
+          amount: orderInfo.amount,
+          currency: orderInfo.currency || "INR",
+          name: BUSINESS.name,
+          description: `Booking Advance — ${item.model}`,
+          order_id: orderInfo.orderId,
+          prefill: {
+            name,
+            email: state.profile?.email || "",
+            contact: phone,
+          },
+          theme: { color: "#0F3D99" },
+          modal: {
+            ondismiss: () => {
+              state.paymentInProgress = false;
+              payLabel.textContent = `Pay ₹${p.advance.toLocaleString("en-IN")} Advance & Auto-Confirm`;
+              validateCheckout();
+            },
+          },
+          handler: async (response) => {
+            payLabel.textContent = "Verifying payment signature...";
+            try {
+              const now = Date.now();
+              const orderId = "AARS-" + String(now).slice(-6);
+              const verifyPayload = {
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                orderData: {
+                  orderId,
+                  timestampText: formatDateTime(now),
+                  customerName: name,
+                  email: state.profile?.email || "",
+                  phone,
+                  vehicle,
+                  category: item.category,
+                  batteryModel: item.model,
+                  batteryId: item.id,
+                  mrp: p.mrp,
+                  discountAmt: p.discountAmt,
+                  exchangeOld: state.exchangeOld,
+                  rebateAmt: p.rebateAmt,
+                  deliveryFee: p.deliveryFee,
+                  finalPayable: p.finalPayable,
+                  advance: p.advance,
+                  balanceOnSpot: p.balanceOnSpot,
+                  slot: state.selectedSlot,
+                  pincode: pin,
+                  address: addr,
+                  gpsText: state.gps?.text || "",
+                  gpsLink: state.gps?.link || "",
+                },
+              };
+
+              const verifyRes = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+                method: "POST",
+                redirect: "follow",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "verify_razorpay_payment", payload: verifyPayload }),
+              });
+              const verifyJson = await verifyRes.json();
+              if (!verifyJson.ok || !verifyJson.verified) {
+                throw new Error(verifyJson.error || "Payment verification failed.");
+              }
+
+              state.paymentVerified = {
+                paymentId: response.razorpay_payment_id,
+                razorpayOrderId: response.razorpay_order_id,
+              };
+              state.paymentInProgress = false;
+
+              await saveOrderToCloud(true);
+
+              document.getElementById("rzpPayActionBox").classList.add("hidden");
+              document.getElementById("rzpPaidReceiptBox").classList.remove("hidden");
+              document.getElementById("rzpPaymentIdText").textContent = `Verified Payment ID: ${response.razorpay_payment_id}`;
+              validateCheckout();
+            } catch (verErr) {
+              state.paymentInProgress = false;
+              statusBox.className = "text-[11px] font-bold rounded-xl p-2.5 bg-red-50 text-red-700 border border-red-200";
+              statusBox.textContent = "⚠️ Verification error: " + verErr.message + " (Ref: " + response.razorpay_payment_id + ")";
+              statusBox.classList.remove("hidden");
+              validateCheckout();
+            }
+          },
+        });
+
+        rzp.on("payment.failed", (resp) => {
+          state.paymentInProgress = false;
+          statusBox.className = "text-[11px] font-bold rounded-xl p-2.5 bg-red-50 text-red-700 border border-red-200";
+          statusBox.textContent = "⚠️ Payment failed: " + (resp.error?.description || "Please try again.");
+          statusBox.classList.remove("hidden");
+          payLabel.textContent = `Pay ₹${p.advance.toLocaleString("en-IN")} Advance & Auto-Confirm`;
+          validateCheckout();
+        });
+
+        rzp.open();
+      } catch (err) {
+        state.paymentInProgress = false;
+        statusBox.className = "text-[11px] font-bold rounded-xl p-2.5 bg-red-50 text-red-700 border border-red-200";
+        statusBox.textContent = "⚠️ " + (err.message || "Could not launch payment.");
+        statusBox.classList.remove("hidden");
+        payLabel.textContent = `Pay ₹${p.advance.toLocaleString("en-IN")} Advance & Auto-Confirm`;
+        validateCheckout();
       }
     }
 
@@ -2277,11 +2436,11 @@
       const vehicle = document.getElementById("custVehicle").value.trim();
       const pin = document.getElementById("custPincode").value.trim();
       const addr = document.getElementById("custAddress").value.trim();
-      const utr = document.getElementById("custUtr").value.trim();
+      const payRef = state.paymentVerified?.paymentId || "Pending";
       const gpsLine = state.gps ? `${state.gps.text}\nMap: ${state.gps.link}` : "Pending";
 
       return [
-        `🔋 *NEW DOORSTEP BATTERY ORDER — ${BUSINESS.name}*`,
+        `🔋 *VERIFIED DOORSTEP BATTERY ORDER — ${BUSINESS.name}*`,
         `GSTIN: ${BUSINESS.gstNo}`,
         `----------------------------------`,
         `*Battery:* ${item.model} (${item.ah})`,
@@ -2291,7 +2450,7 @@
         `*Old Battery Exchange:* ${state.exchangeOld ? `Yes (-₹${p.rebateAmt.toLocaleString("en-IN")})` : "No"}`,
         `*Delivery Charge:* ${p.deliveryFee > 0 ? `₹${p.deliveryFee}` : "FREE"}`,
         `*Final Bill:* ₹${p.finalPayable.toLocaleString("en-IN")}`,
-        `*Booking Advance Paid (UPI):* ₹${p.advance.toLocaleString("en-IN")} (UTR: ${utr})`,
+        `*Advance Paid (Razorpay Verified):* ₹${p.advance.toLocaleString("en-IN")} (ID: ${payRef})`,
         `*Balance Payable on Installation:* ₹${p.balanceOnSpot.toLocaleString("en-IN")}`,
         `----------------------------------`,
         `*Customer:* ${name}`,
@@ -2311,7 +2470,6 @@
       const vehicle = document.getElementById("custVehicle").value.trim();
       const pin = document.getElementById("custPincode").value.trim();
       const addr = document.getElementById("custAddress").value.trim();
-      const utr = document.getElementById("custUtr").value.trim();
 
       const pinStatus = document.getElementById("pincodeStatus");
       const pinOk = isKolkataPincode(pin);
@@ -2325,14 +2483,30 @@
         pinStatus.textContent = "❌ Kolkata pincodes (700001–700163) only.";
       }
 
-      const missing = [];
-      if (!name) missing.push("Your Full Name");
-      if (!/^\d{10}$/.test(phone)) missing.push("Valid 10-digit Mobile Number");
-      if (!vehicle) missing.push("Vehicle or Inverter Model");
-      if (!pinOk) missing.push("Valid Kolkata Pincode (700001–700163)");
-      if (!addr) missing.push("Full Address & Landmark");
-      if (!state.gps) missing.push("Mandatory Live GPS Location");
-      if (utr.length < 6) missing.push("Compulsory UPI Advance UTR / Ref No. (min 6 chars)");
+      const missingDetails = [];
+      if (!name) missingDetails.push("Your Full Name");
+      if (!/^\d{10}$/.test(phone)) missingDetails.push("Valid 10-digit Mobile Number");
+      if (!vehicle) missingDetails.push("Vehicle or Inverter Model");
+      if (!pinOk) missingDetails.push("Valid Kolkata Pincode (700001–700163)");
+      if (!addr) missingDetails.push("Full Address & Landmark");
+      if (!state.gps) missingDetails.push("Mandatory Live GPS Location");
+
+      const rzpPayBtn = document.getElementById("rzpPayBtn");
+      if (rzpPayBtn && !state.paymentInProgress) {
+        if (missingDetails.length === 0 && !state.paymentVerified) {
+          rzpPayBtn.disabled = false;
+          rzpPayBtn.className = "w-full py-3 px-4 rounded-xl bg-[#0F3D99] hover:bg-[#0B2A6F] text-white text-xs sm:text-sm font-black flex items-center justify-center gap-2 transition shadow-md cursor-pointer";
+        } else {
+          rzpPayBtn.disabled = true;
+          rzpPayBtn.className = "w-full py-3 px-4 rounded-xl bg-slate-200 text-slate-400 text-xs sm:text-sm font-black flex items-center justify-center gap-2 transition shadow-xs cursor-not-allowed";
+        }
+      }
+
+      const missing = [...missingDetails];
+      if (missingDetails.length === 0 && !state.paymentVerified) {
+        const adv = state.selectedBattery ? calcPricing(state.selectedBattery, state.exchangeOld).advance : 500;
+        missing.push(`Pay ₹${adv.toLocaleString("en-IN")} Advance via Razorpay (on the left) to auto-confirm`);
+      }
 
       const missingBox = document.getElementById("missingBox");
       const missingList = document.getElementById("missingList");
@@ -2357,7 +2531,6 @@
         e.preventDefault();
         return false;
       }
-      saveOrderToCloud();
       return true;
     }
 
@@ -2372,10 +2545,8 @@
       ta.select();
       try {
         document.execCommand("copy");
-        fb.textContent = "✅ Order message copied & saved! Paste it into WhatsApp (7003514908).";
+        fb.textContent = "✅ Verified order message copied! Paste it into WhatsApp (7003514908).";
         fb.classList.remove("hidden");
-        const waBtn = document.getElementById("whatsappOrderBtn");
-        if (waBtn.getAttribute("href") !== "#") saveOrderToCloud();
       } catch (err) {
         fb.textContent = "⚠️ Could not copy automatically. Please use the WhatsApp button above.";
         fb.classList.remove("hidden");
@@ -2412,6 +2583,7 @@
       onSlotChange,
       captureGPS,
       handleManualGps,
+      startRazorpayPayment,
       validateCheckout,
       handleOrderClick,
       copyOrderMessage,
