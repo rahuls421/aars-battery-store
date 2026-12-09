@@ -19,14 +19,15 @@
       to { transform: translateY(0); opacity: 1; }
     }
     .animate-slide-up { animation: slideUp 0.25s ease-out forwards; }
+    .price-blur { filter: blur(5px); user-select: none; pointer-events: none; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
 
   <!-- ==================== TOP STICKY HEADER ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
-    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
-      <!-- AARS Enterprise Brand Logo (Royal Blue + Red Swoosh A) -->
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2.5">
+      <!-- AARS Enterprise Brand Logo -->
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0F3D99] to-[#1347B8] flex items-center justify-center shadow-sm shrink-0 border border-blue-800/30">
           <svg viewBox="0 0 64 64" class="w-8 h-8" aria-label="AARS Enterprise Logo">
@@ -44,21 +45,40 @@
       </div>
 
       <!-- Desktop Quick Navigation -->
-      <nav class="hidden md:flex items-center gap-5 text-xs font-bold text-slate-600">
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-bold text-slate-600">
         <a href="#catalogueSection" class="hover:text-[#0F3D99] transition">Battery Catalogue</a>
         <a href="#whyAarsSection" class="hover:text-[#0F3D99] transition">Our Services</a>
         <a href="#contactSection" class="hover:text-[#0F3D99] transition">Store &amp; GST</a>
       </nav>
 
-      <!-- Direct Call & WhatsApp Buttons -->
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Account / Admin + Call / WhatsApp Buttons -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Owner Admin Dashboard Button (Shown ONLY for OWNER_ADMIN_EMAILS) -->
+        <button id="navAdminBtn" type="button" onclick="openAdminModal()"
+                class="hidden px-2.5 sm:px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-xs transition items-center gap-1 cursor-pointer">
+          <span>📊</span><span class="hidden sm:inline">Admin</span>
+        </button>
+
+        <!-- Member Sign In Button (Guest State) -->
+        <button id="navSignInBtn" type="button" onclick="openAuthModal(null)"
+                class="px-3 py-2 rounded-xl bg-[#0F3D99] hover:bg-[#0B2A6F] text-white text-xs font-extrabold shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+          <span>🔓</span><span>Unlock Prices</span>
+        </button>
+
+        <!-- Signed-in Profile Pill -->
+        <button id="navProfileBtn" type="button" onclick="openProfileModal()"
+                class="hidden px-2.5 sm:px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#0F3D99] text-xs font-extrabold transition items-center gap-1.5 cursor-pointer">
+          <span id="navAvatarInitial" class="w-6 h-6 rounded-full bg-[#0F3D99] text-white text-[10px] font-black flex items-center justify-center">U</span>
+          <span id="navProfileName" class="hidden sm:inline max-w-[90px] truncate">Profile</span>
+        </button>
+
         <a href="tel:7003514908"
-           class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition flex items-center gap-1.5">
-          <span>📞</span><span class="hidden sm:inline">7003514908</span>
+           class="px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition flex items-center gap-1">
+          <span>📞</span><span class="hidden md:inline">7003514908</span>
         </a>
         <a id="navWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer"
-           class="px-3.5 py-2 rounded-xl bg-[#009944] hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs transition flex items-center gap-1.5">
-          <span>💬</span><span>WhatsApp</span>
+           class="px-3 py-2 rounded-xl bg-[#009944] hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs transition flex items-center gap-1">
+          <span>💬</span><span class="hidden sm:inline">WhatsApp</span>
         </a>
       </div>
     </div>
@@ -117,8 +137,8 @@
       <!-- 3-Step Fitment Strip -->
       <div class="mt-5 grid grid-cols-3 gap-2.5 sm:gap-4 text-center">
         <div class="bg-white/10 border border-white/15 rounded-xl p-2.5 sm:p-3">
-          <div class="text-xs sm:text-sm font-extrabold">1. Pick Battery</div>
-          <div class="text-[10px] sm:text-xs text-blue-100">Car, Bike or Inverter</div>
+          <div class="text-xs sm:text-sm font-extrabold">1. Sign In &amp; Unlock</div>
+          <div class="text-[10px] sm:text-xs text-blue-100">5-Sec Google Verification</div>
         </div>
         <div class="bg-white/10 border border-white/15 rounded-xl p-2.5 sm:p-3">
           <div class="text-xs sm:text-sm font-extrabold">2. Share Live GPS</div>
@@ -135,9 +155,40 @@
   <!-- ==================== MAIN CATALOGUE SECTION ==================== -->
   <main id="catalogueSection" class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 lg:py-7 space-y-5">
 
+    <!-- Member Price Lock Notice Banner (Hidden once unlocked) -->
+    <div id="memberLockBanner" class="bg-gradient-to-r from-amber-50 via-blue-50 to-emerald-50 border border-blue-200 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
+      <div class="flex items-start gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-[#0F3D99] text-white flex items-center justify-center text-base shrink-0 shadow-xs">🔐</div>
+        <div>
+          <div class="text-xs sm:text-sm font-black text-slate-900">Member-Only AARS Discounted Rates &amp; Exchange Rebates</div>
+          <p class="text-[11px] sm:text-xs text-slate-600 mt-0.5">
+            Official Company MRPs are visible to everyone. Sign in with Google once to unlock <strong>10%–15% OFF</strong>, instant exchange rebates &amp; your saved vehicle profile.
+          </p>
+        </div>
+      </div>
+      <button type="button" onclick="openAuthModal(null)"
+              class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#0F3D99] hover:bg-[#0B2A6F] text-white text-xs font-extrabold shadow-sm transition cursor-pointer shrink-0 flex items-center justify-center gap-2">
+        <span>🔓</span><span>Sign In with Google to Unlock</span>
+      </button>
+    </div>
+
+    <!-- Unlocked Welcome Strip (Shown once signed in & profile complete) -->
+    <div id="memberUnlockedBanner" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="text-xs sm:text-sm font-bold text-emerald-900 flex items-center gap-2">
+        <span>✅</span>
+        <span id="unlockedWelcomeText">Member prices unlocked!</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openProfileModal()"
+                class="text-xs font-extrabold text-[#0F3D99] bg-white border border-blue-200 hover:bg-blue-50 px-3 py-1.5 rounded-lg transition cursor-pointer">
+          👤 My Profile &amp; Orders
+        </button>
+      </div>
+    </div>
+
     <!-- Category Tabs + Search + Brand Filter + Exchange Toggle -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-3.5 sm:p-4 lg:p-5 space-y-3.5">
-      <!-- Row 1: Category Tabs + Exchange Toggle (side-by-side on Desktop) -->
+      <!-- Row 1: Category Tabs + Exchange Toggle -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
         <div class="lg:col-span-7 grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl">
           <button id="tab4W" type="button" onclick="setCategory('4-Wheeler')"
@@ -154,7 +205,7 @@
           </button>
         </div>
 
-        <!-- Old Battery Exchange Toggle Bar (Final rebate only, no per-kg formula) -->
+        <!-- Old Battery Exchange Toggle Bar -->
         <div class="lg:col-span-5 flex items-center justify-between gap-3 bg-emerald-50/80 border border-emerald-200 rounded-xl px-3.5 py-2">
           <div class="min-w-0">
             <div class="text-xs sm:text-sm font-extrabold text-emerald-900 flex items-center gap-1.5">
@@ -193,7 +244,7 @@
         </div>
       </div>
 
-      <!-- Row 3: 4-Wheeler Series Sub-Filter Bar (scrolls on mobile, wraps cleanly on PC) -->
+      <!-- Row 3: 4-Wheeler Series Sub-Filter Bar -->
       <div id="seriesFilterBar" class="flex items-center gap-1.5 overflow-x-auto lg:flex-wrap no-scrollbar pb-0.5"></div>
     </section>
 
@@ -207,7 +258,7 @@
       </div>
     </div>
 
-    <!-- Battery Cards Grid (1 col mobile, 2 cols tablet, 3 cols desktop PC) -->
+    <!-- Battery Cards Grid -->
     <section id="catalogueGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 lg:gap-4"></section>
 
     <!-- ==================== KOLKATA SERVICES PHOTO SHOWCASE ==================== -->
@@ -217,7 +268,6 @@
         <span class="text-[11px] sm:text-xs font-bold text-[#1347B8]">100% Genuine Stock</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 lg:gap-4">
-        <!-- Card 1: Car Fitment -->
         <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition">
           <div class="h-36 sm:h-40 lg:h-44 bg-slate-200 overflow-hidden">
             <img src="Service Areas _ RS Battery – Car Battery NCR.jpg"
@@ -230,7 +280,6 @@
             <p class="text-[11px] sm:text-xs text-slate-500 mt-1">Free alternator &amp; voltage check with every doorstep car installation.</p>
           </div>
         </div>
-        <!-- Card 2: 2-Wheeler Replacement -->
         <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition">
           <div class="h-36 sm:h-40 lg:h-44 bg-slate-200 overflow-hidden">
             <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=80"
@@ -243,7 +292,6 @@
             <p class="text-[11px] sm:text-xs text-slate-500 mt-1">Factory-charged Amaron Pro Rider &amp; Exide Xplore fitted at your doorstep.</p>
           </div>
         </div>
-        <!-- Card 3: Home Inverter -->
         <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition">
           <div class="h-36 sm:h-40 lg:h-44 bg-slate-200 overflow-hidden">
             <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80"
@@ -270,8 +318,13 @@
             </svg>
           </div>
           <div>
-          <span class="text-slate-400 font-semibold">Service Coverage &amp; Hours:</span><br />
-          <span class="text-white font-medium">Kolkata (700001–700163) • 60-Min Delivery: 11 AM – 9 PM Only</span>
+            <div class="text-sm sm:text-base font-black text-white">AARS ENTERPRISE</div>
+            <div class="text-[11px] text-slate-400">Authorized Multi-Brand Battery Dealer • GSTIN: 19AJRPS0835P1Z8</div>
+          </div>
+        </div>
+        <div class="text-xs">
+          <span class="text-slate-400 font-semibold">Express Delivery Hours:</span>
+          <span class="text-amber-300 font-bold ml-1">11:00 AM – 9:00 PM Only</span>
         </div>
       </div>
 
@@ -286,7 +339,7 @@
         </div>
         <div>
           <span class="text-slate-400 font-semibold">Service Coverage:</span><br />
-          <span class="text-white font-medium">Kolkata Doorstep Delivery (Pincodes 700001–700163)</span>
+          <span class="text-white font-medium">Kolkata Doorstep Delivery (Pincodes 700001–700163) • 60-Min Delivery: 11 AM – 9 PM Only</span>
         </div>
       </div>
 
@@ -298,7 +351,255 @@
     </footer>
   </main>
 
-  <!-- ==================== CHECKOUT SLIDE-UP / DESKTOP MODAL ==================== -->
+  <!-- ==================== 1. GOOGLE SIGN-IN & PROFILE UNLOCK MODAL ==================== -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-950/70 backdrop-blur-xs" onclick="closeAuthModal()"></div>
+    <div class="relative z-10 flex items-end sm:items-center justify-center min-h-full p-0 sm:p-4">
+      <div class="animate-slide-up bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
+        <!-- Modal Header -->
+        <div class="px-5 py-4 bg-gradient-to-r from-[#0F3D99] to-[#1347B8] text-white flex items-center justify-between">
+          <div>
+            <h3 class="text-sm sm:text-base font-black">Unlock AARS Member Prices</h3>
+            <p class="text-[11px] text-blue-100">Instant 10%–15% OFF &amp; Old Battery Exchange Rebates</p>
+          </div>
+          <button type="button" onclick="closeAuthModal()"
+                  class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <!-- Step 1: Google Sign-In -->
+          <div id="authStepGoogle" class="space-y-4">
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5 text-xs text-slate-700 space-y-1.5">
+              <div class="font-extrabold text-[#0F3D99]">Why sign in once?</div>
+              <ul class="space-y-1 text-[11px]">
+                <li>✅ Unlocks exclusive Kolkata dealer discounts &amp; exchange rates</li>
+                <li>✅ Saves your vehicle, address &amp; battery warranty history</li>
+                <li>✅ Zero password needed — 1-tap Google verification</li>
+              </ul>
+            </div>
+
+            <!-- Live Google Sign-In Button (Used when Firebase Config is plugged in) -->
+            <button id="googleSignInBtn" type="button" onclick="signInWithGoogle()"
+                    class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 hover:border-[#0F3D99] text-slate-800 text-sm font-extrabold flex items-center justify-center gap-3 shadow-xs transition cursor-pointer">
+              <svg class="w-5 h-5" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+              </svg>
+              <span>Continue with Google</span>
+            </button>
+
+            <!-- Preview / Demo Sign-In Helper (Automatically hidden once real Firebase Config is pasted!) -->
+            <div id="previewDemoAuthBox" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 space-y-2.5">
+              <div class="text-[11px] font-extrabold text-amber-900">🛠️ Preview / Setup Mode (Firebase Keys Not Pasted Yet)</div>
+              <p class="text-[10px] text-amber-800 leading-relaxed">
+                Paste your Firebase config in <code class="font-mono bg-amber-100 px-1 rounded">CUSTOM_FIREBASE_CONFIG</code> to activate real Google OAuth on GitHub Pages. Meanwhile, test both roles right here:
+              </p>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="demoSignIn('customer')"
+                        class="py-2 px-2.5 rounded-xl bg-[#0F3D99] hover:bg-[#0B2A6F] text-white text-[11px] font-extrabold transition cursor-pointer">
+                  👤 Test as Customer
+                </button>
+                <button type="button" onclick="demoSignIn('admin')"
+                        class="py-2 px-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-extrabold transition cursor-pointer">
+                  📊 Test as Owner Admin
+                </button>
+              </div>
+            </div>
+
+            <div id="authErrorMsg" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
+          </div>
+
+          <!-- Step 2: One-Time Profile Completion -->
+          <div id="authStepProfile" class="hidden space-y-3">
+            <div class="flex items-center gap-2.5 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
+              <span class="text-lg">✅</span>
+              <div class="text-xs">
+                <div class="font-extrabold text-emerald-900">Google Verified!</div>
+                <div id="authVerifiedEmail" class="text-[11px] text-emerald-700 font-medium"></div>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-600">Complete your 1-time customer profile to unlock all AARS discounted prices:</p>
+
+            <div class="space-y-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Full Name *</label>
+                <input id="regName" type="text" placeholder="Your full name"
+                       class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:border-[#1347B8] outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">10-Digit Mobile / WhatsApp Number *</label>
+                <input id="regPhone" type="tel" maxlength="10" placeholder="98300XXXXX"
+                       class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:border-[#1347B8] outline-none" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Vehicle / Inverter Model *</label>
+                  <input id="regVehicle" type="text" placeholder="e.g., Maruti Swift / Activa 6G"
+                         class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:border-[#1347B8] outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Kolkata Pincode (Optional)</label>
+                  <input id="regPincode" type="text" maxlength="6" placeholder="e.g., 700006"
+                         class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:border-[#1347B8] outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <div id="regErrorMsg" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
+
+            <button type="button" onclick="saveUserProfile()"
+                    class="w-full py-3 px-4 rounded-2xl bg-[#009944] hover:bg-emerald-700 text-white text-sm font-black shadow-md transition cursor-pointer">
+              🔓 Save Profile &amp; Unlock All Prices
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. CUSTOMER "MY PROFILE" & ORDER HISTORY MODAL ==================== -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-950/65 backdrop-blur-xs" onclick="closeProfileModal()"></div>
+    <div class="relative z-10 flex items-end sm:items-center justify-center min-h-full p-0 sm:p-4">
+      <div class="animate-slide-up bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+        <div class="px-5 py-4 bg-gradient-to-r from-[#0F3D99] to-[#1347B8] text-white flex items-center justify-between shrink-0">
+          <div>
+            <h3 class="text-sm sm:text-base font-black">My AARS Customer Profile</h3>
+            <p id="profileEmailSubtitle" class="text-[11px] text-blue-100"></p>
+          </div>
+          <button type="button" onclick="closeProfileModal()"
+                  class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <div class="p-5 overflow-y-auto space-y-5">
+          <!-- Saved Customer Details -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="text-xs font-black uppercase tracking-wider text-slate-600">Saved Contact &amp; Vehicle</div>
+              <span id="profileSaveToast" class="hidden text-[11px] font-bold text-emerald-700">✅ Saved!</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Full Name</label>
+                <input id="profName" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm outline-none focus:border-[#1347B8]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Mobile Number</label>
+                <input id="profPhone" type="tel" maxlength="10" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm outline-none focus:border-[#1347B8]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Vehicle / Inverter Model</label>
+                <input id="profVehicle" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm outline-none focus:border-[#1347B8]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Kolkata Pincode</label>
+                <input id="profPincode" type="text" maxlength="6" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm outline-none focus:border-[#1347B8]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Saved Address &amp; Landmark</label>
+              <input id="profAddress" type="text" placeholder="Flat/House No., Street, Area" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm outline-none focus:border-[#1347B8]" />
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button type="button" onclick="updateSavedProfile()"
+                      class="px-4 py-2 rounded-xl bg-[#0F3D99] hover:bg-[#0B2A6F] text-white text-xs font-extrabold transition cursor-pointer">
+                💾 Save Profile Changes
+              </button>
+              <button type="button" onclick="signOutUser()"
+                      class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-extrabold transition cursor-pointer">
+                Sign Out
+              </button>
+            </div>
+          </div>
+
+          <!-- Past Orders List -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-black uppercase tracking-wider text-slate-600">My Past Battery Orders</div>
+            <div id="myOrdersList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. PRIVATE OWNER ADMIN DASHBOARD & EXCEL EXPORT ==================== -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-950/75 backdrop-blur-xs" onclick="closeAdminModal()"></div>
+    <div class="relative z-10 flex items-center justify-center min-h-full p-2 sm:p-5">
+      <div class="bg-white w-full max-w-6xl rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+        <!-- Admin Header -->
+        <div class="px-5 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-lg">📊</span>
+              <h3 class="text-sm sm:text-base font-black">AARS Enterprise — Owner CRM &amp; Excel Export</h3>
+            </div>
+            <p id="adminSubtitle" class="text-[11px] text-slate-400">Private dashboard for verified leads, price-checkers &amp; confirmed orders</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="exportAdminCSV('customers')"
+                    class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer">
+              📥 Excel: Leads
+            </button>
+            <button type="button" onclick="exportAdminCSV('orders')"
+                    class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition cursor-pointer">
+              📥 Excel: Orders
+            </button>
+            <button type="button" onclick="closeAdminModal()"
+                    class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold cursor-pointer">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin KPI Strip & Tabs -->
+        <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50 space-y-3 shrink-0">
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+            <div class="bg-white border border-slate-200 rounded-2xl p-3">
+              <div class="text-[11px] font-bold text-slate-500">Registered Leads</div>
+              <div id="kpiLeads" class="text-xl sm:text-2xl font-black text-[#0F3D99]">0</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-3">
+              <div class="text-[11px] font-bold text-slate-500">Confirmed Orders</div>
+              <div id="kpiOrders" class="text-xl sm:text-2xl font-black text-emerald-700">0</div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-3">
+              <div class="text-[11px] font-bold text-slate-500">Total Order Value</div>
+              <div id="kpiRevenue" class="text-xl sm:text-2xl font-black text-slate-900">₹0</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="adminTabLeads" type="button" onclick="setAdminTab('leads')"
+                    class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white cursor-pointer">
+              👥 Customer Leads
+            </button>
+            <button id="adminTabOrders" type="button" onclick="setAdminTab('orders')"
+                    class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white border border-slate-200 text-slate-700 cursor-pointer">
+              📦 Confirmed Orders
+            </button>
+            <button id="adminTabViews" type="button" onclick="setAdminTab('views')"
+                    class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white border border-slate-200 text-slate-700 cursor-pointer">
+              👀 Price Checks
+            </button>
+            <span id="adminExportToast" class="hidden text-xs font-bold text-emerald-700 ml-auto">✅ Excel (.csv) downloaded!</span>
+          </div>
+        </div>
+
+        <!-- Admin Table Container -->
+        <div id="adminTableContainer" class="p-4 sm:p-5 overflow-auto flex-1 bg-white"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. CHECKOUT SLIDE-UP / DESKTOP MODAL ==================== -->
   <div id="checkoutModal" class="fixed inset-0 z-50 hidden">
     <div class="absolute inset-0 bg-slate-950/65 backdrop-blur-xs" onclick="closeCheckout()"></div>
     <div class="relative z-10 flex items-end sm:items-center justify-center min-h-full p-0 sm:p-4 lg:p-6">
@@ -316,16 +617,14 @@
           </button>
         </div>
 
-        <!-- Drawer Body (1 col on Mobile, 2 cols on PC) -->
+        <!-- Drawer Body -->
         <div class="p-4 sm:p-5 lg:p-6 overflow-y-auto">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
 
             <!-- LEFT COLUMN (Desktop): Summary + UPI Advance Payment -->
             <div class="lg:col-span-5 space-y-4">
-              <!-- Selected Battery Price Breakdown -->
               <div id="checkoutSummaryCard" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2"></div>
 
-              <!-- Compulsory UPI Advance Payment Section -->
               <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                   <div>
@@ -338,8 +637,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-12 lg:grid-cols-1 gap-3 items-center bg-white rounded-xl p-3 border border-amber-200">
                   <div class="sm:col-span-5 lg:col-span-1 flex flex-col items-center">
                     <div class="w-36 h-36 rounded-xl border border-slate-200 bg-white p-1.5 flex items-center justify-center overflow-hidden shadow-xs">
-                      <img id="upiQrImg" src="" alt="AARS Enterprise UPI Payment QR Code"
-                           class="w-full h-full object-contain" />
+                      <img id="upiQrImg" src="" alt="AARS Enterprise UPI Payment QR Code" class="w-full h-full object-contain" />
                     </div>
                     <span class="text-[10px] font-bold text-slate-500 mt-1">Scan via GPay / PhonePe / Paytm</span>
                   </div>
@@ -368,7 +666,6 @@
 
             <!-- RIGHT COLUMN (Desktop): Customer Form + Mandatory GPS + Dispatch CTA -->
             <div class="lg:col-span-7 space-y-4">
-              <!-- Customer Details -->
               <div class="space-y-3">
                 <div class="text-xs font-black uppercase tracking-wider text-slate-500">1. Customer &amp; Vehicle Details</div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -407,7 +704,7 @@
 
                 <div>
                   <label class="block text-[11px] font-bold text-slate-700 mb-1">Installation Time Slot (11 AM – 9 PM Only)</label>
-                  <select id="custSlot" onchange="state.selectedSlot = this.value; validateCheckout();"
+                  <select id="custSlot" onchange="onSlotChange(this.value)"
                           class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-medium focus:border-[#1347B8] outline-none">
                     <option value="🚨 60-Min Express Delivery (11 AM – 9 PM Only)">🚨 60-Min Express Delivery (11 AM – 9 PM Only)</option>
                     <option value="Today — Midday (11 AM – 2 PM)">Today — Midday (11 AM – 2 PM)</option>
@@ -436,7 +733,6 @@
 
                 <div id="gpsStatusBox" class="hidden text-[11px] rounded-xl p-2.5 font-semibold"></div>
 
-                <!-- Manual Coordinate / Maps Link Fallback -->
                 <div id="gpsManualFallback" class="hidden space-y-1.5 pt-1 border-t border-blue-200">
                   <label class="block text-[11px] font-bold text-slate-700">GPS blocked by preview/browser? Paste Coordinates or Google Maps Pin Link *</label>
                   <input id="manualGpsInput" type="text" oninput="handleManualGps(this.value)"
@@ -472,11 +768,47 @@
     </div>
   </div>
 
-  <!-- ==================== APPLICATION SCRIPT ==================== -->
-  <script>
+  <!-- ==================== APPLICATION + FIREBASE MODULE SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithCustomToken,
+      signInAnonymously,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      collection,
+      query,
+      where,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
     // =========================================================================
-    // 1. BUSINESS CONFIG & CATEGORY RULES
+    // 1. OWNER ADMIN & LIVE FIREBASE CONFIG (aars-battery-store)
     // =========================================================================
+    const OWNER_ADMIN_EMAILS = [
+      "rahuls421@gmail.com",
+      "demo-owner@aarsenterprise.in"
+    ];
+
+    const CUSTOM_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBwG5LSw5IuhQ46MAqm54bi3vMUzUjxWUE",
+      authDomain: "aars-battery-store.firebaseapp.com",
+      projectId: "aars-battery-store",
+      storageBucket: "aars-battery-store.firebasestorage.app",
+      messagingSenderId: "61472506573",
+      appId: "1:61472506573:web:fc29f225334df742675f84"
+    };
+
     const BUSINESS = {
       name: "AARS Enterprise",
       address: "153A, Acharya Prafulla Chandra Road, Kolkata 700006",
@@ -502,7 +834,6 @@
 
     // =========================================================================
     // 2. COMPLETE BATTERY CATALOGUE (14 Amaron 2W + 108 Amaron Auto + Exide + Inverter)
-    //    Rebates are pre-calculated internally (35Ah = ₹800, scaled by capacity)
     // =========================================================================
     const CATALOGUE = [
       // ---------------- 2-WHEELERS: ALL 14 AMARON 2W MRPs (w.e.f. 18.10.26) + EXIDE ----------------
@@ -629,7 +960,7 @@
       { id: "AAM-BL-BL1300RMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL1300RMF", ah: "120-130 Ah", mrp: 13536, rebate: 2600, warranty: "18M", fits: "Tata LPT/LPK 1613/2518, Ashok Leyland Trucks, JCB 3DX, 75–125 KVA Gensets" },
       { id: "AAM-BL-BL1500RMF", brand: "Amaron", series: "BLACK (Old)", category: "4-Wheeler", model: "Amaron BLACK (Old) BL1500RMF", ah: "150 Ah", mrp: 16084, rebate: 2900, warranty: "18M", fits: "Heavy Buses, Multi-Axle Trucks & 150Ah Commercial Equipment" },
 
-      // --- AMARON HIWAY (9 Models — Commercial Trucks, Buses & Gensets) ---
+      // --- AMARON HIWAY (9 Models) ---
       { id: "AAM-HW-HC620D31R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY HC620D31R", ah: "80 Ah", mrp: 9082, rebate: 1850, warranty: "24M (18F+6P)", fits: "Ashok Leyland Partner/Mitr, BharatBenz Medium Trucks, Eicher 10.50–11.12, SML Isuzu, Force Trump" },
       { id: "AAM-HW-NT650H29R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY NT650H29R", ah: "90 Ah", mrp: 9886, rebate: 2100, warranty: "24M (18F+6P)", fits: "Tata 709/909/1109, Ashok Leyland Guru/Ecomet, 10–30 KVA Gensets" },
       { id: "AAM-HW-NT700E41R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY NT700E41R", ah: "100 Ah", mrp: 11430, rebate: 2100, warranty: "24M (18F+6P)", fits: "Tata/Ashok Leyland Boss/Captain, Force Traveller 26-Seater, JCB 2DX/3DXL, 35–63 KVA Gensets" },
@@ -640,7 +971,7 @@
       { id: "AAM-HW-HC180D04R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY HC180D04R", ah: "180 Ah", mrp: 21332, rebate: 3300, warranty: "24M (18F+6P)", fits: "Volvo B7R/B9R/B11R/FM/FH Buses & Trucks, Heavy Excavators, 250–625 KVA Gensets" },
       { id: "AAM-HW-HCX20H52R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY HCX20H52R", ah: "200 Ah", mrp: 22131, rebate: 3700, warranty: "24M (18F+6P)", fits: "BharatBenz 16T Bus Chassis, Ashok Leyland 12M FE, Mining Dumpers, Caterpillar/BEML/Komatsu Heavy Machinery" },
 
-      // --- AMARON HARVEST (6 Models — Tractors & Agricultural) ---
+      // --- AMARON HARVEST (6 Models) ---
       { id: "AAM-HR-TR500D31L", brand: "Amaron", series: "HARVEST", category: "4-Wheeler", model: "Amaron HARVEST TR500D31L", ah: "75-80 Ah", mrp: 8989, rebate: 1850, warranty: "36M (18F+18P)", fits: "Eicher, Escorts Farmtrac/Powertrac, HMT, Indo Farm, Mahindra Yuvo, Same Deutz-Fahr Tractors (Left)" },
       { id: "AAM-HR-TR500D31R", brand: "Amaron", series: "HARVEST", category: "4-Wheeler", model: "Amaron HARVEST TR500D31R", ah: "75-80 Ah", mrp: 8989, rebate: 1850, warranty: "36M (18F+18P)", fits: "Sonalika DI, Massey Ferguson, New Holland, Preet, Standard, Escorts, Mahindra Tractors (Right)" },
       { id: "AAM-HR-NT600H29L", brand: "Amaron", series: "HARVEST", category: "4-Wheeler", model: "Amaron HARVEST NT600H29L", ah: "90 Ah", mrp: 9691, rebate: 2100, warranty: "36M (18F+18P)", fits: "Heavy 50–90 HP Tractors (HMT 4022/5022, Farmtrac, John Deere — Left)" },
@@ -652,7 +983,7 @@
       { id: "EX-ML38B20L", brand: "Exide", series: "Mileage", category: "4-Wheeler", model: "Exide Mileage ML38B20L", ah: "35 Ah", mrp: 5400, rebate: 800, warranty: "60M (30F+30P)", fits: "Maruti Swift, Dzire, Baleno, WagonR, Alto, Honda City, Amaze (P)" },
       { id: "EX-MLDIN55", brand: "Exide", series: "Mileage", category: "4-Wheeler", model: "Exide Mileage MLDIN55", ah: "55 Ah", mrp: 9400, rebate: 1200, warranty: "60M (30F+30P)", fits: "Hyundai Creta, Tata Nexon, VW Polo, Skoda Rapid" },
 
-      // ---------------- HOME INVERTER (10% OFF MRP, FREE DELIVERY, ₹2,000 ADVANCE) ----------------
+      // ---------------- HOME INVERTER ----------------
       { id: "AM-CR-150TT", brand: "Amaron", series: "Current", category: "Home Inverter", model: "Amaron Current CR-TT150 (150 Ah)", ah: "150 Ah", mrp: 17900, rebate: 2900, warranty: "60M (36F+24P)", fits: "Tall Tubular Home Inverter • 2BHK/3BHK Flats, Luminous/Microtek/Amaron Sine Wave UPS" },
       { id: "AM-CR-165TT", brand: "Amaron", series: "Current", category: "Home Inverter", model: "Amaron Current CR-TT165 (165 Ah)", ah: "165 Ah", mrp: 19400, rebate: 3100, warranty: "60M (36F+24P)", fits: "High-Backup Tall Tubular Inverter • 3BHK Homes, Shops & Offices" },
       { id: "EX-IMTT1500", brand: "Exide", series: "InvaMaster", category: "Home Inverter", model: "Exide InvaMaster IMTT1500 (150 Ah)", ah: "150 Ah", mrp: 17500, rebate: 2900, warranty: "60M (36F+24P)", fits: "Tall Tubular Home Inverter • Reliable Backup for Fans, Lights, Wi-Fi & TV" },
@@ -661,7 +992,38 @@
     ];
 
     // =========================================================================
-    // 3. STATE & PRICING CALCULATOR
+    // 3. FIREBASE INITIALIZATION (Supports Both Live GitHub Pages & Preview Mode)
+    // =========================================================================
+    const appId = typeof __app_id !== "undefined" ? __app_id : "aars-enterprise-kolkata";
+    const hasCustomFirebase = CUSTOM_FIREBASE_CONFIG.apiKey && !CUSTOM_FIREBASE_CONFIG.apiKey.startsWith("PASTE_");
+    const hasEnvFirebase = typeof __firebase_config !== "undefined" && __firebase_config;
+
+    let fbApp = null;
+    let auth = null;
+    let db = null;
+    let isLiveGoogleOAuth = false;
+    let unsubLeads = null;
+    let unsubOrders = null;
+    let unsubViews = null;
+
+    try {
+      if (hasCustomFirebase) {
+        fbApp = initializeApp(CUSTOM_FIREBASE_CONFIG);
+        auth = getAuth(fbApp);
+        db = getFirestore(fbApp);
+        isLiveGoogleOAuth = true;
+      } else if (hasEnvFirebase) {
+        fbApp = initializeApp(JSON.parse(__firebase_config));
+        auth = getAuth(fbApp);
+        db = getFirestore(fbApp);
+        isLiveGoogleOAuth = false;
+      }
+    } catch (err) {
+      console.error("Firebase init error:", err);
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE
     // =========================================================================
     const SERIES_LIST = ["All", "PRO", "FLO", "GO", "DURO & JADE", "BLACK (New)", "BLACK (Old)", "HIWAY", "HARVEST"];
 
@@ -674,7 +1036,23 @@
       selectedBattery: null,
       selectedSlot: INSTALLATION_SLOTS[0],
       gps: null,
+
+      // Option C: Auth, Profile & CRM State
+      authUser: null,        // Firebase auth user or preview identity { uid, email, displayName }
+      firebaseReady: false,  // Underlying Firebase auth complete
+      profile: null,         // { uid, name, email, phone, vehicle, pincode, address }
+      pricesUnlocked: false, // True once signed in + profile completed
+      pendingBatteryId: null,
+      adminTab: "leads",
+      allLeads: [],
+      allOrders: [],
+      allViews: [],
     };
+
+    function isAdminUser() {
+      const em = (state.authUser?.email || state.profile?.email || "").toLowerCase();
+      return OWNER_ADMIN_EMAILS.map((x) => x.toLowerCase()).includes(em);
+    }
 
     function calcPricing(item, exchangeOld) {
       const rules = CATEGORY_RULES[item.category];
@@ -703,8 +1081,700 @@
       return /^\d{6}$/.test(cleaned) && Number(cleaned) >= 700001 && Number(cleaned) <= 700163;
     }
 
+    function formatDateTime(ts) {
+      if (!ts) return "-";
+      try {
+        return new Date(ts).toLocaleString("en-IN", {
+          day: "2-digit", month: "short", year: "numeric",
+          hour: "2-digit", minute: "2-digit"
+        });
+      } catch {
+        return "-";
+      }
+    }
+
     // =========================================================================
-    // 4. LOCAL PHOTO PREVIEW HANDLER
+    // 5. FIRESTORE SYNC & AUTH LIFECYCLE
+    // =========================================================================
+    function attachFirestoreListeners() {
+      if (!db || !state.firebaseReady) return;
+      detachFirestoreListeners();
+
+      const ordersCol = collection(db, "artifacts", appId, "public", "data", "orders");
+
+      if (isAdminUser()) {
+        // Owner Admin: Live access to all leads, orders & price checks
+        const leadsCol = collection(db, "artifacts", appId, "public", "data", "customers");
+        unsubLeads = onSnapshot(
+          leadsCol,
+          (snap) => {
+            const rows = [];
+            snap.forEach((d) => rows.push({ _id: d.id, ...d.data() }));
+            rows.sort((a, b) => (b.lastActiveAt || b.createdAt || 0) - (a.lastActiveAt || a.createdAt || 0));
+            state.allLeads = rows;
+            if (!document.getElementById("adminModal").classList.contains("hidden")) renderAdminPanel();
+          },
+          (err) => console.error("Customers listener error:", err)
+        );
+
+        unsubOrders = onSnapshot(
+          ordersCol,
+          (snap) => {
+            const rows = [];
+            snap.forEach((d) => rows.push({ _id: d.id, ...d.data() }));
+            rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            state.allOrders = rows;
+            if (!document.getElementById("profileModal").classList.contains("hidden")) renderMyOrders();
+            if (!document.getElementById("adminModal").classList.contains("hidden")) renderAdminPanel();
+          },
+          (err) => console.error("Orders listener error:", err)
+        );
+
+        const viewsCol = collection(db, "artifacts", appId, "public", "data", "price_views");
+        unsubViews = onSnapshot(
+          viewsCol,
+          (snap) => {
+            const rows = [];
+            snap.forEach((d) => rows.push({ _id: d.id, ...d.data() }));
+            rows.sort((a, b) => (b.viewedAt || 0) - (a.viewedAt || 0));
+            state.allViews = rows;
+            if (!document.getElementById("adminModal").classList.contains("hidden")) renderAdminPanel();
+          },
+          (err) => console.error("Price views listener error:", err)
+        );
+      } else if (state.authUser?.uid) {
+        // Regular Customer: Scoped query so they only read their own order history
+        const myOrdersQuery = query(ordersCol, where("uid", "==", state.authUser.uid));
+        unsubOrders = onSnapshot(
+          myOrdersQuery,
+          (snap) => {
+            const rows = [];
+            snap.forEach((d) => rows.push({ _id: d.id, ...d.data() }));
+            rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            state.allOrders = rows;
+            if (!document.getElementById("profileModal").classList.contains("hidden")) renderMyOrders();
+          },
+          (err) => console.error("My orders listener error:", err)
+        );
+      }
+    }
+
+    function detachFirestoreListeners() {
+      if (unsubLeads) { unsubLeads(); unsubLeads = null; }
+      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+      if (unsubViews) { unsubViews(); unsubViews = null; }
+    }
+
+    async function initAuthSystem() {
+      if (isLiveGoogleOAuth && auth) {
+        // Real Live Website Mode (GitHub Pages with Owner's Firebase Project)
+        onAuthStateChanged(auth, async (user) => {
+          if (user) {
+            state.authUser = {
+              uid: user.uid,
+              email: user.email || "",
+              displayName: user.displayName || "",
+            };
+            state.firebaseReady = true;
+            updateAuthUI();
+            attachFirestoreListeners();
+            await loadExistingUserProfile(user.uid, user.email, user.displayName);
+          } else {
+            state.authUser = null;
+            state.firebaseReady = false;
+            state.profile = null;
+            state.pricesUnlocked = false;
+            detachFirestoreListeners();
+            updateAuthUI();
+            renderCatalogue();
+          }
+        });
+      } else if (hasEnvFirebase && auth) {
+        // Preview Sandbox Mode: authenticate Firebase quietly first (Rule 3)
+        try {
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+          state.firebaseReady = true;
+          attachFirestoreListeners();
+        } catch (err) {
+          console.error("Preview auth init error:", err);
+        }
+        updateAuthUI();
+      } else {
+        updateAuthUI();
+      }
+    }
+
+    async function loadExistingUserProfile(uid, email, displayName) {
+      if (!db || !state.firebaseReady) return;
+      try {
+        const ref = doc(db, "artifacts", appId, "users", uid, "profile", "main");
+        const snap = await getDoc(ref);
+        if (snap.exists() && snap.data().phone) {
+          state.profile = snap.data();
+          state.pricesUnlocked = true;
+          closeAuthModal();
+          updateAuthUI();
+          renderCatalogue();
+          if (state.pendingBatteryId) {
+            const bid = state.pendingBatteryId;
+            state.pendingBatteryId = null;
+            openCheckout(bid);
+          }
+        } else {
+          // Signed into Google, now show Step 2 (1-Time Profile Completion)
+          showProfileCompletionStep(email, displayName);
+        }
+      } catch (err) {
+        console.error("Load profile error:", err);
+        showProfileCompletionStep(email, displayName);
+      }
+    }
+
+    // =========================================================================
+    // 6. AUTH MODAL & PROFILE COMPLETION HANDLERS
+    // =========================================================================
+    function openAuthModal(batteryId) {
+      state.pendingBatteryId = batteryId || null;
+      document.getElementById("authErrorMsg").classList.add("hidden");
+      document.getElementById("regErrorMsg").classList.add("hidden");
+
+      if (state.authUser && !state.pricesUnlocked) {
+        showProfileCompletionStep(state.authUser.email, state.authUser.displayName);
+      } else {
+        document.getElementById("authStepGoogle").classList.remove("hidden");
+        document.getElementById("authStepProfile").classList.add("hidden");
+        if (!isLiveGoogleOAuth) {
+          document.getElementById("previewDemoAuthBox").classList.remove("hidden");
+        } else {
+          document.getElementById("previewDemoAuthBox").classList.add("hidden");
+        }
+      }
+      document.getElementById("authModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function showProfileCompletionStep(email, displayName) {
+      document.getElementById("authStepGoogle").classList.add("hidden");
+      document.getElementById("authStepProfile").classList.remove("hidden");
+      document.getElementById("authVerifiedEmail").textContent = email || "Verified Account";
+      document.getElementById("regName").value = displayName || "";
+      document.getElementById("authModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    async function signInWithGoogle() {
+      const errBox = document.getElementById("authErrorMsg");
+      errBox.classList.add("hidden");
+
+      if (!isLiveGoogleOAuth || !auth) {
+        // Guide owner in Preview mode if keys haven't been pasted yet
+        errBox.textContent = "ℹ️ Real Google Pop-up activates once you paste your Firebase keys in CUSTOM_FIREBASE_CONFIG. Use the Test buttons below to preview right now!";
+        errBox.classList.remove("hidden");
+        document.getElementById("previewDemoAuthBox").classList.remove("hidden");
+        return;
+      }
+
+      try {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+        const result = await signInWithPopup(auth, provider);
+        const u = result.user;
+        state.authUser = { uid: u.uid, email: u.email || "", displayName: u.displayName || "" };
+        state.firebaseReady = true;
+        attachFirestoreListeners();
+        await loadExistingUserProfile(u.uid, u.email, u.displayName);
+      } catch (err) {
+        console.error("Google Sign-In error:", err);
+        if (err.code === "auth/unauthorized-domain") {
+          errBox.textContent = "ℹ️ Google Sign-In works on your authorized live link (https://rahuls421.github.io/aars-battery-store/). Upload index.html to GitHub Pages to test live OAuth!";
+        } else {
+          errBox.textContent = "⚠️ Google Sign-In could not complete: " + (err.message || "Please allow popups and try again.");
+        }
+        errBox.classList.remove("hidden");
+      }
+    }
+
+    function demoSignIn(role) {
+      const activeUid = auth?.currentUser?.uid || ("demo-" + role + "-" + Date.now());
+      if (role === "admin") {
+        state.authUser = {
+          uid: activeUid,
+          email: "demo-owner@aarsenterprise.in",
+          displayName: "AARS Owner (Admin)",
+        };
+        state.profile = {
+          uid: activeUid,
+          name: "AARS Owner",
+          email: "demo-owner@aarsenterprise.in",
+          phone: "7003514908",
+          vehicle: "Shop Admin",
+          pincode: "700006",
+          address: "153A, APC Road, Kolkata",
+          createdAt: Date.now(),
+          lastActiveAt: Date.now(),
+        };
+        state.pricesUnlocked = true;
+        closeAuthModal();
+        updateAuthUI();
+        renderCatalogue();
+        openAdminModal();
+      } else {
+        state.authUser = {
+          uid: activeUid,
+          email: "kolkata.customer@gmail.com",
+          displayName: "Arjun Sen",
+        };
+        showProfileCompletionStep(state.authUser.email, state.authUser.displayName);
+      }
+    }
+
+    async function saveUserProfile() {
+      const name = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const vehicle = document.getElementById("regVehicle").value.trim();
+      const pincode = document.getElementById("regPincode").value.trim();
+      const errBox = document.getElementById("regErrorMsg");
+      errBox.classList.add("hidden");
+
+      if (!name) {
+        errBox.textContent = "Please enter your Full Name.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if (!/^\d{10}$/.test(phone)) {
+        errBox.textContent = "Please enter a valid 10-digit Mobile / WhatsApp number.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if (!vehicle) {
+        errBox.textContent = "Please enter your Vehicle or Inverter model.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const now = Date.now();
+      const uid = state.authUser?.uid || ("user-" + now);
+      const email = state.authUser?.email || "";
+      const pendingItem = state.pendingBatteryId ? CATALOGUE.find((b) => b.id === state.pendingBatteryId) : null;
+
+      const profileData = {
+        uid,
+        name,
+        email,
+        phone,
+        vehicle,
+        pincode,
+        address: state.profile?.address || "",
+        lastViewedBattery: pendingItem ? `${pendingItem.model} (${pendingItem.id})` : "Storefront Browsing",
+        createdAt: state.profile?.createdAt || now,
+        lastActiveAt: now,
+      };
+
+      state.profile = profileData;
+      state.pricesUnlocked = true;
+
+      // Save to Firestore (Private profile + Public CRM leads list)
+      if (db && state.firebaseReady) {
+        try {
+          await setDoc(doc(db, "artifacts", appId, "users", uid, "profile", "main"), profileData, { merge: true });
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "customers", uid), profileData, { merge: true });
+        } catch (err) {
+          console.error("Save profile Firestore error:", err);
+        }
+      } else {
+        // In-memory fallback if opened without Firebase
+        const idx = state.allLeads.findIndex((l) => l.uid === uid);
+        if (idx >= 0) state.allLeads[idx] = profileData;
+        else state.allLeads.unshift(profileData);
+      }
+
+      closeAuthModal();
+      updateAuthUI();
+      renderCatalogue();
+
+      if (state.pendingBatteryId) {
+        const bid = state.pendingBatteryId;
+        state.pendingBatteryId = null;
+        openCheckout(bid);
+      }
+    }
+
+    function updateAuthUI() {
+      const signInBtn = document.getElementById("navSignInBtn");
+      const profBtn = document.getElementById("navProfileBtn");
+      const adminBtn = document.getElementById("navAdminBtn");
+      const lockBanner = document.getElementById("memberLockBanner");
+      const unlockedBanner = document.getElementById("memberUnlockedBanner");
+
+      if (state.pricesUnlocked && state.profile) {
+        signInBtn.classList.add("hidden");
+        profBtn.classList.remove("hidden");
+        profBtn.classList.add("flex");
+        document.getElementById("navProfileName").textContent = state.profile.name.split(" ")[0] || "Profile";
+        document.getElementById("navAvatarInitial").textContent = (state.profile.name[0] || "U").toUpperCase();
+
+        lockBanner.classList.add("hidden");
+        unlockedBanner.classList.remove("hidden");
+        document.getElementById("unlockedWelcomeText").textContent =
+          `Welcome, ${state.profile.name}! Member discounts & exchange rebates are unlocked for your ${state.profile.vehicle}.`;
+      } else {
+        signInBtn.classList.remove("hidden");
+        profBtn.classList.add("hidden");
+        profBtn.classList.remove("flex");
+        lockBanner.classList.remove("hidden");
+        unlockedBanner.classList.add("hidden");
+      }
+
+      if (isAdminUser()) {
+        adminBtn.classList.remove("hidden");
+        adminBtn.classList.add("flex");
+      } else {
+        adminBtn.classList.add("hidden");
+        adminBtn.classList.remove("flex");
+      }
+    }
+
+    // =========================================================================
+    // 7. CUSTOMER "MY PROFILE" DRAWER
+    // =========================================================================
+    function openProfileModal() {
+      if (!state.profile) {
+        openAuthModal(null);
+        return;
+      }
+      document.getElementById("profileEmailSubtitle").textContent = state.profile.email || "Verified Customer";
+      document.getElementById("profName").value = state.profile.name || "";
+      document.getElementById("profPhone").value = state.profile.phone || "";
+      document.getElementById("profVehicle").value = state.profile.vehicle || "";
+      document.getElementById("profPincode").value = state.profile.pincode || "";
+      document.getElementById("profAddress").value = state.profile.address || "";
+      document.getElementById("profileSaveToast").classList.add("hidden");
+
+      renderMyOrders();
+      document.getElementById("profileModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    async function updateSavedProfile() {
+      if (!state.profile) return;
+      const updated = {
+        ...state.profile,
+        name: document.getElementById("profName").value.trim() || state.profile.name,
+        phone: document.getElementById("profPhone").value.trim() || state.profile.phone,
+        vehicle: document.getElementById("profVehicle").value.trim() || state.profile.vehicle,
+        pincode: document.getElementById("profPincode").value.trim(),
+        address: document.getElementById("profAddress").value.trim(),
+        lastActiveAt: Date.now(),
+      };
+      state.profile = updated;
+
+      if (db && state.firebaseReady) {
+        try {
+          await setDoc(doc(db, "artifacts", appId, "users", updated.uid, "profile", "main"), updated, { merge: true });
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "customers", updated.uid), updated, { merge: true });
+        } catch (err) {
+          console.error("Update profile error:", err);
+        }
+      }
+
+      updateAuthUI();
+      const toast = document.getElementById("profileSaveToast");
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2500);
+    }
+
+    function renderMyOrders() {
+      const box = document.getElementById("myOrdersList");
+      const uid = state.profile?.uid;
+      const myOrders = state.allOrders.filter((o) => o.uid === uid);
+
+      if (myOrders.length === 0) {
+        box.innerHTML = `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center text-xs text-slate-500">
+            No battery orders placed yet. Your doorstep orders and warranty details will appear here automatically.
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = myOrders.map((o) => `
+        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-1.5 shadow-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-black text-slate-900">${o.batteryModel} (${o.ah})</div>
+              <div class="text-[10px] font-mono text-slate-500">${o.orderId} • ${formatDateTime(o.createdAt)}</div>
+            </div>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+              ₹${Number(o.finalPayable || 0).toLocaleString("en-IN")}
+            </span>
+          </div>
+          <div class="text-[11px] text-slate-600">
+            Vehicle: <strong>${o.vehicle}</strong> • Advance Paid: <strong>₹${Number(o.advance || 0).toLocaleString("en-IN")}</strong> (UTR: <span class="font-mono">${o.utr}</span>)
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function signOutUser() {
+      if (isLiveGoogleOAuth && auth) {
+        try { await signOut(auth); } catch (err) { console.error(err); }
+      }
+      state.authUser = null;
+      state.profile = null;
+      state.pricesUnlocked = false;
+      closeProfileModal();
+      closeAdminModal();
+      updateAuthUI();
+      renderCatalogue();
+    }
+
+    // =========================================================================
+    // 8. OWNER ADMIN CRM DASHBOARD & 1-CLICK EXCEL (CSV) EXPORT
+    // =========================================================================
+    function openAdminModal() {
+      if (!isAdminUser()) return;
+      document.getElementById("adminModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      renderAdminPanel();
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function setAdminTab(tab) {
+      state.adminTab = tab;
+      const tabs = { leads: "adminTabLeads", orders: "adminTabOrders", views: "adminTabViews" };
+      Object.entries(tabs).forEach(([k, id]) => {
+        const btn = document.getElementById(id);
+        btn.className = k === tab
+          ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white cursor-pointer"
+          : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white border border-slate-200 text-slate-700 cursor-pointer";
+      });
+      renderAdminPanel();
+    }
+
+    function renderAdminPanel() {
+      document.getElementById("kpiLeads").textContent = state.allLeads.length;
+      document.getElementById("kpiOrders").textContent = state.allOrders.length;
+      const rev = state.allOrders.reduce((acc, o) => acc + (Number(o.finalPayable) || 0), 0);
+      document.getElementById("kpiRevenue").textContent = "₹" + rev.toLocaleString("en-IN");
+
+      const container = document.getElementById("adminTableContainer");
+
+      if (state.adminTab === "leads") {
+        if (state.allLeads.length === 0) {
+          container.innerHTML = `<div class="text-center py-10 text-xs text-slate-500">No customer leads captured yet. Every visitor who unlocks prices will appear here live.</div>`;
+          return;
+        }
+        container.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] text-slate-500 uppercase">
+                  <th class="py-2.5 pr-3">Date / Time</th>
+                  <th class="py-2.5 pr-3">Customer</th>
+                  <th class="py-2.5 pr-3">Mobile</th>
+                  <th class="py-2.5 pr-3">Vehicle</th>
+                  <th class="py-2.5 pr-3">Last Battery Viewed</th>
+                  <th class="py-2.5">Quick Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.allLeads.map((l) => {
+                  const followMsg = `Hi ${l.name || ""}, thank you for checking battery prices at AARS Enterprise (APC Road, Kolkata) for your ${l.vehicle || "vehicle"}. We have fresh stock ready for 60-min doorstep installation (11 AM – 9 PM). Let us know if we can help!`;
+                  const waUrl = `https://api.whatsapp.com/send?phone=91${(l.phone || "").replace(/\D/g, "")}&text=${encodeURIComponent(followMsg)}`;
+                  return `
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-2.5 pr-3 whitespace-nowrap text-slate-500">${formatDateTime(l.lastActiveAt || l.createdAt)}</td>
+                      <td class="py-2.5 pr-3">
+                        <div class="font-bold text-slate-900">${l.name || "-"}</div>
+                        <div class="text-[10px] text-slate-500">${l.email || "-"}</div>
+                      </td>
+                      <td class="py-2.5 pr-3 font-mono font-bold text-slate-800">${l.phone || "-"}</td>
+                      <td class="py-2.5 pr-3">${l.vehicle || "-"} ${l.pincode ? `<span class="text-[10px] text-slate-400">(${l.pincode})</span>` : ""}</td>
+                      <td class="py-2.5 pr-3 text-[#0F3D99] font-semibold">${l.lastViewedBattery || "-"}</td>
+                      <td class="py-2.5 whitespace-nowrap">
+                        <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-[11px]">
+                          💬 Follow Up
+                        </a>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (state.adminTab === "orders") {
+        if (state.allOrders.length === 0) {
+          container.innerHTML = `<div class="text-center py-10 text-xs text-slate-500">No confirmed orders recorded yet.</div>`;
+          return;
+        }
+        container.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] text-slate-500 uppercase">
+                  <th class="py-2.5 pr-3">Order / Date</th>
+                  <th class="py-2.5 pr-3">Customer</th>
+                  <th class="py-2.5 pr-3">Battery</th>
+                  <th class="py-2.5 pr-3">Bill / Advance</th>
+                  <th class="py-2.5 pr-3">UTR</th>
+                  <th class="py-2.5">GPS &amp; Address</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.allOrders.map((o) => `
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 pr-3 whitespace-nowrap">
+                      <div class="font-mono font-bold text-slate-900">${o.orderId || "-"}</div>
+                      <div class="text-[10px] text-slate-500">${formatDateTime(o.createdAt)}</div>
+                    </td>
+                    <td class="py-2.5 pr-3">
+                      <div class="font-bold text-slate-900">${o.customerName}</div>
+                      <div class="text-[10px] font-mono text-slate-600">${o.phone} • ${o.vehicle}</div>
+                    </td>
+                    <td class="py-2.5 pr-3">
+                      <div class="font-bold text-[#0F3D99]">${o.batteryModel}</div>
+                      <div class="text-[10px] text-slate-500">${o.batteryId} • Exch: ${o.exchangeOld ? "Yes" : "No"}</div>
+                    </td>
+                    <td class="py-2.5 pr-3 whitespace-nowrap">
+                      <div class="font-black text-slate-900">₹${Number(o.finalPayable || 0).toLocaleString("en-IN")}</div>
+                      <div class="text-[10px] text-amber-700 font-bold">Adv: ₹${Number(o.advance || 0).toLocaleString("en-IN")} | Bal: ₹${Number(o.balanceOnSpot || 0).toLocaleString("en-IN")}</div>
+                    </td>
+                    <td class="py-2.5 pr-3 font-mono text-[11px] font-bold text-emerald-700">${o.utr || "-"}</td>
+                    <td class="py-2.5">
+                      <div class="text-[11px] text-slate-700 max-w-xs truncate">${o.address} (${o.pincode})</div>
+                      ${o.gpsLink ? `<a href="${o.gpsLink}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-blue-600 hover:underline">📍 Open Google Maps Pin</a>` : ""}
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        if (state.allViews.length === 0) {
+          container.innerHTML = `<div class="text-center py-10 text-xs text-slate-500">No individual battery quote clicks logged yet.</div>`;
+          return;
+        }
+        container.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] text-slate-500 uppercase">
+                  <th class="py-2.5 pr-3">Time</th>
+                  <th class="py-2.5 pr-3">Customer</th>
+                  <th class="py-2.5 pr-3">Mobile</th>
+                  <th class="py-2.5 pr-3">Battery Checked</th>
+                  <th class="py-2.5">Quoted Net Price</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${state.allViews.map((v) => `
+                  <tr class="hover:bg-slate-50">
+                    <td class="py-2.5 pr-3 whitespace-nowrap text-slate-500">${formatDateTime(v.viewedAt)}</td>
+                    <td class="py-2.5 pr-3 font-bold text-slate-900">${v.customerName} <span class="text-[10px] font-normal text-slate-500">(${v.email})</span></td>
+                    <td class="py-2.5 pr-3 font-mono font-bold">${v.phone}</td>
+                    <td class="py-2.5 pr-3 font-semibold text-[#0F3D99]">${v.batteryModel} <span class="text-[10px] text-slate-400">(${v.batteryId})</span></td>
+                    <td class="py-2.5 font-black text-emerald-700">₹${Number(v.netPrice || 0).toLocaleString("en-IN")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function escapeCsv(val) {
+      const str = String(val ?? "").replace(/"/g, '""');
+      return `"${str}"`;
+    }
+
+    function exportAdminCSV(type) {
+      let headers = [];
+      let rows = [];
+      let filename = "";
+
+      if (type === "customers") {
+        headers = ["Date & Time", "Name", "Verified Email", "Mobile", "Vehicle / Inverter", "Kolkata Pincode", "Address", "Last Battery Viewed"];
+        rows = state.allLeads.map((l) => [
+          formatDateTime(l.lastActiveAt || l.createdAt),
+          l.name || "",
+          l.email || "",
+          l.phone || "",
+          l.vehicle || "",
+          l.pincode || "",
+          l.address || "",
+          l.lastViewedBattery || "",
+        ]);
+        filename = `AARS_Customer_Leads_${new Date().toISOString().slice(0, 10)}.csv`;
+      } else {
+        headers = ["Order ID", "Date & Time", "Customer Name", "Email", "Mobile", "Vehicle", "Category", "Battery Model", "Part Code", "MRP", "Discount", "Old Battery Exchange", "Rebate", "Delivery Charge", "Final Bill", "Advance Paid", "Balance On Spot", "UPI UTR", "Slot", "Pincode", "Address", "GPS Coordinates", "Google Maps Link"];
+        rows = state.allOrders.map((o) => [
+          o.orderId || "",
+          formatDateTime(o.createdAt),
+          o.customerName || "",
+          o.email || "",
+          o.phone || "",
+          o.vehicle || "",
+          o.category || "",
+          o.batteryModel || "",
+          o.batteryId || "",
+          o.mrp || 0,
+          o.discountAmt || 0,
+          o.exchangeOld ? "Yes" : "No",
+          o.rebateAmt || 0,
+          o.deliveryFee || 0,
+          o.finalPayable || 0,
+          o.advance || 0,
+          o.balanceOnSpot || 0,
+          o.utr || "",
+          o.slot || "",
+          o.pincode || "",
+          o.address || "",
+          o.gpsText || "",
+          o.gpsLink || "",
+        ]);
+        filename = `AARS_Confirmed_Orders_${new Date().toISOString().slice(0, 10)}.csv`;
+      }
+
+      const csvContent = "\uFEFF" + [headers, ...rows].map((r) => r.map(escapeCsv).join(",")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      const toast = document.getElementById("adminExportToast");
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 3000);
+    }
+
+    // =========================================================================
+    // 9. LOCAL PHOTO PREVIEW & CATALOGUE FILTERS / RENDERING
     // =========================================================================
     function previewLocalHero(event) {
       const file = event.target.files && event.target.files[0];
@@ -716,24 +1786,15 @@
       reader.readAsDataURL(file);
     }
 
-    // =========================================================================
-    // 5. FILTERS & CATALOGUE RENDERING
-    // =========================================================================
     function setCategory(cat) {
       state.category = cat;
       state.seriesFilter = "All";
-      const map = {
-        "4-Wheeler": "tab4W",
-        "2-Wheeler": "tab2W",
-        "Home Inverter": "tabInv",
-      };
+      const map = { "4-Wheeler": "tab4W", "2-Wheeler": "tab2W", "Home Inverter": "tabInv" };
       Object.entries(map).forEach(([key, id]) => {
         const btn = document.getElementById(id);
-        if (key === cat) {
-          btn.className = "py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-slate-900 text-white shadow-sm";
-        } else {
-          btn.className = "py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer text-slate-600 hover:text-slate-900";
-        }
+        btn.className = key === cat
+          ? "py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-slate-900 text-white shadow-sm"
+          : "py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer text-slate-600 hover:text-slate-900";
       });
 
       const rules = CATEGORY_RULES[cat];
@@ -749,14 +1810,14 @@
       state.brandFilter = brand;
       const styles = {
         All: brand === "All"
-          ? "px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-slate-900 text-white"
-          : "px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200",
+          ? "px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-slate-900 text-white"
+          : "px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200",
         Amaron: brand === "Amaron"
-          ? "px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-[#009944] text-white shadow-xs"
-          : "px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-emerald-50 text-[#009944] border border-emerald-200 hover:bg-emerald-100",
+          ? "px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-[#009944] text-white shadow-xs"
+          : "px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-emerald-50 text-[#009944] border border-emerald-200 hover:bg-emerald-100",
         Exide: brand === "Exide"
-          ? "px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-[#D9232A] text-white shadow-xs"
-          : "px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-red-50 text-[#D9232A] border border-red-200 hover:bg-red-100",
+          ? "px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-[#D9232A] text-white shadow-xs"
+          : "px-4 py-2.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer bg-red-50 text-[#D9232A] border border-red-200 hover:bg-red-100",
       };
       document.getElementById("brandAll").className = styles.All;
       document.getElementById("brandAmaron").className = styles.Amaron;
@@ -804,6 +1865,14 @@
       }).join("");
     }
 
+    function handleCardAction(batteryId) {
+      if (!state.pricesUnlocked) {
+        openAuthModal(batteryId);
+      } else {
+        openCheckout(batteryId);
+      }
+    }
+
     function renderCatalogue() {
       const grid = document.getElementById("catalogueGrid");
       const filtered = CATALOGUE.filter((item) => {
@@ -836,6 +1905,49 @@
           : "bg-red-50 text-[#D9232A] border-red-200";
         const topStripe = isAmaron ? "bg-[#009944]" : "bg-[#D9232A]";
 
+        // Public MRP vs Locked/Unlocked AARS Price Block
+        const priceFooter = state.pricesUnlocked
+          ? `
+            <div class="flex items-end justify-between gap-2">
+              <div>
+                <div class="text-[11px] text-slate-400">
+                  MRP <span class="line-through">₹${p.mrp.toLocaleString("en-IN")}</span>
+                  ${state.exchangeOld ? `<span class="text-emerald-700 font-bold ml-1">• Exchange -₹${p.rebateAmt.toLocaleString("en-IN")}</span>` : ""}
+                </div>
+                <div class="text-xl font-black text-slate-900 leading-none mt-0.5">
+                  ₹${p.finalPayable.toLocaleString("en-IN")}
+                </div>
+                <div class="text-[10px] font-semibold text-slate-500 mt-1">
+                  ${p.deliveryFee > 0 ? `Includes ₹${p.deliveryFee} 2W Delivery` : "FREE Kolkata Doorstep Fitment"}
+                </div>
+              </div>
+              <button type="button" onclick="handleCardAction('${item.id}')"
+                      class="px-4 py-2.5 rounded-xl bg-[#0F3D99] hover:bg-[#0B2A6F] text-white text-xs font-extrabold transition cursor-pointer shadow-xs shrink-0">
+                Order Now →
+              </button>
+            </div>
+          `
+          : `
+            <div class="flex items-end justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-bold text-slate-600">
+                  Official MRP: ₹${p.mrp.toLocaleString("en-IN")}
+                </div>
+                <div class="flex items-center gap-1.5 mt-1">
+                  <span class="text-lg font-black text-slate-900 price-blur">₹4,999</span>
+                  <span class="text-[10px] font-extrabold text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">🔒 Member Price</span>
+                </div>
+                <div class="text-[10px] font-semibold text-emerald-700 mt-0.5">
+                  ${p.discountPct}% OFF + Exchange Rebate inside
+                </div>
+              </div>
+              <button type="button" onclick="handleCardAction('${item.id}')"
+                      class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition cursor-pointer shadow-xs shrink-0">
+                🔓 Unlock Price
+              </button>
+            </div>
+          `;
+
         return `
           <article class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all overflow-hidden flex flex-col justify-between">
             <div>
@@ -865,24 +1977,7 @@
             </div>
 
             <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-100 space-y-2.5">
-              <div class="flex items-end justify-between gap-2">
-                <div>
-                  <div class="text-[11px] text-slate-400">
-                    MRP <span class="line-through">₹${p.mrp.toLocaleString("en-IN")}</span>
-                    ${state.exchangeOld ? `<span class="text-emerald-700 font-bold ml-1">• Exchange -₹${p.rebateAmt.toLocaleString("en-IN")}</span>` : ""}
-                  </div>
-                  <div class="text-xl font-black text-slate-900 leading-none mt-0.5">
-                    ₹${p.finalPayable.toLocaleString("en-IN")}
-                  </div>
-                  <div class="text-[10px] font-semibold text-slate-500 mt-1">
-                    ${p.deliveryFee > 0 ? `Includes ₹${p.deliveryFee} 2W Delivery` : "FREE Kolkata Doorstep Fitment"}
-                  </div>
-                </div>
-                <button type="button" onclick="openCheckout('${item.id}')"
-                        class="px-4 py-2.5 rounded-xl bg-[#0F3D99] hover:bg-[#0B2A6F] text-white text-xs font-extrabold transition cursor-pointer shadow-xs shrink-0">
-                  Order Now →
-                </button>
-              </div>
+              ${priceFooter}
             </div>
           </article>
         `;
@@ -890,9 +1985,45 @@
     }
 
     // =========================================================================
-    // 6. CHECKOUT MODAL, GPS & UPI QR
+    // 10. CHECKOUT MODAL, AUTO-FILL, LOGGING, GPS & UPI QR
     // =========================================================================
+    async function logBatteryPriceView(item, pricing) {
+      if (!state.profile) return;
+      const viewEntry = {
+        uid: state.profile.uid,
+        viewedAt: Date.now(),
+        customerName: state.profile.name,
+        email: state.profile.email,
+        phone: state.profile.phone,
+        vehicle: state.profile.vehicle,
+        batteryId: item.id,
+        batteryModel: item.model,
+        category: item.category,
+        mrp: pricing.mrp,
+        netPrice: pricing.finalPayable,
+      };
+
+      if (db && state.firebaseReady) {
+        try {
+          await addDoc(collection(db, "artifacts", appId, "public", "data", "price_views"), viewEntry);
+          await setDoc(
+            doc(db, "artifacts", appId, "public", "data", "customers", state.profile.uid),
+            { lastViewedBattery: `${item.model} (${item.id})`, lastActiveAt: Date.now() },
+            { merge: true }
+          );
+        } catch (err) {
+          console.error("Log view error:", err);
+        }
+      } else {
+        state.allViews.unshift(viewEntry);
+      }
+    }
+
     function openCheckout(batteryId) {
+      if (!state.pricesUnlocked) {
+        openAuthModal(batteryId);
+        return;
+      }
       const item = CATALOGUE.find((b) => b.id === batteryId);
       if (!item) return;
       state.selectedBattery = item;
@@ -900,11 +2031,22 @@
       const p = calcPricing(item, state.exchangeOld);
       const rules = CATEGORY_RULES[item.category];
 
+      // Log that this verified customer opened the order quote for this battery
+      logBatteryPriceView(item, p);
+
+      // Auto-fill customer fields from their saved Profile
+      if (state.profile) {
+        if (!document.getElementById("custName").value) document.getElementById("custName").value = state.profile.name || "";
+        if (!document.getElementById("custPhone").value) document.getElementById("custPhone").value = state.profile.phone || "";
+        if (!document.getElementById("custVehicle").value) document.getElementById("custVehicle").value = state.profile.vehicle || "";
+        if (!document.getElementById("custPincode").value && state.profile.pincode) document.getElementById("custPincode").value = state.profile.pincode;
+        if (!document.getElementById("custAddress").value && state.profile.address) document.getElementById("custAddress").value = state.profile.address;
+      }
+
       document.getElementById("vehicleLabel").textContent =
         item.category === "Home Inverter" ? "Inverter Brand & Model *" : "Vehicle Model & Fuel *";
       document.getElementById("custVehicle").placeholder = rules.vehiclePlaceholder;
 
-      // Summary Breakdown
       document.getElementById("checkoutSummaryCard").innerHTML = `
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -944,7 +2086,6 @@
         </div>
       `;
 
-      // UPI QR & Deep Link
       const upiUrl = `upi://pay?pa=${encodeURIComponent(BUSINESS.upiId)}&pn=${encodeURIComponent(BUSINESS.name)}&am=${p.advance}&cu=INR&tn=${encodeURIComponent("Advance " + item.id)}`;
       const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUrl)}`;
       const qrImg = document.getElementById("upiQrImg");
@@ -966,7 +2107,11 @@
       document.body.style.overflow = "";
     }
 
-    // Mandatory GPS Capture
+    function onSlotChange(val) {
+      state.selectedSlot = val;
+      validateCheckout();
+    }
+
     function captureGPS() {
       const btnText = document.getElementById("gpsBtnText");
       const statusBox = document.getElementById("gpsStatusBox");
@@ -1032,6 +2177,71 @@
       validateCheckout();
     }
 
+    async function saveOrderToCloud() {
+      const item = state.selectedBattery;
+      if (!item) return;
+      const p = calcPricing(item, state.exchangeOld);
+      const now = Date.now();
+      const orderId = "AARS-" + String(now).slice(-6);
+
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const vehicle = document.getElementById("custVehicle").value.trim();
+      const pin = document.getElementById("custPincode").value.trim();
+      const addr = document.getElementById("custAddress").value.trim();
+      const utr = document.getElementById("custUtr").value.trim();
+
+      const orderData = {
+        uid: state.profile?.uid || "guest",
+        orderId,
+        createdAt: now,
+        customerName: name,
+        email: state.profile?.email || "",
+        phone,
+        vehicle,
+        pincode: pin,
+        address: addr,
+        slot: state.selectedSlot,
+        gpsText: state.gps?.text || "",
+        gpsLink: state.gps?.link || "",
+        batteryId: item.id,
+        batteryModel: item.model,
+        brand: item.brand,
+        category: item.category,
+        ah: item.ah,
+        mrp: p.mrp,
+        discountPct: p.discountPct,
+        discountAmt: p.discountAmt,
+        exchangeOld: state.exchangeOld,
+        rebateAmt: p.rebateAmt,
+        deliveryFee: p.deliveryFee,
+        finalPayable: p.finalPayable,
+        advance: p.advance,
+        balanceOnSpot: p.balanceOnSpot,
+        utr,
+        status: "Confirmed (WhatsApp Dispatched)",
+      };
+
+      // Update saved profile with latest address/pincode too
+      if (state.profile) {
+        state.profile = { ...state.profile, name, phone, vehicle, pincode: pin, address: addr, lastActiveAt: now };
+      }
+
+      if (db && state.firebaseReady) {
+        try {
+          await addDoc(collection(db, "artifacts", appId, "public", "data", "orders"), orderData);
+          if (state.profile) {
+            await setDoc(doc(db, "artifacts", appId, "users", state.profile.uid, "profile", "main"), state.profile, { merge: true });
+            await setDoc(doc(db, "artifacts", appId, "public", "data", "customers", state.profile.uid), state.profile, { merge: true });
+          }
+        } catch (err) {
+          console.error("Save order error:", err);
+        }
+      } else {
+        state.allOrders.unshift(orderData);
+      }
+    }
+
     function buildOrderMessage() {
       const item = state.selectedBattery;
       if (!item) return "";
@@ -1059,6 +2269,7 @@
         `*Balance Payable on Installation:* ₹${p.balanceOnSpot.toLocaleString("en-IN")}`,
         `----------------------------------`,
         `*Customer:* ${name}`,
+        `*Email:* ${state.profile?.email || "-"}`,
         `*Mobile:* ${phone}`,
         `*Vehicle/Inverter:* ${vehicle}`,
         `*Slot:* ${state.selectedSlot}`,
@@ -1120,6 +2331,8 @@
         e.preventDefault();
         return false;
       }
+      // Save order record to cloud CRM before opening WhatsApp
+      saveOrderToCloud();
       return true;
     }
 
@@ -1134,8 +2347,10 @@
       ta.select();
       try {
         document.execCommand("copy");
-        fb.textContent = "✅ Order message copied! Paste it into WhatsApp (7003514908).";
+        fb.textContent = "✅ Order message copied & saved! Paste it into WhatsApp (7003514908).";
         fb.classList.remove("hidden");
+        const waBtn = document.getElementById("whatsappOrderBtn");
+        if (waBtn.getAttribute("href") !== "#") saveOrderToCloud();
       } catch (err) {
         fb.textContent = "⚠️ Could not copy automatically. Please use the WhatsApp button above.";
         fb.classList.remove("hidden");
@@ -1144,14 +2359,46 @@
     }
 
     // =========================================================================
-    // 7. INITIALIZE ON LOAD
+    // 11. EXPOSE HANDLERS TO WINDOW & INITIALIZE
     // =========================================================================
+    Object.assign(window, {
+      setCategory,
+      setBrandFilter,
+      setSeriesFilter,
+      handleSearch,
+      toggleExchange,
+      previewLocalHero,
+      handleCardAction,
+      openAuthModal,
+      closeAuthModal,
+      signInWithGoogle,
+      demoSignIn,
+      saveUserProfile,
+      openProfileModal,
+      closeProfileModal,
+      updateSavedProfile,
+      signOutUser,
+      openAdminModal,
+      closeAdminModal,
+      setAdminTab,
+      exportAdminCSV,
+      openCheckout,
+      closeCheckout,
+      onSlotChange,
+      captureGPS,
+      handleManualGps,
+      validateCheckout,
+      handleOrderClick,
+      copyOrderMessage,
+    });
+
     window.addEventListener("DOMContentLoaded", () => {
       const navWa = document.getElementById("navWhatsappBtn");
       const helloMsg = `Hi ${BUSINESS.name}, I need doorstep battery assistance in Kolkata.`;
       navWa.href = `https://api.whatsapp.com/send?phone=${BUSINESS.whatsappPhone}&text=${encodeURIComponent(helloMsg)}`;
       renderSeriesBar();
       renderCatalogue();
+      initAuthSystem();
     });
   </script>
 </body>
