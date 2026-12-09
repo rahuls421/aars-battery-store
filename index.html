@@ -686,12 +686,18 @@
                     <input id="custVehicle" type="text" oninput="validateCheckout()" placeholder="e.g., 2021 Maruti Swift Petrol"
                            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:border-[#1347B8] outline-none" />
                   </div>
-                  <div>
-                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Kolkata Pincode (700001–700163) *</label>
-                    <input id="custPincode" type="text" maxlength="6" oninput="validateCheckout()" placeholder="e.g., 700006"
-                           class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:border-[#1347B8] outline-none" />
-                    <div id="pincodeStatus" class="text-[11px] font-semibold mt-1"></div>
+                  <div id="vehicleNumberField">
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Vehicle Number *</label>
+                    <input id="custVehicleNumber" type="text" maxlength="15" oninput="this.value = this.value.toUpperCase(); validateCheckout()" placeholder="e.g., WB02AB1234"
+                           class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-mono uppercase focus:border-[#1347B8] outline-none" />
                   </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Kolkata Pincode (700001–700163) *</label>
+                  <input id="custPincode" type="text" maxlength="6" oninput="validateCheckout()" placeholder="e.g., 700006"
+                         class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:border-[#1347B8] outline-none" />
+                  <div id="pincodeStatus" class="text-[11px] font-semibold mt-1"></div>
                 </div>
 
                 <div>
@@ -1543,7 +1549,7 @@
             </span>
           </div>
           <div class="text-[11px] text-slate-600">
-            Vehicle: <strong>${o.vehicle}</strong> • Advance Paid: <strong>₹${Number(o.advance || 0).toLocaleString("en-IN")}</strong> (Ref: <span class="font-mono">${o.utr}</span>)
+            Vehicle: <strong>${o.vehicle}</strong>${o.vehicleNumber ? ` (<span class="font-mono font-bold">${o.vehicleNumber}</span>)` : ""} • Advance Paid: <strong>₹${Number(o.advance || 0).toLocaleString("en-IN")}</strong> (Ref: <span class="font-mono">${o.utr}</span>)
           </div>
         </div>
       `).join("");
@@ -1669,7 +1675,7 @@
                     </td>
                     <td class="py-2.5 pr-3">
                       <div class="font-bold text-slate-900">${o.customerName}</div>
-                      <div class="text-[10px] font-mono text-slate-600">${o.phone} • ${o.vehicle}</div>
+                      <div class="text-[10px] font-mono text-slate-600">${o.phone} • ${o.vehicle}${o.vehicleNumber ? ` (${o.vehicleNumber})` : ""}</div>
                     </td>
                     <td class="py-2.5 pr-3">
                       <div class="font-bold text-[#0F3D99]">${o.batteryModel}</div>
@@ -1748,7 +1754,7 @@
         ]);
         filename = `AARS_Customer_Leads_${new Date().toISOString().slice(0, 10)}.csv`;
       } else {
-        headers = ["Order ID", "Date & Time", "Customer Name", "Email", "Mobile", "Vehicle", "Category", "Battery Model", "Part Code", "MRP", "Discount", "Old Battery Exchange", "Rebate", "Delivery Charge", "Final Bill", "Advance Paid", "Balance On Spot", "Payment ID", "Slot", "Pincode", "Address", "GPS Coordinates", "Google Maps Link"];
+        headers = ["Order ID", "Date & Time", "Customer Name", "Email", "Mobile", "Vehicle", "Vehicle Number", "Category", "Battery Model", "Part Code", "MRP", "Discount", "Old Battery Exchange", "Rebate", "Delivery Charge", "Final Bill", "Advance Paid", "Balance On Spot", "Payment ID", "Slot", "Pincode", "Address", "GPS Coordinates", "Google Maps Link"];
         rows = state.allOrders.map((o) => [
           o.orderId || "",
           formatDateTime(o.createdAt),
@@ -1756,6 +1762,7 @@
           o.email || "",
           o.phone || "",
           o.vehicle || "",
+          o.vehicleNumber || "",
           o.category || "",
           o.batteryModel || "",
           o.batteryId || "",
@@ -2065,13 +2072,19 @@
         if (!document.getElementById("custName").value) document.getElementById("custName").value = state.profile.name || "";
         if (!document.getElementById("custPhone").value) document.getElementById("custPhone").value = state.profile.phone || "";
         if (!document.getElementById("custVehicle").value) document.getElementById("custVehicle").value = state.profile.vehicle || "";
+        if (!document.getElementById("custVehicleNumber").value && state.profile.vehicleNumber) document.getElementById("custVehicleNumber").value = state.profile.vehicleNumber;
         if (!document.getElementById("custPincode").value && state.profile.pincode) document.getElementById("custPincode").value = state.profile.pincode;
         if (!document.getElementById("custAddress").value && state.profile.address) document.getElementById("custAddress").value = state.profile.address;
       }
 
+      const isVehicleOrder = item.category !== "Home Inverter";
       document.getElementById("vehicleLabel").textContent =
-        item.category === "Home Inverter" ? "Inverter Brand & Model *" : "Vehicle Model & Fuel *";
+        isVehicleOrder ? "Vehicle Model & Fuel *" : "Inverter Brand & Model *";
       document.getElementById("custVehicle").placeholder = rules.vehiclePlaceholder;
+      document.getElementById("vehicleNumberField").classList.toggle("hidden", !isVehicleOrder);
+      if (!isVehicleOrder) {
+        document.getElementById("custVehicleNumber").value = "";
+      }
 
       document.getElementById("checkoutSummaryCard").innerHTML = `
         <div class="flex items-start justify-between gap-2">
@@ -2209,6 +2222,9 @@
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const vehicle = document.getElementById("custVehicle").value.trim();
+      const vehicleNumber = item.category !== "Home Inverter"
+        ? document.getElementById("custVehicleNumber").value.trim().toUpperCase()
+        : "";
       const pin = document.getElementById("custPincode").value.trim();
       const addr = document.getElementById("custAddress").value.trim();
       const paymentRef = state.paymentVerified?.paymentId || "RAZORPAY_VERIFIED";
@@ -2221,6 +2237,7 @@
         email: state.profile?.email || "",
         phone,
         vehicle,
+        vehicleNumber,
         pincode: pin,
         address: addr,
         slot: state.selectedSlot,
@@ -2246,7 +2263,16 @@
       };
 
       if (state.profile) {
-        state.profile = { ...state.profile, name, phone, vehicle, pincode: pin, address: addr, lastActiveAt: now };
+        state.profile = {
+          ...state.profile,
+          name,
+          phone,
+          vehicle,
+          vehicleNumber: vehicleNumber || state.profile.vehicleNumber || "",
+          pincode: pin,
+          address: addr,
+          lastActiveAt: now,
+        };
       }
 
       if (db && state.firebaseReady) {
@@ -2285,6 +2311,9 @@
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const vehicle = document.getElementById("custVehicle").value.trim();
+      const vehicleNumber = item.category !== "Home Inverter"
+        ? document.getElementById("custVehicleNumber").value.trim().toUpperCase()
+        : "";
       const pin = document.getElementById("custPincode").value.trim();
       const addr = document.getElementById("custAddress").value.trim();
 
@@ -2311,6 +2340,7 @@
               customerName: name,
               phone,
               email: state.profile?.email || "",
+              vehicleNumber,
             },
           }),
         });
@@ -2355,6 +2385,7 @@
                   email: state.profile?.email || "",
                   phone,
                   vehicle,
+                  vehicleNumber,
                   category: item.category,
                   batteryModel: item.model,
                   batteryId: item.id,
@@ -2434,6 +2465,9 @@
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const vehicle = document.getElementById("custVehicle").value.trim();
+      const vehicleNumber = item.category !== "Home Inverter"
+        ? document.getElementById("custVehicleNumber").value.trim().toUpperCase()
+        : "";
       const pin = document.getElementById("custPincode").value.trim();
       const addr = document.getElementById("custAddress").value.trim();
       const payRef = state.paymentVerified?.paymentId || "Pending";
@@ -2457,6 +2491,7 @@
         `*Email:* ${state.profile?.email || "-"}`,
         `*Mobile:* ${phone}`,
         `*Vehicle/Inverter:* ${vehicle}`,
+        ...(vehicleNumber ? [`*Vehicle Number:* ${vehicleNumber}`] : []),
         `*Slot:* ${state.selectedSlot}`,
         `*Address:* ${addr}`,
         `*Kolkata Pincode:* ${pin}`,
@@ -2468,6 +2503,8 @@
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const vehicle = document.getElementById("custVehicle").value.trim();
+      const needsVehicleNo = state.selectedBattery && state.selectedBattery.category !== "Home Inverter";
+      const vehicleNumber = document.getElementById("custVehicleNumber").value.trim().toUpperCase();
       const pin = document.getElementById("custPincode").value.trim();
       const addr = document.getElementById("custAddress").value.trim();
 
@@ -2487,6 +2524,7 @@
       if (!name) missingDetails.push("Your Full Name");
       if (!/^\d{10}$/.test(phone)) missingDetails.push("Valid 10-digit Mobile Number");
       if (!vehicle) missingDetails.push("Vehicle or Inverter Model");
+      if (needsVehicleNo && vehicleNumber.length < 4) missingDetails.push("Vehicle Number (e.g., WB02AB1234)");
       if (!pinOk) missingDetails.push("Valid Kolkata Pincode (700001–700163)");
       if (!addr) missingDetails.push("Full Address & Landmark");
       if (!state.gps) missingDetails.push("Mandatory Live GPS Location");
