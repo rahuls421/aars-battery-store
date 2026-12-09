@@ -208,6 +208,9 @@
     </div>
   </header>
 
+  <!-- ==================== LIVE ANNOUNCEMENT BANNER (Controlled from Google Sheet) ==================== -->
+  <div id="liveAnnouncementBar" class="hidden bg-amber-400 text-slate-950 text-center text-xs sm:text-sm font-extrabold px-4 py-2 border-b border-amber-500"></div>
+
   <!-- ==================== HERO BANNER ==================== -->
   <section class="bg-gradient-to-br from-[#0B2A6F] via-[#0F3D99] to-[#164EC4] text-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 lg:py-8">
@@ -770,7 +773,11 @@
             </div>
             <p id="adminSubtitle" class="text-[11px] text-slate-400">Private dashboard for verified leads, price-checkers &amp; confirmed orders</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="seedSheetBtn" type="button" onclick="seedStoreToGoogleSheet()"
+                    class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition cursor-pointer">
+              ☁️ Sync Prices to Sheet
+            </button>
             <button type="button" onclick="exportAdminCSV('customers')"
                     class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer">
               📥 Excel: Leads
@@ -1061,6 +1068,13 @@
       "Services": { discountPct: 0, deliveryFee: 0, advance: 200, vehiclePlaceholder: "e.g., Maruti Swift Petrol / Luminous 900VA Inverter" },
     };
 
+    const DISTANCE_FEES = {
+      km7_10: 100,
+      km10_15: 150,
+      km15_20: 200,
+      km20_plus: 250,
+    };
+
     const INSTALLATION_SLOTS = [
       "🚨 60-Min Express Delivery (11 AM – 9 PM Only)",
       "Today — Midday (11 AM – 2 PM)",
@@ -1072,9 +1086,7 @@
     // =========================================================================
     // 2. COMPLETE BATTERY CATALOGUE (14 Amaron 2W + 108 Amaron Auto + Exide + Inverter + Services)
     // =========================================================================
-    // 2. COMPLETE BATTERY CATALOGUE (14 Amaron 2W + 108 Amaron Auto + Exide + Inverter)
-    // =========================================================================
-    const CATALOGUE = [
+    let CATALOGUE = [
       // ---------------- 2-WHEELERS: ALL 14 AMARON 2W MRPs (w.e.f. 18.10.26) + EXIDE ----------------
       { id: "ABR-PR-12APBTX25", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTX25", ah: "2.5 Ah", mrp: 1202, rebate: 80, warranty: "48M (24F+24P)", fits: "Kick-Start Bikes: Bajaj CT100, Platina KS, Hero Splendor KS, Passion KS, Honda Shine KS, TVS Star City KS" },
       { id: "ABR-PR-APBTZ4L", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ4L", ah: "3-4 Ah", mrp: 1361, rebate: 100, warranty: "48M (24F+24P)", fits: "Honda Activa (3G/4G/5G/6G), Dio, Aviator, Shine ES, Hero Splendor+ ES, HF Deluxe, Suzuki Access 125 BS6, TVS Jupiter" },
@@ -1342,10 +1354,10 @@
      */
     function calcDistanceDeliveryFee(distanceKm) {
       if (distanceKm == null || isNaN(distanceKm) || distanceKm <= 7) return 0;
-      if (distanceKm <= 10) return 100;
-      if (distanceKm <= 15) return 150;
-      if (distanceKm <= 20) return 200;
-      return 250;
+      if (distanceKm <= 10) return DISTANCE_FEES.km7_10;
+      if (distanceKm <= 15) return DISTANCE_FEES.km10_15;
+      if (distanceKm <= 20) return DISTANCE_FEES.km15_20;
+      return DISTANCE_FEES.km20_plus;
     }
 
     function calcPricing(item, exchangeOld, distanceKm = null) {
@@ -1392,6 +1404,136 @@
         }).catch((err) => console.error("Google Sheet sync fetch error:", err));
       } catch (err) {
         console.error("Google Sheet sync error:", err);
+      }
+    }
+
+    /**
+     * Loads live prices, new/hidden models, discounts, delivery fees, advances & announcement banner
+     * straight from your Google Sheet ("Live Catalogue" & "Store Settings" tabs) — zero GitHub edits needed!
+     */
+    async function fetchLiveStoreFromSheet() {
+      if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.startsWith("PASTE_")) return;
+      try {
+        const res = await fetch(`${GOOGLE_SHEET_WEBHOOK_URL}?action=get_store_data`, { redirect: "follow" });
+        const data = await res.json();
+        if (!data || !data.ok) return;
+
+        const s = data.settings || {};
+        const num = (k, fb) => {
+          const v = Number(String(s[k] ?? "").replace(/[^\d.-]/g, ""));
+          return Number.isFinite(v) && String(s[k] ?? "").trim() !== "" ? v : fb;
+        };
+
+        // 1. Apply Live Discounts, Base Delivery & Razorpay Advances
+        CATEGORY_RULES["4-Wheeler"].discountPct = num("discount_4w", CATEGORY_RULES["4-Wheeler"].discountPct);
+        CATEGORY_RULES["2-Wheeler"].discountPct = num("discount_2w", CATEGORY_RULES["2-Wheeler"].discountPct);
+        CATEGORY_RULES["Home Inverter"].discountPct = num("discount_inverter", CATEGORY_RULES["Home Inverter"].discountPct);
+        CATEGORY_RULES["2-Wheeler"].deliveryFee = num("delivery_2w_base", CATEGORY_RULES["2-Wheeler"].deliveryFee);
+        CATEGORY_RULES["4-Wheeler"].advance = num("advance_4w", CATEGORY_RULES["4-Wheeler"].advance);
+        CATEGORY_RULES["2-Wheeler"].advance = num("advance_2w", CATEGORY_RULES["2-Wheeler"].advance);
+        CATEGORY_RULES["Home Inverter"].advance = num("advance_inverter", CATEGORY_RULES["Home Inverter"].advance);
+        CATEGORY_RULES["Services"].advance = num("advance_services", CATEGORY_RULES["Services"].advance);
+
+        // 2. Apply Live Distance Radius Delivery Fees
+        DISTANCE_FEES.km7_10 = num("fee_7_10km", DISTANCE_FEES.km7_10);
+        DISTANCE_FEES.km10_15 = num("fee_10_15km", DISTANCE_FEES.km10_15);
+        DISTANCE_FEES.km15_20 = num("fee_15_20km", DISTANCE_FEES.km15_20);
+        DISTANCE_FEES.km20_plus = num("fee_20plus_km", DISTANCE_FEES.km20_plus);
+
+        // 3. Apply Optional Top Announcement Banner
+        const bannerText = String(s["announcement_banner"] || "").trim();
+        const bannerEl = document.getElementById("liveAnnouncementBar");
+        if (bannerEl) {
+          if (bannerText) {
+            bannerEl.textContent = bannerText;
+            bannerEl.classList.remove("hidden");
+          } else {
+            bannerEl.classList.add("hidden");
+          }
+        }
+
+        // 4. Replace Catalogue with Live Sheet Rows (if populated)
+        if (Array.isArray(data.catalogue) && data.catalogue.length > 0) {
+          CATALOGUE = data.catalogue;
+        }
+
+        // Refresh active category badge & visible catalogue cards
+        setCategory(state.category);
+      } catch (err) {
+        console.warn("Live Sheet fetch skipped (using built-in catalogue):", err);
+      }
+    }
+
+    /**
+     * One-click Owner Admin tool: Pushes all 125+ built-in models & store settings into
+     * your Google Sheet ("Live Catalogue" & "Store Settings") so you can edit them from Google Sheets anytime.
+     */
+    async function seedStoreToGoogleSheet() {
+      const btn = document.getElementById("seedSheetBtn");
+      const toast = document.getElementById("adminExportToast");
+      if (!btn) return;
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Syncing...";
+
+      const settingsRows = [
+        ["discount_4w", CATEGORY_RULES["4-Wheeler"].discountPct, "4-Wheeler Discount % off MRP"],
+        ["discount_2w", CATEGORY_RULES["2-Wheeler"].discountPct, "2-Wheeler Discount % off MRP"],
+        ["discount_inverter", CATEGORY_RULES["Home Inverter"].discountPct, "Home Inverter Discount % off MRP"],
+        ["advance_4w", CATEGORY_RULES["4-Wheeler"].advance, "4-Wheeler Razorpay Booking Advance (INR)"],
+        ["advance_2w", CATEGORY_RULES["2-Wheeler"].advance, "2-Wheeler Razorpay Booking Advance (INR)"],
+        ["advance_inverter", CATEGORY_RULES["Home Inverter"].advance, "Home Inverter Razorpay Booking Advance (INR)"],
+        ["advance_services", CATEGORY_RULES["Services"].advance, "Jump-Start / Inverter Service Advance (INR)"],
+        ["delivery_2w_base", CATEGORY_RULES["2-Wheeler"].deliveryFee, "2-Wheeler Base Delivery Charge (INR)"],
+        ["fee_7_10km", DISTANCE_FEES.km7_10, "Extra Delivery Fee for 7–10 KM radius (INR)"],
+        ["fee_10_15km", DISTANCE_FEES.km10_15, "Extra Delivery Fee for 10–15 KM radius (INR)"],
+        ["fee_15_20km", DISTANCE_FEES.km15_20, "Extra Delivery Fee for 15–20 KM radius (INR)"],
+        ["fee_20plus_km", DISTANCE_FEES.km20_plus, "Extra Delivery Fee for 20+ KM radius (INR)"],
+        ["announcement_banner", "", "Optional top banner text (leave blank to hide, e.g. Monsoon Offer!)"],
+      ];
+
+      const catalogueRows = CATALOGUE.map((b) => [
+        b.id,
+        b.brand,
+        b.series || "",
+        b.category,
+        b.model,
+        b.ah,
+        b.mrp,
+        b.rebate,
+        b.warranty,
+        b.fits,
+        "Yes",
+        b.isService ? "Yes" : "No",
+        requiresVehicleNoForItem(b) ? "Yes" : "No",
+      ]);
+
+      try {
+        const res = await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            type: "seed_store_data",
+            payload: { settingsRows, catalogueRows },
+          }),
+        });
+        const json = await res.json();
+        if (toast) {
+          toast.textContent = (json.seededCatalogue || json.seededSettings)
+            ? "✅ Live Catalogue & Store Settings created in Google Sheet!"
+            : "ℹ️ Google Sheet tabs already exist (your edits were kept safe)!";
+          toast.classList.remove("hidden");
+          setTimeout(() => toast.classList.add("hidden"), 4500);
+        }
+      } catch (err) {
+        if (toast) {
+          toast.textContent = "⚠️ Redeploy Apps Script first, then click Sync again.";
+          toast.classList.remove("hidden");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
       }
     }
 
@@ -3019,6 +3161,7 @@
       closeAdminModal,
       setAdminTab,
       exportAdminCSV,
+      seedStoreToGoogleSheet,
       openCheckout,
       closeCheckout,
       onSlotChange,
@@ -3037,6 +3180,7 @@
       renderSeriesBar();
       renderCatalogue();
       initAuthSystem();
+      fetchLiveStoreFromSheet();
     });
   </script>
 </body>
