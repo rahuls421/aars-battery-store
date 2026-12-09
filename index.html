@@ -380,7 +380,7 @@
               </ul>
             </div>
 
-            <!-- Live Google Sign-In Button (Used when Firebase Config is plugged in) -->
+            <!-- Live Google Sign-In Button -->
             <button id="googleSignInBtn" type="button" onclick="signInWithGoogle()"
                     class="w-full py-3 px-4 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-200 hover:border-[#0F3D99] text-slate-800 text-sm font-extrabold flex items-center justify-center gap-3 shadow-xs transition cursor-pointer">
               <svg class="w-5 h-5" viewBox="0 0 24 24">
@@ -392,11 +392,11 @@
               <span>Continue with Google</span>
             </button>
 
-            <!-- Preview / Demo Sign-In Helper (Automatically hidden once real Firebase Config is pasted!) -->
+            <!-- Preview / Demo Sign-In Helper (Automatically hidden once real Firebase Config is active) -->
             <div id="previewDemoAuthBox" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 space-y-2.5">
-              <div class="text-[11px] font-extrabold text-amber-900">🛠️ Preview / Setup Mode (Firebase Keys Not Pasted Yet)</div>
+              <div class="text-[11px] font-extrabold text-amber-900">🛠️ Preview / Setup Mode</div>
               <p class="text-[10px] text-amber-800 leading-relaxed">
-                Paste your Firebase config in <code class="font-mono bg-amber-100 px-1 rounded">CUSTOM_FIREBASE_CONFIG</code> to activate real Google OAuth on GitHub Pages. Meanwhile, test both roles right here:
+                Test both customer and owner admin flows right here:
               </p>
               <div class="grid grid-cols-2 gap-2">
                 <button type="button" onclick="demoSignIn('customer')"
@@ -793,7 +793,7 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // =========================================================================
-    // 1. OWNER ADMIN & LIVE FIREBASE CONFIG (aars-battery-store)
+    // 1. OWNER ADMIN, LIVE FIREBASE CONFIG & GOOGLE SHEETS AUTO-SYNC
     // =========================================================================
     const OWNER_ADMIN_EMAILS = [
       "rahuls421@gmail.com",
@@ -808,6 +808,8 @@
       messagingSenderId: "61472506573",
       appId: "1:61472506573:web:fc29f225334df742675f84"
     };
+
+    const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwJM5PNQPxtzmRNNXmWLGFCe_aucupBr-VAvVbHPSlPWirVcftCr4rfEV97jiE5bb7c/exec";
 
     const BUSINESS = {
       name: "AARS Enterprise",
@@ -1023,7 +1025,7 @@
     }
 
     // =========================================================================
-    // 4. APPLICATION STATE
+    // 4. APPLICATION STATE & GOOGLE SHEETS SYNC HELPER
     // =========================================================================
     const SERIES_LIST = ["All", "PRO", "FLO", "GO", "DURO & JADE", "BLACK (New)", "BLACK (Old)", "HIWAY", "HARVEST"];
 
@@ -1038,10 +1040,10 @@
       gps: null,
 
       // Option C: Auth, Profile & CRM State
-      authUser: null,        // Firebase auth user or preview identity { uid, email, displayName }
-      firebaseReady: false,  // Underlying Firebase auth complete
-      profile: null,         // { uid, name, email, phone, vehicle, pincode, address }
-      pricesUnlocked: false, // True once signed in + profile completed
+      authUser: null,
+      firebaseReady: false,
+      profile: null,
+      pricesUnlocked: false,
       pendingBatteryId: null,
       adminTab: "leads",
       allLeads: [],
@@ -1090,6 +1092,24 @@
         });
       } catch {
         return "-";
+      }
+    }
+
+    /**
+     * Automatically pushes Leads, Price Checks, and Confirmed Orders to Google Sheets (no-cors safe).
+     */
+    function syncToGoogleSheet(type, payload) {
+      if (!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.startsWith("PASTE_")) return;
+      try {
+        fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ type, payload }),
+        }).catch((err) => console.error("Google Sheet sync fetch error:", err));
+      } catch (err) {
+        console.error("Google Sheet sync error:", err);
       }
     }
 
@@ -1167,7 +1187,6 @@
 
     async function initAuthSystem() {
       if (isLiveGoogleOAuth && auth) {
-        // Real Live Website Mode (GitHub Pages with Owner's Firebase Project)
         onAuthStateChanged(auth, async (user) => {
           if (user) {
             state.authUser = {
@@ -1190,7 +1209,6 @@
           }
         });
       } else if (hasEnvFirebase && auth) {
-        // Preview Sandbox Mode: authenticate Firebase quietly first (Rule 3)
         try {
           if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
             await signInWithCustomToken(auth, __initial_auth_token);
@@ -1225,7 +1243,6 @@
             openCheckout(bid);
           }
         } else {
-          // Signed into Google, now show Step 2 (1-Time Profile Completion)
           showProfileCompletionStep(email, displayName);
         }
       } catch (err) {
@@ -1276,8 +1293,7 @@
       errBox.classList.add("hidden");
 
       if (!isLiveGoogleOAuth || !auth) {
-        // Guide owner in Preview mode if keys haven't been pasted yet
-        errBox.textContent = "ℹ️ Real Google Pop-up activates once you paste your Firebase keys in CUSTOM_FIREBASE_CONFIG. Use the Test buttons below to preview right now!";
+        errBox.textContent = "ℹ️ Real Google Pop-up activates on your live GitHub Pages site. Use the Test buttons below to preview right now!";
         errBox.classList.remove("hidden");
         document.getElementById("previewDemoAuthBox").classList.remove("hidden");
         return;
@@ -1382,7 +1398,6 @@
       state.profile = profileData;
       state.pricesUnlocked = true;
 
-      // Save to Firestore (Private profile + Public CRM leads list)
       if (db && state.firebaseReady) {
         try {
           await setDoc(doc(db, "artifacts", appId, "users", uid, "profile", "main"), profileData, { merge: true });
@@ -1391,11 +1406,12 @@
           console.error("Save profile Firestore error:", err);
         }
       } else {
-        // In-memory fallback if opened without Firebase
         const idx = state.allLeads.findIndex((l) => l.uid === uid);
         if (idx >= 0) state.allLeads[idx] = profileData;
         else state.allLeads.unshift(profileData);
       }
+
+      syncToGoogleSheet("lead", { ...profileData, timestampText: formatDateTime(now) });
 
       closeAuthModal();
       updateAuthUI();
@@ -1490,6 +1506,8 @@
           console.error("Update profile error:", err);
         }
       }
+
+      syncToGoogleSheet("lead", { ...updated, timestampText: formatDateTime(updated.lastActiveAt) });
 
       updateAuthUI();
       const toast = document.getElementById("profileSaveToast");
@@ -1905,7 +1923,6 @@
           : "bg-red-50 text-[#D9232A] border-red-200";
         const topStripe = isAmaron ? "bg-[#009944]" : "bg-[#D9232A]";
 
-        // Public MRP vs Locked/Unlocked AARS Price Block
         const priceFooter = state.pricesUnlocked
           ? `
             <div class="flex items-end justify-between gap-2">
@@ -2017,6 +2034,13 @@
       } else {
         state.allViews.unshift(viewEntry);
       }
+
+      syncToGoogleSheet("price_view", { ...viewEntry, timestampText: formatDateTime(viewEntry.viewedAt) });
+      syncToGoogleSheet("lead", {
+        ...state.profile,
+        lastViewedBattery: `${item.model} (${item.id})`,
+        timestampText: formatDateTime(viewEntry.viewedAt),
+      });
     }
 
     function openCheckout(batteryId) {
@@ -2031,10 +2055,8 @@
       const p = calcPricing(item, state.exchangeOld);
       const rules = CATEGORY_RULES[item.category];
 
-      // Log that this verified customer opened the order quote for this battery
       logBatteryPriceView(item, p);
 
-      // Auto-fill customer fields from their saved Profile
       if (state.profile) {
         if (!document.getElementById("custName").value) document.getElementById("custName").value = state.profile.name || "";
         if (!document.getElementById("custPhone").value) document.getElementById("custPhone").value = state.profile.phone || "";
@@ -2222,7 +2244,6 @@
         status: "Confirmed (WhatsApp Dispatched)",
       };
 
-      // Update saved profile with latest address/pincode too
       if (state.profile) {
         state.profile = { ...state.profile, name, phone, vehicle, pincode: pin, address: addr, lastActiveAt: now };
       }
@@ -2239,6 +2260,11 @@
         }
       } else {
         state.allOrders.unshift(orderData);
+      }
+
+      syncToGoogleSheet("order", { ...orderData, timestampText: formatDateTime(now) });
+      if (state.profile) {
+        syncToGoogleSheet("lead", { ...state.profile, timestampText: formatDateTime(now) });
       }
     }
 
@@ -2331,7 +2357,6 @@
         e.preventDefault();
         return false;
       }
-      // Save order record to cloud CRM before opening WhatsApp
       saveOrderToCloud();
       return true;
     }
