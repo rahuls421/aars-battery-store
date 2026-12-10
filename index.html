@@ -313,6 +313,108 @@
       </div>
     </div>
 
+    <!-- ==================== GUIDED "FIND MY BATTERY" WIZARD ==================== -->
+    <section id="batteryFinderSection" class="bg-white rounded-2xl border-2 border-[#0F3D99]/20 shadow-sm p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-50 text-[#0F3D99] border border-blue-200">
+            🎯 10-Second Guided Selector
+          </div>
+          <h3 class="text-base sm:text-lg font-black text-slate-900 mt-1">Find the Exact Battery for Your Vehicle</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500">Pick your vehicle below to see only the exact batteries that fit — no confusing part numbers.</p>
+        </div>
+        <button type="button" onclick="openPhotoGuideModal()"
+                class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold transition cursor-pointer flex items-center gap-1.5 shrink-0">
+          <span>📸</span><span>Not Sure? Send Battery Photo</span>
+        </button>
+      </div>
+
+      <!-- Step 1: Vehicle Type Selector -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <button id="finderType4W" type="button" onclick="finderSelectType('4-Wheeler')"
+                class="p-3 rounded-xl border-2 border-[#0F3D99] bg-blue-50/70 text-left transition cursor-pointer">
+          <div class="text-lg">🚗</div>
+          <div class="text-xs sm:text-sm font-black text-[#0F3D99]">Car / SUV</div>
+          <div class="text-[10px] text-slate-500 font-medium">10% OFF + Exchange</div>
+        </button>
+        <button id="finderType2W" type="button" onclick="finderSelectType('2-Wheeler')"
+                class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition cursor-pointer">
+          <div class="text-lg">🛵</div>
+          <div class="text-xs sm:text-sm font-black text-slate-800">2-Wheeler</div>
+          <div class="text-[10px] text-slate-500 font-medium">15% OFF + Exchange</div>
+        </button>
+        <button id="finderTypeComm" type="button" onclick="finderSelectType('Commercial')"
+                class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition cursor-pointer">
+          <div class="text-lg">🚛</div>
+          <div class="text-xs sm:text-sm font-black text-slate-800">Commercial / 3W</div>
+          <div class="text-[10px] text-slate-500 font-medium">Trucks, Tractors, Genset</div>
+        </button>
+        <button id="finderTypeInv" type="button" onclick="finderSelectType('Home Inverter')"
+                class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition cursor-pointer">
+          <div class="text-lg">🏠</div>
+          <div class="text-xs sm:text-sm font-black text-slate-800">Home Inverter</div>
+          <div class="text-[10px] text-slate-500 font-medium">150Ah – 200Ah Tubular</div>
+        </button>
+        <button id="finderTypeSrv" type="button" onclick="finderSelectType('Services')"
+                class="col-span-2 sm:col-span-1 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition cursor-pointer">
+          <div class="text-lg">🛠️</div>
+          <div class="text-xs sm:text-sm font-black text-slate-800">Jump-Start / Check</div>
+          <div class="text-[10px] text-slate-500 font-medium">₹500 / ₹750 Doorstep</div>
+        </button>
+      </div>
+
+      <!-- Step 2: Brand & Model Dropdowns (Shown for 4-Wheeler & 2-Wheeler) -->
+      <div id="finderVehicleControls" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end bg-slate-50 border border-slate-200 rounded-xl p-3">
+        <div class="sm:col-span-5">
+          <label for="finderBrandSelect" class="block text-[11px] font-extrabold text-slate-700 mb-1">Step 2: Select Brand</label>
+          <select id="finderBrandSelect" onchange="finderSelectBrand(this.value)"
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:border-[#0F3D99] outline-none">
+            <option value="">-- Choose Brand --</option>
+          </select>
+        </div>
+        <div class="sm:col-span-5">
+          <label for="finderModelSelect" class="block text-[11px] font-extrabold text-slate-700 mb-1">Step 3: Select Model &amp; Fuel</label>
+          <select id="finderModelSelect" onchange="finderSelectModel(this.value)" disabled
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-xs sm:text-sm font-bold text-slate-500 focus:border-[#0F3D99] outline-none">
+            <option value="">-- Choose Model First --</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <button type="button" onclick="finderReset()"
+                  class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-extrabold transition cursor-pointer">
+            ↺ Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Vehicle Match Banner (Shown once a vehicle model is selected) -->
+      <div id="finderMatchBanner" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs font-bold text-emerald-900">
+          ✅ Showing exact compatible batteries for <strong id="finderMatchLabel"></strong>
+        </div>
+        <button type="button" onclick="finderReset()"
+                class="text-[11px] font-extrabold text-[#0F3D99] hover:underline cursor-pointer">
+          Browse All Models Instead →
+        </button>
+      </div>
+
+      <!-- Unlisted Vehicle Safe Fallback Bar (Old Code Search + Photo Guide) -->
+      <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+        <div class="text-[11px] sm:text-xs text-amber-950 font-semibold">
+          <span class="font-black">Don't see your vehicle?</span> Type the code printed on your current battery (e.g., <span class="font-mono font-bold">38B20L</span>, <span class="font-mono font-bold">DIN55</span>, <span class="font-mono font-bold">TZ4L</span>) OR send us a quick photo for a 100% accurate match:
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <input id="finderCodeInput" type="text" oninput="finderSearchByCode(this.value)"
+                 placeholder="Old battery code..."
+                 class="w-36 sm:w-44 px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-mono uppercase focus:border-[#0F3D99] outline-none" />
+          <button type="button" onclick="openPhotoGuideModal()"
+                  class="px-3 py-2 rounded-xl bg-[#009944] hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer whitespace-nowrap shadow-xs">
+            📸 Send Photo
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- Category Tabs + Search + Brand Filter + Exchange Toggle -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-3.5 sm:p-4 lg:p-5 space-y-3.5">
       <!-- Row 1: Category Tabs + Exchange Toggle -->
@@ -574,12 +676,119 @@
           60-minute express delivery applies strictly within a <strong>7 KM radius</strong> of our 153A APC Road store (11:00 AM – 9:00 PM). Beyond 7 KM, there is no fixed delivery time limit and nominal distance-based delivery charges apply at checkout.
         </div>
         <div>
+          <span class="font-extrabold text-amber-300 uppercase tracking-wide">Cancellation &amp; Wrong-Model Re-Visit Policy:</span>
+          Orders cannot be cancelled once placed; cancelling forfeits the booking advance. If incorrect vehicle or battery details result in the wrong battery being dispatched, an extra rider re-visit charge applies (<strong>2-Wheeler: ₹100</strong> / <strong>4-Wheeler: ₹200</strong> within 7 KM; beyond 7 KM standard distance charges apply: 7–10 KM ₹100, 10–15 KM ₹150, 15–20 KM ₹200, 20+ KM ₹250), or the booking advance is forfeited if cancelled.
+        </div>
+        <div>
           <span class="font-extrabold text-amber-300 uppercase tracking-wide">Pricing &amp; Stock Disclaimer:</span>
-          Battery prices are subject to change without prior notice depending on updated company (Amaron / Exide) MRP revisions. Product availability is subject to stock at the distributor. AARS Enterprise reserves the right to cancel any order if the requested battery is out of stock, and any booking advance / order amount paid will be refunded in full.
+          Battery prices are subject to change without prior notice depending on updated company (Amaron / Exide) MRP revisions. Product availability is subject to company stock. AARS Enterprise reserves the right to cancel any order if the requested battery is out of stock, and any booking advance / order amount paid will be refunded in full.
         </div>
       </div>
     </footer>
   </main>
+
+  <!-- ==================== 0. BATTERY PHOTO GUIDE MODAL (ILLUSTRATED SVG) ==================== -->
+  <div id="photoGuideModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-950/70 backdrop-blur-xs" onclick="closePhotoGuideModal()"></div>
+    <div class="relative z-10 flex items-end sm:items-center justify-center min-h-full p-0 sm:p-4">
+      <div class="animate-slide-up bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+        <!-- Modal Header -->
+        <div class="px-5 py-4 bg-gradient-to-r from-[#0F3D99] to-[#1347B8] text-white flex items-center justify-between shrink-0">
+          <div>
+            <h3 class="text-sm sm:text-base font-black">📸 How to Click a Clear Battery Photo</h3>
+            <p class="text-[11px] text-blue-100">Send 1 clear top-view photo on WhatsApp — our expert replies with the exact match in 2 mins</p>
+          </div>
+          <button type="button" onclick="closePhotoGuideModal()"
+                  class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <div class="p-5 overflow-y-auto space-y-4">
+          <!-- Illustrated Comparison Diagram: Good vs Bad Photo -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- GOOD PHOTO SVG -->
+            <div class="bg-emerald-50/70 border-2 border-emerald-400 rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-emerald-900">✅ GOOD PHOTO (Top View)</span>
+                <span class="text-[10px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full">CORRECT</span>
+              </div>
+              <svg viewBox="0 0 260 165" class="w-full h-auto rounded-xl bg-white border border-emerald-200 p-1" role="img" aria-label="Good battery photo showing top view with readable model sticker and both positive and negative terminals">
+                <!-- Camera framing corners -->
+                <path d="M12 24 L12 12 L24 12 M236 12 L248 12 L248 24 M12 141 L12 153 L24 153 M236 153 L248 153 L248 141" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Battery top casing -->
+                <rect x="34" y="28" width="192" height="108" rx="10" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+                <rect x="40" y="34" width="180" height="96" rx="7" fill="#334155"/>
+                <!-- Positive (+) Terminal (Left) -->
+                <circle cx="64" cy="54" r="11" fill="#DC2626" stroke="#FCA5A5" stroke-width="2"/>
+                <text x="64" y="59" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="900">+</text>
+                <!-- Negative (-) Terminal (Right) -->
+                <circle cx="196" cy="54" r="11" fill="#0F172A" stroke="#94A3B8" stroke-width="2"/>
+                <text x="196" y="58" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="900">−</text>
+                <!-- Clear Readable Top Label Sticker -->
+                <rect x="60" y="76" width="140" height="44" rx="5" fill="#F8FAFC" stroke="#009944" stroke-width="2"/>
+                <rect x="60" y="76" width="140" height="14" rx="4" fill="#009944"/>
+                <text x="130" y="86" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="800">AMARON / EXIDE</text>
+                <text x="130" y="102" text-anchor="middle" fill="#0F172A" font-size="11" font-family="monospace" font-weight="900">40B20L • 35Ah</text>
+                <text x="130" y="114" text-anchor="middle" fill="#475569" font-size="7.5" font-weight="700">Clear Code &amp; Polarity Visible</text>
+                <!-- Callout arrows -->
+                <text x="130" y="22" text-anchor="middle" fill="#047857" font-size="8.5" font-weight="800">Shoot Straight From Above (Top View)</text>
+              </svg>
+              <ul class="text-[11px] text-emerald-950 space-y-1 font-medium">
+                <li>✔ Hold phone <strong>straight above</strong> the battery</li>
+                <li>✔ Both <strong>(+) and (−) terminals</strong> clearly visible</li>
+                <li>✔ Top <strong>model code sticker</strong> sharp &amp; readable</li>
+              </ul>
+            </div>
+
+            <!-- BAD PHOTO SVG -->
+            <div class="bg-red-50/70 border-2 border-red-300 rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-red-900">❌ BAD PHOTO (Side / Cut-Off)</span>
+                <span class="text-[10px] font-extrabold bg-red-600 text-white px-2 py-0.5 rounded-full">AVOID</span>
+              </div>
+              <svg viewBox="0 0 260 165" class="w-full h-auto rounded-xl bg-white border border-red-200 p-1" role="img" aria-label="Bad battery photo taken from side angle with hidden terminals and unreadable blurry label">
+                <!-- Skewed / Side-view Battery -->
+                <polygon points="36,52 195,38 225,70 225,134 64,146 36,118" fill="#475569" stroke="#1E293B" stroke-width="2"/>
+                <polygon points="36,52 195,38 225,70 64,82" fill="#64748B"/>
+                <!-- Blurry / Cut-off Sticker -->
+                <rect x="82" y="92" width="110" height="32" rx="4" fill="#CBD5E1" opacity="0.7"/>
+                <line x1="92" y1="104" x2="178" y2="104" stroke="#64748B" stroke-width="3" stroke-dasharray="6 4"/>
+                <line x1="98" y1="114" x2="160" y2="114" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="5 3"/>
+                <!-- Hidden Terminal Question Marks -->
+                <circle cx="70" cy="64" r="10" fill="#EF4444" opacity="0.25" stroke="#EF4444" stroke-dasharray="3 2"/>
+                <text x="70" y="68" text-anchor="middle" fill="#B91C1C" font-size="11" font-weight="900">?</text>
+                <circle cx="178" cy="54" r="10" fill="#EF4444" opacity="0.25" stroke="#EF4444" stroke-dasharray="3 2"/>
+                <text x="178" y="58" text-anchor="middle" fill="#B91C1C" font-size="11" font-weight="900">?</text>
+                <!-- Big Red X indicator -->
+                <text x="130" y="22" text-anchor="middle" fill="#B91C1C" font-size="8.5" font-weight="800">Side Angle — Terminals &amp; Code Hidden!</text>
+              </svg>
+              <ul class="text-[11px] text-red-950 space-y-1 font-medium">
+                <li>✖ Side angle hides Left (L) vs Right (R) terminals</li>
+                <li>✖ Dark / blurry sticker without phone flash</li>
+                <li>✖ Dusty or covered label can cause wrong fitment</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-[11px] text-slate-700 leading-relaxed">
+            <strong>💡 Pro Tip:</strong> Wipe dust off the top sticker with a cloth and turn on your phone flash if parked in a dim garage. Sending a photo ensures we dispatch the <strong>exact right battery on the first visit</strong>—saving you from any re-visit charges!
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <a id="photoGuideWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer"
+               class="flex-1 py-3 px-4 rounded-2xl bg-[#009944] hover:bg-emerald-700 text-white text-xs sm:text-sm font-black flex items-center justify-center gap-2 shadow-md transition">
+              <span>📲</span><span>Open WhatsApp &amp; Send Battery Photo</span>
+            </a>
+            <button type="button" onclick="closePhotoGuideModal()"
+                    class="py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition cursor-pointer">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== 1. GOOGLE SIGN-IN & PROFILE UNLOCK MODAL ==================== -->
   <div id="authModal" class="fixed inset-0 z-50 hidden">
@@ -890,8 +1099,22 @@
                   <p class="text-[10px] text-emerald-700">Your order is saved to AARS Enterprise. Tap WhatsApp on the right to share live location with the rider.</p>
                 </div>
 
+                <!-- Mandatory Cancellation & Wrong-Model Policy Checkbox -->
+                <label class="flex items-start gap-2.5 bg-red-50/90 border border-red-200 rounded-xl p-2.5 cursor-pointer select-none">
+                  <input id="acceptTermsCheck" type="checkbox" onchange="validateCheckout()"
+                         class="mt-0.5 w-4 h-4 rounded border-red-400 text-[#0F3D99] focus:ring-[#0F3D99] shrink-0 cursor-pointer" />
+                  <span class="text-[10px] leading-relaxed text-red-950 font-medium">
+                    <strong>Mandatory Policy Agreement *:</strong> I confirm my vehicle &amp; battery details are accurate. I understand that <strong>orders cannot be cancelled once placed</strong> (booking advance is forfeited), and if wrong vehicle/battery details result in the wrong battery being dispatched, an <strong>extra rider re-visit charge applies</strong> (<strong>2W: ₹100 / 4W: ₹200</strong> within 7 KM, and standard distance charges beyond 7 KM: 7–10 KM ₹100, 10–15 KM ₹150, 15–20 KM ₹200, 20+ KM ₹250), or the advance is forfeited if cancelled. <em>(If stock is unavailable at AARS Enterprise, 100% advance is refunded.)</em>
+                  </span>
+                </label>
+
+                <button type="button" onclick="openPhotoGuideModal()"
+                        class="w-full py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5">
+                  <span>📸</span><span>Not 100% sure of your battery? Send a photo first</span>
+                </button>
+
                 <p class="text-[10px] leading-relaxed text-amber-900 font-medium border-t border-amber-200/80 pt-2">
-                  <strong>Disclaimer:</strong> Prices may change without prior notice based on updated company rates, and availability depends on distributor stock. If stock is unavailable, the order may be cancelled and your paid advance/order money will be refunded in full.
+                  <strong>Stock &amp; Price Note:</strong> Prices may change without prior notice based on updated company rates, and availability is subject to company stock.
                 </p>
               </div>
             </div>
@@ -1283,11 +1506,503 @@
     const SERIES_LIST = ["All", "PRO", "FLO", "GO", "DURO & JADE", "BLACK (New)", "BLACK (Old)", "HIWAY", "HARVEST"];
     const ITEMS_PER_PAGE = 12;
 
+    // Guided Vehicle-to-Battery Compatibility Database (Extracted from Official Amaron India Application Chart)
+    const VEHICLE_DB = {
+      "4-Wheeler": {
+        "Ashok Leyland": {
+          "Stile (MPV)": ["AAM-FL-0BH90D23L"],
+        },
+        "Audi": {
+          "A3 / A4 / A5 / A6 / A8 L / RS5 / RS7 / S5 (P & D)": ["AAM-PR-600109087"],
+          "Q3 (Petrol) / Q5 (P & D) / Q7 (P & D)": ["AAM-PR-600109087"],
+          "A7 3.0 (D) / Q3 (D) Quattro / Q7 3.0 (D)": ["AAM-PR-574102069"],
+        },
+        "BMW": {
+          "3 / 5 / 6 / 7 Series / GT 3 Series / M2 / M5 (P & D)": ["AAM-PR-600109087"],
+          "X4 (Diesel) / X5 (P & D) / X7 (P & D)": ["AAM-PR-600109087"],
+          "X1 (P & D) / X4 (Petrol)": ["AAM-FL-580112073"],
+          "X3 (P & D) / Z4 (P & D)": ["AAM-PR-574102069"],
+        },
+        "Chevrolet": {
+          "Spark (Petrol)": ["AAM-GO-00038B20L", "AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-BL-BL0040LMF"],
+          "Beat (Diesel) / U-VA (Petrol)": ["AAM-FL-550114042"],
+          "Sail (Petrol)": ["AAM-PR-0055B24LS"],
+          "Aveo 1.4 / 1.6 (Petrol)": ["AAM-FL-555111054"],
+          "Tavera (D) / Enjoy (D) / Sail (D)": ["AAM-GO-00095D26R", "AAM-BL-BL0070RMF"],
+          "Optra (Diesel)": ["AAMGO--00105D31R"],
+          "Cruze (Diesel) / Captiva (Diesel)": ["AAM-FL-580112073"],
+        },
+        "Daewoo": {
+          "Matiz (Petrol)": ["AAM-GO-00038B20R", "AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-BL-BL0040RMF"],
+          "Cielo / Nexia": ["AAM-FL-555112054"],
+        },
+        "Fiat": {
+          "Punto / Linea / Avventura / Urban Cross / Uno / Palio / Siena (Petrol)": ["AAM-FL-545106036"],
+          "Punto / Linea / Avventura / Urban Cross / Uno / Palio / Siena (Diesel)": ["AAM-FL-550114042"],
+          "Adventure (Diesel)": ["AAM-FL-566112060"],
+        },
+        "Force": {
+          "Challenger / Traveller / Trax / Cruiser / Gama / Matador": ["AAM-BL-BL0080RMF", "AAM-BL-BL0080LMF"],
+          "Force One 2.2L (D) / Gurkha (D)": ["AAMGO--00105D31R"],
+          "Trax AC / Non-AC Diesel (2019+)": ["AAM-BL-0BL100RMF", "AAM-BL-0BL100LMF"],
+        },
+        "Ford": {
+          "Figo / Fiesta / Fiesta Classic / Fusion / Ikon (P & D)": ["AAM-FL-545106036"],
+          "EcoSport (Before 2016 P & D)": ["AAM-FL-545106036"],
+          "Figo Aspire / Freestyle (Petrol 2018+)": ["AAM-FL-550114042"],
+          "EcoSport (2017+ D) / Figo Aspire & Freestyle (2018+ D)": ["AAM-FL-555112054", "EX-MLDIN55"],
+          "Fiesta DuraTorque (D) / Fiesta 1.6L (P) / Escort (D)": ["AAM-FL-566112060"],
+          "Fiesta Torque (D) / Endeavour 2.5L & 3L (2016–2017 D)": ["AAM-GO-565106590", "AAM-FL-565106590"],
+          "Endeavour (2018+ D) / Mondeo (D)": ["AAM-PR-574102069"],
+          "Endeavour 2.5L & 3L (Before 2016 D)": ["AAMGO--00105D31R", "AAMGO--00135D31R"],
+        },
+        "Hindustan Motors": {
+          "Lancer (P) / Lancer EVO X (P) / Cedia (P)": ["AAM-GO-00038B20R", "AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-BL-BL0040RMF"],
+          "Ambassador (Petrol) / Contessa (Petrol)": ["AAM-GO-00095D26R", "AAM-BL-BL0070RMF"],
+          "Ambassador (D) / Lancer (D) / Cedia (D) / Pajero / Pajero Sport (D)": ["AAMGO--00105D31R", "AAMGO--00135D31R"],
+          "Montero (D) / Outlander (P)": ["AAM-FL-0BH90D23L"],
+        },
+        "Honda": {
+          "City / Amaze / Jazz / Brio / WR-V / BR-V / Mobilio (Petrol)": ["AAM-GO-00038B20L", "AAM-FL-00040B20L", "AAM-FL-00042B20L", "AAM-PR-00050B20L", "EX-ML38B20L"],
+          "City / Amaze / Jazz / WR-V / BR-V / Mobilio (Diesel)": ["AAM-PR-0055B24LS"],
+          "Accord (P) / Civic (P & D) / CR-V (P & D)": ["AAM-PR-0055B24LS"],
+          "Accord Upto 2006 (Petrol)": ["AAM-FL-0BH90D23L"],
+        },
+        "Hyundai": {
+          "i10 / Grand i10 / NIOS / Aura / Xcent / Elite i20 / Verna 2017+ / Santro 2018+ / Venue (Petrol)": ["AAM-FL-0BH40B20L"],
+          "Creta (Petrol) / i20 (2008–14 P) / Fluidic Verna (P) / Grand i10 (D) / Xcent (D)": ["AAM-FL-0BH45D20L"],
+          "Grand i10 2019 / Grand i10 NIOS / Aura (Diesel)": ["AAM-FL-550114042"],
+          "Creta (D) / Elite i20 (D) / i20 Active (D) / Verna (D) / Elantra 2016+ (D) / Sonata": ["AAM-FL-0BH90D23L"],
+          "Venue (D) / Tucson 2016 (P) / Accent CRDI (D) / Elantra 2016+ (P) / Verna 2017+ (D)": ["AAM-FL-566112060"],
+          "Santro / Santro Xing (Pre-2015 Petrol)": ["AAM-GO-00038B20R", "AAM-FL-00040B20R", "AAM-FL-00042B20R", "AAM-PR-00050B20R"],
+          "Eon 0.8L (Petrol)": ["AAMGO--0BH38B20R"],
+          "Accent (P) / Getz 1.3–1.4L (P) / Viva (P) / Elantra (Pre-2016)": ["AAM-PR-0055B24LS"],
+          "Elantra 1.6 SX (Diesel)": ["AAM-PR-574102069"],
+          "Santa Fe (D) / Tucson 2016+ (D) / Terracan (D)": ["AAM-GO-00105D31L"],
+        },
+        "ICML": {
+          "Rhino / Extreme / Xcitor / Delite / Winner (Diesel)": ["AAM-GO-00095D26R", "AAM-BL-BL0070RMF"],
+        },
+        "Isuzu": {
+          "D-Max V-Cross (Diesel) / MU-X (Diesel)": ["AAM-PR-574102069"],
+        },
+        "Jaguar": {
+          "F-Pace (D) / F-Type / XE / XF / XJ (P & D)": ["AAM-PR-600109087"],
+        },
+        "Jeep": {
+          "Compass / Grand Cherokee (D) / Wrangler Unlimited (P)": ["AAM-PR-574102069", "AAM-DR-EFBDIN70L"],
+        },
+        "Kia": {
+          "Seltos (Petrol) / Sonet": ["AAM-FL-550114042"],
+          "Seltos (Diesel)": ["AAM-FL-566112060"],
+        },
+        "Mahindra": {
+          "Scorpio / Bolero / Thar / Xylo / Pickup / Camper / Genio / Imperio / Supro (Diesel)": ["AAM-GO-00095D26R", "AAM-BL-BL0070RMF"],
+          "Scorpio / Bolero / Quanto / TUV300 Plus / NuvoSport (Start-Stop Micro-Hybrid)": ["AAMGO--00105D26R"],
+          "XUV300 (Petrol & Diesel AMT)": ["AAM-FL-566112060"],
+          "XUV500 (D) / TUV300 AT (D) / Rexton (D) / Voyager (D)": ["AAMGO--00135D31R"],
+          "XUV700 / Scorpio-N (Start-Stop)": ["AAM-DR-EFBDIN70L"],
+          "Bolero 2000 / Commander / Marshal / Armada (Diesel)": ["AAMGO--00105D31R", "AAM-BL-BL0080RMF"],
+          "Logan / Verito (Petrol) / Verito Vibe (Diesel)": ["AAM-FL-550114042"],
+          "Verito (Diesel)": ["AAM-FL-566112060"],
+        },
+        "Maruti Suzuki": {
+          "Swift / Dzire / Baleno / Ignis / S-Presso / Ciaz / Ertiga / S-Cross / Brezza (Petrol)": ["AAM-GO-00038B20L", "AAM-FL-00040B20L", "AAM-FL-00042B20L", "AAM-PR-00050B20L", "EX-ML38B20L"],
+          "Alto / Alto 800 / WagonR / Celerio / Zen / Eeco (Petrol/CNG)": ["AAM-GO-00034B20L", "AAM-GO-00038B20L", "AAM-FL-00040B20L", "AAM-PR-00050B20L", "EX-ML38B20L"],
+          "Baleno / Brezza / Ertiga / Grand Vitara (Smart Hybrid Start-Stop)": ["AAM-DR-EFB60B20L", "AAM-OE-00EFBN55L"],
+          "Alto K10 / WagonR Stingray / Ritz / 800 Non-AC (Petrol)": ["AAM-GO-00034B20R", "AAM-GO-00038B20R", "AAM-FL-00040B20R"],
+          "800 AC / Omni / Esteem / Gypsy / SX4 / A-Star / Swift & Dzire Pre-2012 (Petrol)": ["AAM-GO-00038B20R", "AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-BL-BL0040RMF"],
+          "Swift / Dzire / Baleno / Ciaz / Ritz / Ignis / Ertiga / Brezza / S-Cross 1.3L (Diesel 2015+)": ["AAM-FL-550114042", "AMS-FL-550114042"],
+          "Swift / Dzire / Ritz / SX4 / Ertiga / S-Cross 1.6L (Diesel Pre-2014) / Grand Vitara (P)": ["AAM-GO-565106590", "AAM-FL-565106590"],
+          "Celerio (D) / Baleno RS (P) / Eeco Ambulance (D) / Versa (P)": ["AAMGO--00050B24L"],
+        },
+        "Mercedes-Benz": {
+          "C-Class / E-Class / S-Class / GL / M / R / SLS / G-Class": ["AAM-PR-600109087"],
+          "A-Class (Petrol & Diesel)": ["AAM-FL-580112073"],
+          "100 / 140 (Old Diesel)": ["AAMGO--00135D31R"],
+        },
+        "MG": {
+          "Hector": ["AAM-FL-00080D23L"],
+        },
+        "Nissan / Datsun": {
+          "Micra 1.2L / Sunny 1.2L / Datsun GO / GO+ / Redi-GO (Petrol)": ["AAM-GO-00038B20L", "AAM-FL-00042B20L", "AAM-PR-00050B20L"],
+          "Datsun Redi-GO / Micra Active (P & D)": ["AAM-FL-0BH40B20L"],
+          "Micra 1.5L (D) / Teana (P)": ["AAM-FL-550114042"],
+          "Sunny 1.5L (D) / Terrano (P & D) / Kicks (P & D)": ["AAM-FL-566112060"],
+          "Magnite (Petrol)": ["AAMGO--00050B24L"],
+          "X-Trail / Micra XV CVT AT (P) / Evalia (D)": ["AAM-FL-0BH90D23L"],
+        },
+        "Opel": {
+          "Corsa / Astra (Petrol) / Swing": ["AAM-FL-555112054"],
+          "Astra (Diesel) / Vectra (Petrol)": ["AAM-FL-566112060"],
+          "Vectra (Diesel)": ["AAM-PR-574102069"],
+        },
+        "Porsche": {
+          "911 Carrera / Cayenne / GT2 / Turbo (D)": ["AAM-PR-600109087"],
+        },
+        "Premier": {
+          "Rio 1.2L & 1.5L (Diesel)": ["AAM-PR-0055B24LS"],
+          "Roadstar / Sigma": ["AAM-GO-00095D26R", "AAM-BL-BL0070RMF"],
+        },
+        "Renault": {
+          "Kwid (Petrol)": ["AAM-FL-0BH40B20L", "AAMGO--0BH38B20R"],
+          "Pulse 1.2L (P) / Scala (P) / Triber RXE-RXL-RXT (P)": ["AAM-GO-00038B20L", "AAM-FL-00042B20L", "AAM-PR-00050B20L"],
+          "Triber RXZ (Petrol)": ["AAMGO--00050B24L"],
+          "Duster 110PS (D) / Pulse (D)": ["AAM-FL-550114042"],
+          "Duster 1.5L (P) / Duster 80PS (D) / Lodgy (D) / Fluence 2.0L (P) / Scala 1.5L (D)": ["AAM-FL-566112060"],
+          "Fluence 1.5L (D) / Koleos (D) / Captur (P & D)": ["AAM-PR-574102069"],
+        },
+        "Skoda": {
+          "Octavia (P) / Fabia (P) / Rapid (P & D) / Rider": ["AAM-FL-566112060"],
+          "Superb (D) / Octavia (D) / Laura (D) / Fabia (D) / Yeti / Kodiaq (D)": ["AAM-PR-574102069"],
+        },
+        "Tata": {
+          "Tiago / Tigor (Petrol)": ["AAM-FL-550113042"],
+          "Tiago / Tigor / Zest / Bolt / Indica Vista / Manza / Indigo CS (Diesel)": ["AAM-FL-555111054"],
+          "Nexon (Diesel)": ["AAM-FL-555112054", "EX-MLDIN55"],
+          "Altroz (P) / Indica (P) / Indigo (P) / Marina (P) / Nano (P)": ["AAM-GO-00038B20R", "AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-BL-BL0040RMF"],
+          "Harrier (Diesel)": ["AAM-PR-574102069"],
+          "Safari Storme / Hexa / Aria / Winger AC": ["AAM-GO-00105D31L"],
+          "Safari Dicor / Sumo Grande / Sumo Gold": ["AAMGO--00105D31R"],
+          "Venture (D) / Indica DLE / Marina (D)": ["AAM-GO-00095D26R", "AAM-BL-BL0070RMF"],
+        },
+        "Toyota": {
+          "Etios / Liva / Corolla Altis / Glanza / Yaris MT / Innova / Innova Crysta (Petrol)": ["AAM-GO-00038B20L", "AAM-FL-00042B20L", "AAM-PR-00050B20L", "EX-ML38B20L"],
+          "Corolla Altis 2017 (P) / Etios Cross (D) / Yaris AT (P)": ["AAM-PR-0055B24LS"],
+          "Etios (D) / Liva (D) / Camry (P) / Corolla 1.4L (D)": ["AAM-FL-00080D23L"],
+          "Platinum Etios (Diesel)": ["AAM-FL-555111054"],
+          "Camry AT (P) / Corolla Altis 2017 (D)": ["AAM-FL-0BH90D23L"],
+          "Innova Old (D) / Qualis (P & D)": ["AAM-GO-00095D26L", "AAM-BL-BL0070LMF"],
+          "Innova Crysta (D) / Fortuner 2017+ (D)": ["AAM-GO-565106590", "AAM-FL-565106590"],
+          "Fortuner 2017 (Petrol MT)": ["AAM-FL-566112060"],
+          "Fortuner 2017 (Petrol AT)": ["AAM-FL-580112073"],
+          "Fortuner Old (D) / Land Cruiser / Prado / Lexus (D)": ["AAM-GO-00105D31L"],
+        },
+        "Volkswagen": {
+          "Polo 1.2L (P) / Ameo (P) / Vento 2017 (P)": ["AAM-FL-545106036", "EX-MLDIN55"],
+          "Polo 1.2L (D) / Vento 1.6L (P & D) / New Beetle / Phaeton": ["AAM-FL-566112060"],
+          "New Jetta (P & D) / Passat 2.0 TDI (D)": ["AAM-PR-574102069"],
+        },
+        "Volvo": {
+          "S60 (Petrol & Diesel)": ["AAM-PR-574102069"],
+          "XC60 (Diesel)": ["AAM-FL-580112073"],
+          "XC60 D5 2013 (Diesel)": ["AAM-PR-600109087"],
+        },
+      },
+      "2-Wheeler": {
+        "Bajaj": {
+          "CT100 / CT110 / Platina / Discover / V12 / V15 / Pulsar 125 / 135 / 150 / NS160 / Avenger 150–160 (ES)": ["ABR-PR-APBTZ5L"],
+          "Pulsar 180 / NS200 / RS200 / 220F / Dominar 250 / 400 / Avenger 180–220 (ES)": ["ABR-PR-APBTZ9R", "EX-XLTZ9"],
+          "Caliber / Boxer / CT100 / Platina / Discover / Wind 125 (Kick Start)": ["ABR-PR-12APBTX25"],
+          "Saffire / Spirit / Wave / Kristal / Chetak Scooters": ["ABR-PR-12APBTX50"],
+        },
+        "Benelli": {
+          "Imperiale 400 / TNT 300 / 302R / TRK 502 / 502X": ["ABR-PR-APBTZ9R"],
+        },
+        "Hero": {
+          "Splendor+ / Splendor Pro / iSmart / HF Deluxe / Passion Pro / Glamour / Super Splendor (ES)": ["ABR-PR-APBTZ4L", "ABR-PR-HMATZ4L", "EX-XLTZ4"],
+          "Glamour BS6 / Super Splendor BS6 / Maestro BS6 / Destini 125 / Pleasure+ / Duet / Xtreme": ["ABR-PR-APBTZ5L", "ABR-PR-HMATZ5L"],
+          "Karizma ZMR / Xpulse / CBZ Xtreme / Hunk New (ES)": ["ABR-PR-APBTZ7L"],
+          "Pleasure Old / Maestro Old / Achiever / Glamour Pre-2011 (ES)": ["ABR-PR-12APBTX50"],
+          "Splendor / Passion / HF Deluxe / CD Dawn / Glamour (Kick Start)": ["ABR-PR-12APBTX25"],
+        },
+        "Honda": {
+          "Activa 3G / 4G / 5G / 6G / Activa-i / Dio / Aviator / Cliq / Grazia BS4": ["ABR-PR-APBTZ4L", "AAM-BA-APBTZ4A", "EX-XLTZ4"],
+          "Activa 125 BS6 / Grazia BS6": ["ABR-PR-APBTZ5L", "ABR-PR-HMATZ5L"],
+          "Shine / SP 125 / Livo / Dream Yuga / Dream Neo / Navi / Unicorn / Hornet 160 / X-Blade (ES)": ["ABR-PR-APBTZ4L", "ABR-PR-HMATZ4L", "EX-XLTZ4"],
+          "CBR 150R / CBR 250R / CB300R / Stunner FI": ["ABR-PR-APBTZ7L"],
+          "Activa / Dio / Aviator (Upto 2012)": ["ABR-PR-12APBTX50"],
+          "Shine / Unicorn / Dream Yuga (Kick Start)": ["ABR-PR-12APBTX25"],
+        },
+        "Jawa": {
+          "Jawa / Jawa 42 / Jawa Perak": ["ABR-PR-APBTZ9R"],
+        },
+        "Kinetic": {
+          "Kinetic Honda DX / ZX / Marvel / Kine / Zoom / Velocity (ES)": ["ABR-PR-12APBTX50"],
+          "Nova 135 / Flyte / Blaze / 4S / GF170": ["ABR-PR-12APBTX90"],
+          "Boss / Velocity / Challenger (Kick Start)": ["ABR-PR-12APBTX25"],
+        },
+        "KTM": {
+          "Duke 125 / 200 / 250 / 390 & RC 125 / 200 / 390": ["ABR-PR-APBTZ9R", "EX-XLTZ9"],
+        },
+        "LML": {
+          "Freedom / Adreno / Energy (Kick Start)": ["ABR-PR-12APBTX25"],
+          "Supremo / Select II (ES)": ["ABR-PR-12APBTX50"],
+          "Sensation / Star Xpress": ["ABR-PR-12APBTX90"],
+        },
+        "Mahindra": {
+          "Centuro Rockstar / Gusto 110 Hx & Dx": ["ABR-PR-APBTZ5L"],
+          "Centuro NXT / Disc / Gusto 125 / Gusto 110 Vx": ["ABR-PR-APBTZ7L"],
+          "Rodeo / Duro": ["ABR-PR-12APBTX7R"],
+          "Flyte": ["ABR-PR-12APBTX90"],
+          "Arro / Kine": ["ABR-PR-12APBTX50"],
+        },
+        "Piaggio / Vespa / Aprilia": {
+          "Vespa (ES)": ["ABR-PR-12APBTX50"],
+          "Aprilia SR 125 (ES)": ["ABR-PR-APBTZ5L"],
+          "Aprilia SR 125 (KS)": ["ABR-PR-APBTZ4L"],
+        },
+        "Royal Enfield": {
+          "Classic 350 / Bullet 350 / Electra / Thunderbird / Himalayan (2014+ ES)": ["ABR-PR-APBTZ9R", "EX-XLTZ9"],
+          "Bullet 350 / 500 / Electra / Thunderbird / Machismo (Old Kick Start)": ["ABR-PR-12APBTX50"],
+          "Interceptor 650 / Continental GT 650": ["AAM-BA-A48ATZ14R"],
+        },
+        "Suzuki": {
+          "Access 125 BS6 / Burgman Street 125 / Let's / Gixxer 150 BS6 / Intruder 150": ["ABR-PR-APBTZ4L", "EX-XLTZ4"],
+          "Access 125 BS4 / Swish 125 / Hayate / Slingshot / Zeus (ES)": ["ABR-PR-12APBTX50"],
+          "Gixxer 250 / Gixxer SF 250 (BS6)": ["ABR-PR-APBTZ7L"],
+          "GS150R / Inazuma 250": ["ABR-PR-12APBTX90"],
+          "Heat / Zeus (Kick Start)": ["ABR-PR-12APBTX25"],
+        },
+        "TVS": {
+          "Ntorq 125 BS6 / Jupiter BS6 / Jupiter Classic BS6 / Radeon BS6 / Star City+ BS6 / Sport BS6": ["ABR-PR-APBTZ5L"],
+          "XL100 i-Touch Start / Radeon BS4": ["ABR-PR-APBTZ4L", "EX-XLTZ4"],
+          "Scooty Pep+ / Zest 110 / Jupiter BS4 / Wego / Ntorq BS4 / Star City / Victor / Phoenix": ["ABR-PR-12APBTX50"],
+          "Apache RTR 160 / 180 / 200 4V (BS4)": ["ABR-PR-APBTZ7L"],
+          "Apache RTR 160 / 180 / 200 4V / RR 310 (BS6)": ["ABR-PR-APBTZ9R", "ABR-PR-12APBTX90"],
+          "AX100 / Samurai / Max100 / Victor / Star City (Kick Start)": ["ABR-PR-12APBTX25"],
+        },
+        "Yamaha": {
+          "FZ V3 / FZS V3 / MT-15 / YZF-R15 V3 (BS6)": ["ABR-PR-APBTZ5L"],
+          "RayZR / Fascino / Alpha / FZ16 / FZS / R15 Old / Saluto / SZ-RR / Fazer (ES)": ["ABR-PR-12APBTX50"],
+          "FZ25 / FZS 25 (BS6)": ["ABR-PR-APBTZ7L"],
+          "FZ25 FI / Fazer 25 / YZF-R3": ["ABR-PR-12APBTX7R"],
+          "RX100 / RX135 / RXZ / Crux / Gladiator / Libero (Kick Start)": ["ABR-PR-12APBTX25"],
+        },
+      },
+      "Commercial": {
+        "ACE (Cranes / Rollers / Loaders)": {
+          "Cranes (14XW / 15XW / 18XW / 20XW / Rhino 110 FC) / Tandem Roller ADD 35": ["AAM-HW-HC620D31R"],
+          "Cranes (FX 150 / 15XWE / 12XW / Rhino 90C / 110C / HYA-10 / 12E)": ["AAM-HW-NT700E41R", "AAM-BL-0BL100RMF", "AAM-BL-0BL100LMF"],
+          "Soil Compactor (ASD 110/125/156) / Tandem Roller (ADD 90/100) / Backhoe AX 130 / ALN 300-500": ["AAM-HW-NT800D04R", "AAM-HW-NT800F51R", "AAM-BL-0BL130RMF"],
+          "Crane FX 120 (150 Ah)": ["AAM-HW-NTX00D04R", "AAM-BL-0BL150RMF"],
+        },
+        "Ashok Leyland (Truck / Bus / LCV)": {
+          "Dost (Strong / Lite / Plus / Xpress / CNG)": ["AAM-BL-BL0060RMF", "AAM-BL-0BL600RMF"],
+          "Partner / Mitr School & Staff Bus (Non-AC) / Boss 913–1413 / Comet / Taurus / Bison / Sunshine": ["AAM-HW-HC620D31R", "AAM-BL-BL0080RMF"],
+          "Guru 1010 / Ecomet (1012 / 1212 / 1214) / Stallion": ["AAM-HW-NT650H29R", "AAM-BL-BL0090RMF"],
+          "Mitr Staff Bus / Captain / Boss 1616–1916 / BS6 2518–3118 / 24V Reule": ["AAM-HW-NT700E41R", "AAM-BL-0BL100RMF"],
+          "3118 / 3123 / 2523 / 3518 / 4019 / 4923 / Captain 4019 / Lynx Smart 12V / Rhino": ["AAM-HW-NT800F51R", "AAM-HW-NT800D04R", "AAM-BL-0BL130RMF"],
+          "Viking / Lynx / Cheetah / Janbus / Oyster / Mitr AC Bus / Hippo / Beaver / Captain 5523 / Cargo 1618": ["AAM-HW-NTX00D04R", "AAM-BL-0BL150RMF"],
+          "12M FE Heavy Bus (TF2312 / TF1812 / ALPSV4)": ["AAM-HW-HCX20H52R"],
+        },
+        "Ashok Leyland (Genset)": {
+          "LP 10 KVA to LP 63 KVA": ["AAM-HW-NT700E41R", "AAM-BL-0BL100RMF"],
+          "LP 75 KVA to LP 125 KVA": ["AAM-HW-NT800F51R", "AAM-BL-0BL130RMF"],
+          "LP 320 KVA to LP 2500 KVA": ["AAM-HW-HC180D04R"],
+        },
+        "Atul Auto (3-Wheeler)": {
+          "Atul Shakti Pickup Standard CNG": ["AAM-BL-BL0030RMF", "AAM-BL-BL0300RMF"],
+          "Atul Shakti Delivery / Passenger Van (CNG / LPG / Petrol)": ["AAM-BL-BL0040LMF", "AAM-BL-BL0040RMF"],
+          "Atul Shakti Diesel / GEM Cargo / PAXX (Right Layout)": ["AAM-BL-BL0060RMF", "AAM-BL-0BL600RMF"],
+          "Atul Shakti / GEM-3W Diesel (Left Layout)": ["AAM-BL-BL0060LMF", "AAM-BL-0BL600LMF"],
+        },
+        "Bajaj (3-Wheeler)": {
+          "RE 2S / 4S / Compact / Maxima / Maxima C (Petrol, CNG, LPG & Diesel)": ["AAM-BL-BL0030RMF", "AAM-BL-BL0300RMF"],
+          "Mega Max / 1000 / 1001 (Diesel)": ["AAM-BL-BL0060RMF", "AAM-BL-0BL600RMF"],
+        },
+        "BEML (Dozers / Excavators / Dumpers)": {
+          "Excavator BE71 / BE75 / Dump Truck BH105E": ["AAM-HW-HC620D31R"],
+          "Motor Grader BG405A": ["AAM-HW-NT700E41R", "AAM-BL-0BL100RMF"],
+          "Excavator BE200 / BE220": ["AAM-HW-NT800F51R", "AAM-BL-0BL130RMF"],
+          "Dozer BD31 / BD50 / Excavator BE300LC / Backhoe BL120H / Front Loader BL200 / BEML656": ["AAM-HW-NTX00D04R", "AAM-BL-0BL150RMF"],
+          "Crawler Dozer BD475": ["AAM-HW-HC180D04R"],
+          "Dozer BD65–BD355 / Excavator BE700–1800 / Dumpers BH35–205 / Grader BG605–825 / Loader BL40": ["AAM-HW-HCX20H52R"],
+        },
+        "BharatBenz / Daimler (Truck / Bus)": {
+          "Medium Duty Trucks (914R / 1014R / 1214R / 1414R / 1617R / Tipper 1217C)": ["AAM-HW-HC620D31R", "AAM-BL-BL0080RMF"],
+          "Heavy Trucks (2523R / 3123R / 3128C / 4023TT / 4028TT / 4928TT)": ["AAM-HW-NT800F51R", "AAM-BL-0BL130RMF"],
+          "Heavy Haulage & Tippers (1623C–5528T) / School, Staff & Tourist Buses": ["AAM-HW-NTX00D04R", "AAM-BL-0BL150RMF"],
+          "Bus 16T Chassis (1623)": ["AAM-HW-HCX20H52R"],
+        },
+        "Caterpillar / CAT (Loaders / Excavators / Dumpers)": {
+          "Skid Steer Loader 216B Series 3": ["AAM-HW-NT650H29R", "AAM-BL-BL0090RMF"],
+          "Motor Grader 120K2 / 140K2 / Mining Trucks 785C–797F": ["AAM-HW-NT700E41R", "AAM-BL-0BL100RMF"],
+          "Backhoe 424B / Wheel Loader 950GC / Track Loader 953D / Excavators 312D2–390D / Dozer D5K–D6R": ["AAM-HW-NT800F51R", "AAM-BL-0BL130RMF"],
+          "Wheel Loader 980H / Track Loader 963D / Excavator 320D3 & 323D3": ["AAM-HW-NTX00D04R"],
+          "Hydraulic Shovels 6015–6090": ["AAM-HW-HC180D04R", "AAM-HW-HCX20H52R"],
+          "Dumpers 1035 / Off-Highway 770G–777D / Dozers D8R–D11T / Loaders 962H–994H / Graders 16M–24M": ["AAM-HW-HCX20H52R"],
+        },
+        "Cummins (Genset)": {
+          "7.5 KVA to 25 KVA": ["AAM-HW-NT650H29R", "AAM-BL-BL0090RMF"],
+          "30 KVA to 140 KVA": ["AAM-HW-NT800F51R", "AAM-BL-0BL130RMF"],
+          "160 KVA to 400 KVA": ["AAM-HW-NTX00D04R"],
+          "Above 500 KVA": ["AAM-HW-HC180D04R"],
+        },
+        "Daewoo / Hindustan Motors (LCV)": {
+          "Daewoo Dyna / Canter": ["AAM-HW-HC620D31R"],
+          "Hindustan Motors Winner (Diesel LCV)": ["AAM-BL-BL0080RMF", "AAM-BL-BL0080LMF"],
+        },
+        "Eicher (Tractor)": {
+          "Eicher 188 / 241 / 242 / 312 / 333 / 364 / 368 / 380 / 458 / 480 / 485 / 548": ["AAM-HR-TR500D31R", "AAM-HR-TR500D31L", "AAM-BL-BL0080RMF"],
+        },
+        "Escorts / Farmtrac / Powertrac (Tractor & Cranes)": {
+          "Farmtrac 22 / Atom 26 / Steeltrac (12–26 HP)": ["AAM-BL-BL0060RMF", "AAM-BL-BL0060LMF"],
+          "Escort 325–439 / Powertrac 425–440 / Farmtrac 30–40 & XP-37": ["AAM-HR-TR500D31R", "AAM-HR-TR500D31L", "AAM-BL-BL0080RMF"],
+          "Farmtrac 6065 Executive (65 HP)": ["AAM-HR-NT600E41R", "AAM-BL-0BL100RMF", "AAM-BL-0BL100LMF"],
+          "Escorts Digmax Loader": ["AAM-HW-HC620D31R"],
+          "Escorts Rollers (2420 / EC 5250) & Cranes (CCH 500–2800)": ["AAM-HW-NTX00D04R"],
+        },
+        "Force Motors (3W / Traveller / LCV)": {
+          "Minidor / Trump 15 (3-Wheeler)": ["AAM-BL-BL0060LMF", "AAM-BL-0BL600LMF"],
+          "Trump 40 LCV / Trax Non-AC": ["AAM-HW-HC620D31R", "AAM-BL-BL0080RMF", "AAM-BL-BL0080LMF"],
+          "Traveller 26 Seater Minibus": ["AAM-HW-NT700E41R", "AAM-BL-0BL100RMF", "AAM-BL-0BL100LMF"],
+        },
+        "Greaves (Genset)": {
+          "5 KVA": ["AAM-BL-BL0070RMF", "AAM-BL-0BL700RMF"],
+          "10 KVA to 30 KVA": ["AAM-HW-NT650H29R", "AAM-BL-BL0090RMF"],
+          "35 KVA to 62.5 KVA": ["AAM-HW-NT700E41R", "AAM-BL-0BL100RMF"],
+          "75 KVA to 125 KVA": ["AAM-HW-NT800F51R", "AAM-BL-0BL130RMF"],
+          "160 KVA to 200 KVA": ["AAM-HW-NTX00D04R"],
+          "250 KVA to Above 500 KVA": ["AAM-HW-HC180D04R"],
+        },
+        "HMT (Tractor)": {
+          "2522 / 3522 (25–35 HP)": ["AAM-HR-TR500D31R", "AAM-HR-TR500D31L", "AAM-BL-BL0080RMF"],
+          "4022 / 4922 / 5022 DX (40–50 HP)": ["AAM-HR-NT600H29R", "AAM-HR-NT600E41R", "AAM-BL-BL0090RMF"],
+        },
+        "Indo Farm (Tractor / Crane)": {
+          "2030 DI / 2035 DI / 3035 (33–38 HP)": ["AAM-HR-TR500D31R", "AAM-HR-TR500D31L", "AAM-BL-BL0080RMF"],
+          "3055 / 3065 / 5911 / 6522 / 7511 (55–75 HP)": ["AAM-HR-NT600E41R", "AAM-BL-0BL100RMF", "AAM-BL-0BL100LMF"],
+          "Indo Power Cranes (9 / 11 / 12 / 14 / 16 / 20 Ton)": ["AAM-HW-HC620D31R"],
+        },
+        "JCB (Loaders / Excavators / Cranes)": {
+          "2DX / 430ZX / 432ZX / 3DXL / Excavators JS80–JS330 / Telehandlers 531–540 / Liftall Cranes": ["AAM-HW-NT700E41R", "AAM-BL-0BL100RMF", "AAM-BL-0BL100LMF"],
+          "3DX / 3DX Super / 3DX Extra / 4DX / Excavators JS120–JS210 / Compactors VM115 & VMT860": ["AAM-HW-NT800D04R", "AAM-HW-NT800F51R", "AAM-BL-0BL130RMF"],
+        },
+        "John Deere (Tractor)": {
+          "5060E / 5065E / 5075E / 5310 / 5410 / 5610 / 5725 (55–85 HP)": ["AAM-HR-NT600E41R", "AAM-BL-0BL100RMF", "AAM-BL-0BL100LMF"],
+        },
+        "Kirloskar / KOEL Green (Genset)": {
+          "5 KVA": ["AAM-BL-BL0070RMF", "AAM-BL-0BL700RMF"],
+          "10 KVA to 30 KVA": ["AAM-HW-NT650H29R", "AAM-BL-BL0090RMF"],
+          "40 KVA to 63 KVA": ["AAM-HW-NT700E41R", "AAM-BL-0BL100RMF"],
+          "82.5 KVA to 125 KVA": ["AAM-HW-NT800F51R", "AAM-BL-0BL130RMF"],
+          "160 KVA to 250 KVA": ["AAM-HW-NTX00D04R"],
+          "320 KVA to 625 KVA": ["AAM-HW-HC180D04R"],
+        },
+        "Kobelco (Excavators / Cranes)": {
+          "Mini Excavators SK30SR-6 / SK35SR-6": ["AAM-HW-NT800F51R", "AAM-BL-0BL130RMF"],
+          "Excavators SK140–SK850 & Cranes CKL 1000i–2600i": ["AAM-HW-NTX00D04R"],
+        },
+        "Komatsu (Excavators / Dozers / Dumpers)": {
+          "Excavator PC130-7": ["AAM-BL-BL0060RMF", "AAM-BL-BL0060LMF"],
+          "Excavators PC71 / PC210 / Bulldozer D39EX": ["AAM-HW-NT650H29R", "AAM-HW-NT700E41R", "AAM-BL-0BL100RMF"],
+          "Excavators PC300 / PC350-8M0 / Grader GD555 / Wheel Dozer WD420": ["AAM-HW-NT800F51R", "AAM-BL-0BL130RMF"],
+          "Excavators PC300–PC2000 / Dumpers HM300–400 / Loaders WA380–480 / Dozer D85 / Grader GD705": ["AAM-HW-NTX00D04R"],
+          "Excavators PC600–800 / Dumper HD785 / Grader GD535–755 / Forwarders 830–890": ["AAM-HW-HC180D04R", "AAM-HW-HCX20H52R"],
+          "Heavy Dumpers HD465–1500 / 730E–960E / Dozers D155–475 / Loaders WA500–1200 / PC1250": ["AAM-HW-HCX20H52R"],
+        },
+        "Kranti / Rasandik / Vikram (3-Wheeler)": {
+          "Kranti Nandi / Rasandik Chief 407–711 / Vikram 450D–750D": ["AAM-BL-BL0060RMF", "AAM-BL-0BL600RMF"],
+        },
+        "L&T (Scania / Excavators / Compactors)": {
+          "Backhoe LB-851 / L&T 300 / Compactor VC752 & VC1107": ["AAM-HW-NT800F51R", "AAM-HW-NT800D04R", "AAM-BL-0BL130RMF"],
+          "Scania P440 Tipper": ["AAM-HW-NTX00D04R"],
+          "Hydraulic Excavators L&T 9020 / 9020SX": ["AAM-HW-HC180D04R", "AAM-HW-HCX20H52R"],
+        },
+        "Mahindra (3W / LCV / Truck / Minibus)": {
+          "Alfa / Champion (3W) & Gio / Maxximo (LCV)": ["AAM-BL-BL0060RMF", "AAM-BL-0BL600RMF"],
+          "Load King / Load King New": ["AAM-BL-BL0070RMF", "AAM-BL-0BL700RMF"],
+          "Navistar Truck / Tourister / Vikrant Minibus / EarthMaster LX-VX": ["AAM-HW-NT700E41R", "AAM-BL-0BL100RMF", "AAM-BL-0BL100LMF"],
+        },
+        "Mahindra / Swaraj (Tractor)": {
+          "Yuvraj 215 / Yuvo (35–45 HP)": ["AAM-HR-TR500D31R", "AAM-HR-TR500D31L", "AAM-BL-BL0080RMF"],
+          "Swaraj 855 / 978 FE / Shaktimaan (30–60 HP)": ["AAM-HR-NT600E41R", "AAM-BL-0BL100RMF", "AAM-BL-0BL100LMF"],
+          "Gujarat Tractor 614 Road Star (61 HP)": ["AAM-BL-0BL130RMF", "AAM-BL-BL1300RMF"],
+        },
+        "Mahindra Powerol (Genset)": {
+          "5 KVA": ["AAM-BL-BL0070RMF", "AAM-BL-0BL700RMF"],
+          "7.5 KVA to 30 KVA": ["AAM-HW-NT650H29R", "AAM-BL-BL0090RMF"],
+          "35 KVA to 62.5 KVA": ["AAM-HW-NT700E41R", "AAM-BL-0BL100RMF"],
+          "75 KVA to 140 KVA": ["AAM-HW-NTX00D04R"],
+          "160 KVA to 500 KVA": ["AAM-HW-HC180D04R"],
+        },
+        "Maruti Suzuki (Super Carry LCV)": {
+          "Super Carry (Petrol / CNG / Diesel)": ["AAM-BL-BL0040RMF", "AAM-BL-0BL400RMF"],
+        },
+        "Massey Ferguson / TAFE (Tractor)": {
+          "Compact 6028 / 30DI Orchid Plus (28–30 HP)": ["AAM-BL-BL0060RMF", "AAM-BL-0BL600RMF"],
+          "1030 / 1035 / 1134 / 241 / 245 / 5118 / 5245 / 7250 / 9500 (18–58 HP)": ["AAM-HR-TR500D31R", "AAM-BL-BL0080RMF"],
+          "Massey Ferguson 2635 (75 HP)": ["AAM-HR-NT600E41R", "AAM-BL-0BL100RMF"],
+        },
+        "New Holland (Tractor)": {
+          "3030 / 3110 (35 HP)": ["AAM-HR-TR500D31R", "AAM-BL-BL0080RMF"],
+          "6500 / 7500 Turbo Super / TD 90 (65–90 HP)": ["AAM-HR-NT600E41R", "AAM-BL-0BL100RMF", "AAM-BL-0BL100LMF"],
+        },
+        "Piaggio Ape (3-Wheeler)": {
+          "Ape 501 / City / City Plus / DX / Xtra LDX (CNG & LPG)": ["AAM-BL-BL0040RMF", "AAM-BL-0BL400RMF"],
+        },
+        "Preet / Hind (Tractor & Harvester)": {
+          "Preet 3549 (35 HP Tractor)": ["AAM-HR-TR500D31R", "AAM-BL-BL0080RMF"],
+          "Preet Harvester (749 / 949 / 987) & Hind Harvester (799 / 999 / Compact)": ["AAM-HR-NT600E41R", "AAM-BL-0BL100RMF", "AAM-BL-0BL100LMF"],
+        },
+        "SAME Deutz-Fahr (Tractor & Harvester)": {
+          "Agrolux (45–70 HP) / Agromaxx (45–60 HP) / 3E Series / 4045E–4060E": ["AAM-HR-TR500D31L", "AAM-BL-BL0080LMF"],
+          "Agrolux / Agromaxx (Pre-2017) & Harvesters 5435–7545": ["AAM-HR-NT600E41L", "AAM-BL-0BL100LMF"],
+        },
+        "SML Isuzu (Truck / Bus)": {
+          "Sartaj / Prestige / Supreme / Super / Samrat / Cosmo / S7 & Eco Buses": ["AAM-HW-HC620D31R", "AAM-BL-BL0080RMF"],
+          "LT134 Bus / SKS Executive Bus": ["AAM-HW-NTX00D04R"],
+        },
+        "Sonalika (Tractor)": {
+          "GT-20 / GT-22 / GT-26 (20–26 HP)": ["AAM-BL-BL0060RMF", "AAM-BL-0BL600RMF"],
+          "DI 30 / DI 35 / DI 730 / DI 732 / DI 734 / DI 735 / Bagban (27–39 HP)": ["AAM-HR-TR500D31R", "AAM-BL-BL0080RMF"],
+          "WT75 RX / WT90 RX (75–90 HP)": ["AAM-HR-NT600E41R", "AAM-BL-0BL100RMF"],
+        },
+        "Standard (Tractor / Harvester / Crane)": {
+          "DI 124 / DI 235 / DI-330 / DI-335 (24–35 HP)": ["AAM-HR-TR500D31R", "AAM-BL-BL0080RMF"],
+          "DI-460 / DI-475 & Harvesters HMC-9000 / 11000 / TSC-513": ["AAM-HW-NT700E41R", "AAM-BL-0BL100RMF", "AAM-BL-0BL100LMF"],
+          "Cranes HMC-15000 / HMC-20000": ["AAM-HW-NT800D04R", "AAM-HW-NT800F51R", "AAM-BL-0BL130RMF"],
+        },
+        "TAFE / Eicher TMTL (Genset)": {
+          "5 KVA": ["AAM-BL-BL0070RMF", "AAM-BL-0BL700RMF"],
+          "7.5 KVA to 35 KVA": ["AAM-HW-NT650H29R", "AAM-BL-BL0090RMF"],
+          "40 KVA to 62.5 KVA": ["AAM-HW-NT700E41R", "AAM-BL-0BL100RMF"],
+          "82.5 KVA to 125 KVA": ["AAM-HW-NT800F51R", "AAM-BL-0BL130RMF"],
+          "160 KVA to 500 KVA": ["AAM-HW-HC180D04R"],
+        },
+        "Tata Motors (Ace / 407 / Truck / Bus)": {
+          "Ace / Ace HT / Magic": ["AAM-BL-BL0040LMF", "AAM-BL-0BL400LMF"],
+          "Super Ace / Ace Zip / Iris": ["AAM-BL-BL0070RMF", "AAM-BL-BL0070LMF"],
+          "407 / SFC 407 / 410 / 207 / Ultra 1014 & 1518 (24V)": ["AAM-BL-BL0080RMF", "AAM-BL-BL0080LMF"],
+          "608 / 709 / 810 / 909 / 1010 / 1014 / 1109 / 1412 / Ultra Y1": ["AAM-HW-NT650H29R", "AAM-BL-BL0090RMF"],
+          "2518 LPT / LPT 3723 / LPS 3518 / LPK 1618 / LPS 4018 / LPT 1613 / Ultra 912": ["AAM-HW-NT700E41R", "AAM-BL-0BL100RMF"],
+          "712 / 713 / 912 / 1109 / 1510 / 1512 / 1518 / 1610 / 1613 / 1615 / 1616": ["AAM-HW-NT800D04R", "AAM-HW-NT800F51R", "AAM-BL-0BL130RMF"],
+          "Heavy LPT / LPK (1618 / 1623 / 1918 / 2116 / 2513–2523 / 3118 / 4018 / 4923) & CNG Bus": ["AAM-HW-NTX00D04R", "AAM-BL-0BL150RMF"],
+          "LPTA 713 TC / SA 1212 TC / SD 1015 TC / 613": ["AAM-HW-HC180D04R"],
+        },
+        "TVS King (3-Wheeler)": {
+          "TVS King Deluxe / Duramax (Petrol & LPG)": ["AAM-BL-BL0030RMF", "AAM-BL-BL0300RMF"],
+        },
+        "Ural (Truck / Bus)": {
+          "16RT / 16PM": ["AAM-HW-NTX00D04R"],
+          "UF 11B / UR 11BL / UF 10B": ["AAM-HW-HC180D04R"],
+        },
+        "VE-Eicher (Truck / Bus)": {
+          "10.50 / 10.59 / 10.75 / 10.80 / 10.90 / 10.95 / 11.10 / 11.12 & Starline Mini Bus": ["AAM-HW-HC620D31R", "AAM-BL-BL0080RMF"],
+          "Pro 11.10 XP / 30.13 / 30.15": ["AAM-HW-NT700E41R", "AAM-BL-0BL100RMF"],
+          "20.15 / 20.16 / 30.25 / 35.31 / Terra 16 & Terra 25": ["AAM-HW-NT800D04R", "AAM-HW-NT800F51R", "AAM-BL-0BL130RMF"],
+          "Volvo FM / FH": ["AAM-HW-HC180D04R"],
+        },
+        "Volvo (Truck / Bus)": {
+          "T-4361 / FM84RB9CS / SD110 / DD90": ["AAM-HW-NTX00D04R"],
+          "B7R / B9R / B11R Buses / FH / FM / FMX Trucks": ["AAM-HW-HC180D04R"],
+        },
+        "VST Shakti (Tractor)": {
+          "Mitsubishi Shakti MT180 / VT224-1D (18.5–22 HP)": ["AAM-BL-BL0070LMF", "AAM-BL-0BL700LMF"],
+        },
+      },
+    };
+
     const state = {
       category: "4-Wheeler",
+      finderMode: "4-Wheeler",
       brandFilter: "All",
       seriesFilter: "All",
       searchQuery: "",
+      finderBrand: "",
+      finderModel: "",
+      finderAllowedIds: null,
       exchangeOld: true,
       visibleCount: ITEMS_PER_PAGE,
       lastFiltered: [],
@@ -1538,188 +2253,164 @@
     }
 
     // =========================================================================
-    // 5. FIRESTORE SYNC & AUTH LIFECYCLE
+    // 5. AUTHENTICATION, GOOGLE SIGN-IN & ONE-TIME PROFILE UNLOCK
     // =========================================================================
-    function attachFirestoreListeners() {
-      if (!db || !state.firebaseReady) return;
-      detachFirestoreListeners();
+    function updateAuthUI() {
+      const signInBtn = document.getElementById("navSignInBtn");
+      const profileBtn = document.getElementById("navProfileBtn");
+      const adminBtn = document.getElementById("navAdminBtn");
+      const lockBanner = document.getElementById("memberLockBanner");
+      const unlockedBanner = document.getElementById("memberUnlockedBanner");
 
-      const ordersCol = collection(db, "artifacts", appId, "public", "data", "orders");
-
-      if (isAdminUser()) {
-        // Owner Admin: Live access to all leads, orders & price checks
-        const leadsCol = collection(db, "artifacts", appId, "public", "data", "customers");
-        unsubLeads = onSnapshot(
-          leadsCol,
-          (snap) => {
-            const rows = [];
-            snap.forEach((d) => rows.push({ _id: d.id, ...d.data() }));
-            rows.sort((a, b) => (b.lastActiveAt || b.createdAt || 0) - (a.lastActiveAt || a.createdAt || 0));
-            state.allLeads = rows;
-            if (!document.getElementById("adminModal").classList.contains("hidden")) renderAdminPanel();
-          },
-          (err) => console.error("Customers listener error:", err)
-        );
-
-        unsubOrders = onSnapshot(
-          ordersCol,
-          (snap) => {
-            const rows = [];
-            snap.forEach((d) => rows.push({ _id: d.id, ...d.data() }));
-            rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            state.allOrders = rows;
-            if (!document.getElementById("profileModal").classList.contains("hidden")) renderMyOrders();
-            if (!document.getElementById("adminModal").classList.contains("hidden")) renderAdminPanel();
-          },
-          (err) => console.error("Orders listener error:", err)
-        );
-
-        const viewsCol = collection(db, "artifacts", appId, "public", "data", "price_views");
-        unsubViews = onSnapshot(
-          viewsCol,
-          (snap) => {
-            const rows = [];
-            snap.forEach((d) => rows.push({ _id: d.id, ...d.data() }));
-            rows.sort((a, b) => (b.viewedAt || 0) - (a.viewedAt || 0));
-            state.allViews = rows;
-            if (!document.getElementById("adminModal").classList.contains("hidden")) renderAdminPanel();
-          },
-          (err) => console.error("Price views listener error:", err)
-        );
-      } else if (state.authUser?.uid) {
-        // Regular Customer: Scoped query so they only read their own order history
-        const myOrdersQuery = query(ordersCol, where("uid", "==", state.authUser.uid));
-        unsubOrders = onSnapshot(
-          myOrdersQuery,
-          (snap) => {
-            const rows = [];
-            snap.forEach((d) => rows.push({ _id: d.id, ...d.data() }));
-            rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            state.allOrders = rows;
-            if (!document.getElementById("profileModal").classList.contains("hidden")) renderMyOrders();
-          },
-          (err) => console.error("My orders listener error:", err)
-        );
-      }
-    }
-
-    function detachFirestoreListeners() {
-      if (unsubLeads) { unsubLeads(); unsubLeads = null; }
-      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
-      if (unsubViews) { unsubViews(); unsubViews = null; }
-    }
-
-    async function initAuthSystem() {
-      if (isLiveGoogleOAuth && auth) {
-        onAuthStateChanged(auth, async (user) => {
-          if (user) {
-            state.authUser = {
-              uid: user.uid,
-              email: user.email || "",
-              displayName: user.displayName || "",
-            };
-            state.firebaseReady = true;
-            updateAuthUI();
-            attachFirestoreListeners();
-            await loadExistingUserProfile(user.uid, user.email, user.displayName);
-          } else {
-            state.authUser = null;
-            state.firebaseReady = false;
-            state.profile = null;
-            state.pricesUnlocked = false;
-            detachFirestoreListeners();
-            updateAuthUI();
-            renderCatalogue();
-          }
-        });
-      } else if (hasEnvFirebase && auth) {
-        try {
-          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-            await signInWithCustomToken(auth, __initial_auth_token);
-          } else {
-            await signInAnonymously(auth);
-          }
-          state.firebaseReady = true;
-          attachFirestoreListeners();
-        } catch (err) {
-          console.error("Preview auth init error:", err);
+      if (state.pricesUnlocked && state.profile) {
+        signInBtn?.classList.add("hidden");
+        if (profileBtn) {
+          profileBtn.classList.remove("hidden");
+          profileBtn.classList.add("flex");
         }
-        updateAuthUI();
+        const initial = (state.profile.name || state.profile.email || "U").trim().charAt(0).toUpperCase();
+        const firstName = (state.profile.name || "Profile").trim().split(/\s+/)[0];
+        const avatarEl = document.getElementById("navAvatarInitial");
+        const nameEl = document.getElementById("navProfileName");
+        if (avatarEl) avatarEl.textContent = initial;
+        if (nameEl) nameEl.textContent = firstName;
+
+        lockBanner?.classList.add("hidden");
+        if (unlockedBanner) {
+          unlockedBanner.classList.remove("hidden");
+          const welcomeEl = document.getElementById("unlockedWelcomeText");
+          if (welcomeEl) {
+            welcomeEl.textContent = `Welcome, ${firstName}! Member discounts & exchange rebates are unlocked.`;
+          }
+        }
       } else {
-        updateAuthUI();
+        signInBtn?.classList.remove("hidden");
+        profileBtn?.classList.add("hidden");
+        profileBtn?.classList.remove("flex");
+        lockBanner?.classList.remove("hidden");
+        unlockedBanner?.classList.add("hidden");
       }
-    }
 
-    async function loadExistingUserProfile(uid, email, displayName) {
-      if (!db || !state.firebaseReady) return;
-      try {
-        const ref = doc(db, "artifacts", appId, "users", uid, "profile", "main");
-        const snap = await getDoc(ref);
-        if (snap.exists() && snap.data().phone) {
-          state.profile = snap.data();
-          state.pricesUnlocked = true;
-          closeAuthModal();
-          updateAuthUI();
-          renderCatalogue();
-          if (state.pendingBatteryId) {
-            const bid = state.pendingBatteryId;
-            state.pendingBatteryId = null;
-            openCheckout(bid);
-          }
+      if (adminBtn) {
+        if (isAdminUser()) {
+          adminBtn.classList.remove("hidden");
+          adminBtn.classList.add("flex");
+          startAdminRealtimeSync();
         } else {
-          showProfileCompletionStep(email, displayName);
+          adminBtn.classList.add("hidden");
+          adminBtn.classList.remove("flex");
         }
-      } catch (err) {
-        console.error("Load profile error:", err);
-        showProfileCompletionStep(email, displayName);
       }
     }
 
-    // =========================================================================
-    // 6. AUTH MODAL & PROFILE COMPLETION HANDLERS
-    // =========================================================================
+    async function loadUserProfile(user) {
+      if (!user) return;
+      state.authUser = user;
+      let existingProfile = null;
+
+      if (db && state.firebaseReady) {
+        try {
+          const snap = await getDoc(doc(db, "artifacts", appId, "users", user.uid, "profile", "main"));
+          if (snap.exists()) existingProfile = snap.data();
+        } catch (err) {
+          console.error("Load profile error:", err);
+        }
+      } else {
+        try {
+          const cached = localStorage.getItem(`aars_profile_${user.uid}`);
+          if (cached) existingProfile = JSON.parse(cached);
+        } catch (err) {
+          console.warn("Local profile read skipped:", err);
+        }
+      }
+
+      if (existingProfile && existingProfile.phone && existingProfile.name) {
+        state.profile = existingProfile;
+        state.pricesUnlocked = true;
+        updateAuthUI();
+        renderCatalogue();
+        closeAuthModal();
+        if (state.pendingBatteryId) {
+          const nextId = state.pendingBatteryId;
+          state.pendingBatteryId = null;
+          openCheckout(nextId);
+        }
+      } else {
+        state.profile = null;
+        state.pricesUnlocked = false;
+        updateAuthUI();
+        showProfileCompletionStep(user);
+      }
+    }
+
+    function showProfileCompletionStep(user) {
+      document.getElementById("authStepGoogle")?.classList.add("hidden");
+      document.getElementById("authStepProfile")?.classList.remove("hidden");
+      const emailEl = document.getElementById("authVerifiedEmail");
+      if (emailEl) emailEl.textContent = user.email || "Verified Account";
+      const regName = document.getElementById("regName");
+      if (regName && !regName.value && user.displayName) regName.value = user.displayName;
+      document.getElementById("authModal")?.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function initAuthSystem() {
+      const demoBox = document.getElementById("previewDemoAuthBox");
+      if (!isLiveGoogleOAuth && demoBox) {
+        demoBox.classList.remove("hidden");
+      }
+
+      if (!auth) return;
+
+      if (!isLiveGoogleOAuth && typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+        signInWithCustomToken(auth, __initial_auth_token).catch((err) => console.warn("Custom token auth:", err));
+      } else if (!isLiveGoogleOAuth) {
+        signInAnonymously(auth).catch((err) => console.warn("Anonymous auth:", err));
+      }
+
+      onAuthStateChanged(auth, async (user) => {
+        state.firebaseReady = !!user;
+        if (user && !user.isAnonymous && user.email) {
+          await loadUserProfile(user);
+        } else {
+          updateAuthUI();
+        }
+      });
+    }
+
     function openAuthModal(batteryId) {
       state.pendingBatteryId = batteryId || null;
-      document.getElementById("authErrorMsg").classList.add("hidden");
-      document.getElementById("regErrorMsg").classList.add("hidden");
+      const errEl = document.getElementById("authErrorMsg");
+      const regErrEl = document.getElementById("regErrorMsg");
+      if (errEl) errEl.classList.add("hidden");
+      if (regErrEl) regErrEl.classList.add("hidden");
 
       if (state.authUser && !state.pricesUnlocked) {
-        showProfileCompletionStep(state.authUser.email, state.authUser.displayName);
+        showProfileCompletionStep(state.authUser);
       } else {
-        document.getElementById("authStepGoogle").classList.remove("hidden");
-        document.getElementById("authStepProfile").classList.add("hidden");
-        if (!isLiveGoogleOAuth) {
-          document.getElementById("previewDemoAuthBox").classList.remove("hidden");
-        } else {
-          document.getElementById("previewDemoAuthBox").classList.add("hidden");
-        }
+        document.getElementById("authStepGoogle")?.classList.remove("hidden");
+        document.getElementById("authStepProfile")?.classList.add("hidden");
+        document.getElementById("authModal")?.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
       }
-      document.getElementById("authModal").classList.remove("hidden");
-      document.body.style.overflow = "hidden";
     }
 
     function closeAuthModal() {
-      document.getElementById("authModal").classList.add("hidden");
-      document.body.style.overflow = "";
-    }
-
-    function showProfileCompletionStep(email, displayName) {
-      document.getElementById("authStepGoogle").classList.add("hidden");
-      document.getElementById("authStepProfile").classList.remove("hidden");
-      document.getElementById("authVerifiedEmail").textContent = email || "Verified Account";
-      document.getElementById("regName").value = displayName || "";
-      document.getElementById("authModal").classList.remove("hidden");
-      document.body.style.overflow = "hidden";
+      document.getElementById("authModal")?.classList.add("hidden");
+      if (document.getElementById("checkoutModal")?.classList.contains("hidden")) {
+        document.body.style.overflow = "";
+      }
     }
 
     async function signInWithGoogle() {
-      const errBox = document.getElementById("authErrorMsg");
-      errBox.classList.add("hidden");
+      const errEl = document.getElementById("authErrorMsg");
+      if (errEl) errEl.classList.add("hidden");
 
-      if (!isLiveGoogleOAuth || !auth) {
-        errBox.textContent = "ℹ️ Real Google Pop-up activates on your live GitHub Pages site. Use the Test buttons below to preview right now!";
-        errBox.classList.remove("hidden");
-        document.getElementById("previewDemoAuthBox").classList.remove("hidden");
+      if (!auth || !isLiveGoogleOAuth) {
+        if (errEl) {
+          errEl.textContent = "Preview mode detected. Use the 'Test as Customer' or 'Test as Owner Admin' buttons below.";
+          errEl.classList.remove("hidden");
+        }
         return;
       }
 
@@ -1727,53 +2418,42 @@
         const provider = new GoogleAuthProvider();
         provider.setCustomParameters({ prompt: "select_account" });
         const result = await signInWithPopup(auth, provider);
-        const u = result.user;
-        state.authUser = { uid: u.uid, email: u.email || "", displayName: u.displayName || "" };
         state.firebaseReady = true;
-        attachFirestoreListeners();
-        await loadExistingUserProfile(u.uid, u.email, u.displayName);
+        await loadUserProfile(result.user);
       } catch (err) {
-        console.error("Google Sign-In error:", err);
-        if (err.code === "auth/unauthorized-domain") {
-          errBox.textContent = "ℹ️ Google Sign-In works on your authorized live link (https://aarsenterprise.in/). Add aarsenterprise.in in Firebase Authorized Domains to test live OAuth!";
-        } else {
-          errBox.textContent = "⚠️ Google Sign-In could not complete: " + (err.message || "Please allow popups and try again.");
+        if (errEl) {
+          errEl.textContent = "⚠️ Google Sign-In could not complete: " + (err.message || "Please try again.");
+          errEl.classList.remove("hidden");
         }
-        errBox.classList.remove("hidden");
       }
     }
 
-    function demoSignIn(role) {
-      const activeUid = auth?.currentUser?.uid || ("demo-" + role + "-" + Date.now());
-      if (role === "admin") {
-        state.authUser = {
-          uid: activeUid,
-          email: "demo-owner@aarsenterprise.in",
-          displayName: "AARS Owner (Admin)",
-        };
+    async function demoSignIn(role) {
+      const isOwner = role === "admin";
+      const fakeUser = {
+        uid: isOwner ? "demo-owner-uid" : "demo-customer-uid",
+        email: isOwner ? "demo-owner@aarsenterprise.in" : "kolkata.driver@gmail.com",
+        displayName: isOwner ? "AARS Owner" : "Rahul Chatterjee",
+      };
+      state.authUser = fakeUser;
+      if (isOwner) {
         state.profile = {
-          uid: activeUid,
-          name: "AARS Owner",
-          email: "demo-owner@aarsenterprise.in",
+          uid: fakeUser.uid,
+          name: fakeUser.displayName,
+          email: fakeUser.email,
           phone: "7003514908",
-          vehicle: "Shop Admin",
+          vehicle: "Maruti Swift Petrol",
           pincode: "700006",
-          address: "153A, APC Road, Kolkata",
+          address: "153A APC Road, Kolkata",
           createdAt: Date.now(),
           lastActiveAt: Date.now(),
         };
         state.pricesUnlocked = true;
-        closeAuthModal();
         updateAuthUI();
         renderCatalogue();
-        openAdminModal();
+        closeAuthModal();
       } else {
-        state.authUser = {
-          uid: activeUid,
-          email: "kolkata.customer@gmail.com",
-          displayName: "Arjun Sen",
-        };
-        showProfileCompletionStep(state.authUser.email, state.authUser.displayName);
+        await loadUserProfile(fakeUser);
       }
     }
 
@@ -1782,30 +2462,20 @@
       const phone = document.getElementById("regPhone").value.trim();
       const vehicle = document.getElementById("regVehicle").value.trim();
       const pincode = document.getElementById("regPincode").value.trim();
-      const errBox = document.getElementById("regErrorMsg");
-      errBox.classList.add("hidden");
+      const errEl = document.getElementById("regErrorMsg");
 
-      if (!name) {
-        errBox.textContent = "Please enter your Full Name.";
-        errBox.classList.remove("hidden");
+      if (!name || !/^\d{10}$/.test(phone) || !vehicle) {
+        if (errEl) {
+          errEl.textContent = "⚠️ Please enter your Full Name, a valid 10-digit Mobile Number, and your Vehicle/Inverter model.";
+          errEl.classList.remove("hidden");
+        }
         return;
       }
-      if (!/^\d{10}$/.test(phone)) {
-        errBox.textContent = "Please enter a valid 10-digit Mobile / WhatsApp number.";
-        errBox.classList.remove("hidden");
-        return;
-      }
-      if (!vehicle) {
-        errBox.textContent = "Please enter your Vehicle or Inverter model.";
-        errBox.classList.remove("hidden");
-        return;
-      }
+      if (errEl) errEl.classList.add("hidden");
 
       const now = Date.now();
       const uid = state.authUser?.uid || ("user-" + now);
       const email = state.authUser?.email || "";
-      const pendingItem = state.pendingBatteryId ? CATALOGUE.find((b) => b.id === state.pendingBatteryId) : null;
-
       const profileData = {
         uid,
         name,
@@ -1813,10 +2483,10 @@
         phone,
         vehicle,
         pincode,
-        address: state.profile?.address || "",
-        lastViewedBattery: pendingItem ? `${pendingItem.model} (${pendingItem.id})` : "Storefront Browsing",
-        createdAt: state.profile?.createdAt || now,
+        address: "",
+        createdAt: now,
         lastActiveAt: now,
+        lastViewedBattery: "",
       };
 
       state.profile = profileData;
@@ -1827,85 +2497,68 @@
           await setDoc(doc(db, "artifacts", appId, "users", uid, "profile", "main"), profileData, { merge: true });
           await setDoc(doc(db, "artifacts", appId, "public", "data", "customers", uid), profileData, { merge: true });
         } catch (err) {
-          console.error("Save profile Firestore error:", err);
+          console.error("Save profile error:", err);
         }
       } else {
-        const idx = state.allLeads.findIndex((l) => l.uid === uid);
-        if (idx >= 0) state.allLeads[idx] = profileData;
-        else state.allLeads.unshift(profileData);
+        try {
+          localStorage.setItem(`aars_profile_${uid}`, JSON.stringify(profileData));
+        } catch (err) {
+          console.warn("Local profile write skipped:", err);
+        }
+        state.allLeads.unshift(profileData);
       }
 
       syncToGoogleSheet("lead", { ...profileData, timestampText: formatDateTime(now) });
-
-      closeAuthModal();
       updateAuthUI();
       renderCatalogue();
+      closeAuthModal();
 
       if (state.pendingBatteryId) {
-        const bid = state.pendingBatteryId;
+        const nextId = state.pendingBatteryId;
         state.pendingBatteryId = null;
-        openCheckout(bid);
+        openCheckout(nextId);
       }
     }
 
-    function updateAuthUI() {
-      const signInBtn = document.getElementById("navSignInBtn");
-      const profBtn = document.getElementById("navProfileBtn");
-      const adminBtn = document.getElementById("navAdminBtn");
-      const lockBanner = document.getElementById("memberLockBanner");
-      const unlockedBanner = document.getElementById("memberUnlockedBanner");
-
-      if (state.pricesUnlocked && state.profile) {
-        signInBtn.classList.add("hidden");
-        profBtn.classList.remove("hidden");
-        profBtn.classList.add("flex");
-        document.getElementById("navProfileName").textContent = state.profile.name.split(" ")[0] || "Profile";
-        document.getElementById("navAvatarInitial").textContent = (state.profile.name[0] || "U").toUpperCase();
-
-        lockBanner.classList.add("hidden");
-        unlockedBanner.classList.remove("hidden");
-        document.getElementById("unlockedWelcomeText").textContent =
-          `Welcome, ${state.profile.name}! Member discounts & exchange rebates are unlocked for your ${state.profile.vehicle}.`;
-      } else {
-        signInBtn.classList.remove("hidden");
-        profBtn.classList.add("hidden");
-        profBtn.classList.remove("flex");
-        lockBanner.classList.remove("hidden");
-        unlockedBanner.classList.add("hidden");
+    async function signOutUser() {
+      if (auth && isLiveGoogleOAuth) {
+        try {
+          await signOut(auth);
+        } catch (err) {
+          console.error("Sign out error:", err);
+        }
       }
-
-      if (isAdminUser()) {
-        adminBtn.classList.remove("hidden");
-        adminBtn.classList.add("flex");
-      } else {
-        adminBtn.classList.add("hidden");
-        adminBtn.classList.remove("flex");
-      }
+      state.authUser = null;
+      state.profile = null;
+      state.pricesUnlocked = false;
+      closeProfileModal();
+      closeAdminModal();
+      updateAuthUI();
+      renderCatalogue();
     }
 
     // =========================================================================
-    // 7. CUSTOMER "MY PROFILE" DRAWER
+    // 6. CUSTOMER PROFILE MODAL & ORDER HISTORY
     // =========================================================================
     function openProfileModal() {
       if (!state.profile) {
         openAuthModal(null);
         return;
       }
-      document.getElementById("profileEmailSubtitle").textContent = state.profile.email || "Verified Customer";
+      document.getElementById("profileEmailSubtitle").textContent = state.profile.email || "";
       document.getElementById("profName").value = state.profile.name || "";
       document.getElementById("profPhone").value = state.profile.phone || "";
       document.getElementById("profVehicle").value = state.profile.vehicle || "";
       document.getElementById("profPincode").value = state.profile.pincode || "";
       document.getElementById("profAddress").value = state.profile.address || "";
-      document.getElementById("profileSaveToast").classList.add("hidden");
-
+      document.getElementById("profileSaveToast")?.classList.add("hidden");
       renderMyOrders();
-      document.getElementById("profileModal").classList.remove("hidden");
+      document.getElementById("profileModal")?.classList.remove("hidden");
       document.body.style.overflow = "hidden";
     }
 
     function closeProfileModal() {
-      document.getElementById("profileModal").classList.add("hidden");
+      document.getElementById("profileModal")?.classList.add("hidden");
       document.body.style.overflow = "";
     }
 
@@ -1929,73 +2582,94 @@
         } catch (err) {
           console.error("Update profile error:", err);
         }
+      } else {
+        try {
+          localStorage.setItem(`aars_profile_${updated.uid}`, JSON.stringify(updated));
+        } catch (err) {
+          console.warn("Local profile write skipped:", err);
+        }
       }
 
       syncToGoogleSheet("lead", { ...updated, timestampText: formatDateTime(updated.lastActiveAt) });
-
       updateAuthUI();
       const toast = document.getElementById("profileSaveToast");
-      toast.classList.remove("hidden");
-      setTimeout(() => toast.classList.add("hidden"), 2500);
+      if (toast) {
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 2500);
+      }
     }
 
     function renderMyOrders() {
-      const box = document.getElementById("myOrdersList");
-      const uid = state.profile?.uid;
-      const myOrders = state.allOrders.filter((o) => o.uid === uid);
+      const container = document.getElementById("myOrdersList");
+      if (!container || !state.profile) return;
 
-      if (myOrders.length === 0) {
-        box.innerHTML = `
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center text-xs text-slate-500">
-            No battery orders placed yet. Your doorstep orders and warranty details will appear here automatically.
-          </div>
-        `;
-        return;
-      }
-
-      box.innerHTML = myOrders.map((o) => `
-        <div class="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-1.5 shadow-xs">
-          <div class="flex items-start justify-between gap-2">
+      const uid = state.profile.uid;
+      const renderList = (orders) => {
+        if (!orders || orders.length === 0) {
+          container.innerHTML = `<div class="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">No confirmed orders yet. Browse the catalogue to book doorstep fitment!</div>`;
+          return;
+        }
+        const sorted = [...orders].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        container.innerHTML = sorted.map((o) => `
+          <div class="border border-slate-200 rounded-xl p-3 bg-white flex flex-wrap items-center justify-between gap-2 text-xs">
             <div>
-              <div class="text-xs font-black text-slate-900">${o.batteryModel} (${o.ah})</div>
-              <div class="text-[10px] font-mono text-slate-500">${o.orderId} • ${formatDateTime(o.createdAt)}</div>
+              <div class="font-black text-slate-900">${o.batteryModel || "-"}</div>
+              <div class="text-[11px] text-slate-500">${o.orderId || ""} • ${formatDateTime(o.createdAt)} • ${o.vehicle || ""}</div>
             </div>
-            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
-              ₹${Number(o.finalPayable || 0).toLocaleString("en-IN")}
-            </span>
+            <div class="text-right">
+              <div class="font-black text-[#0F3D99]">₹${Number(o.finalPayable || 0).toLocaleString("en-IN")}</div>
+              <div class="text-[10px] font-bold text-emerald-700">${o.status || "Confirmed"}</div>
+            </div>
           </div>
-          <div class="text-[11px] text-slate-600">
-            Vehicle: <strong>${o.vehicle}</strong>${o.vehicleNumber ? ` (<span class="font-mono font-bold">${o.vehicleNumber}</span>)` : ""} • Advance Paid: <strong>₹${Number(o.advance || 0).toLocaleString("en-IN")}</strong> (Ref: <span class="font-mono">${o.utr}</span>)
-          </div>
-        </div>
-      `).join("");
-    }
+        `).join("");
+      };
 
-    async function signOutUser() {
-      if (isLiveGoogleOAuth && auth) {
-        try { await signOut(auth); } catch (err) { console.error(err); }
+      if (db && state.firebaseReady) {
+        const q = query(collection(db, "artifacts", appId, "public", "data", "orders"), where("uid", "==", uid));
+        onSnapshot(q, (snap) => {
+          const items = snap.docs.map((d) => d.data());
+          renderList(items);
+        }, () => {
+          renderList(state.allOrders.filter((o) => o.uid === uid));
+        });
+      } else {
+        renderList(state.allOrders.filter((o) => o.uid === uid));
       }
-      state.authUser = null;
-      state.profile = null;
-      state.pricesUnlocked = false;
-      closeProfileModal();
-      closeAdminModal();
-      updateAuthUI();
-      renderCatalogue();
     }
 
     // =========================================================================
-    // 8. OWNER ADMIN CRM DASHBOARD & 1-CLICK EXCEL (CSV) EXPORT
+    // 7. PRIVATE OWNER ADMIN DASHBOARD & REAL-TIME FIRESTORE SYNC
     // =========================================================================
+    function startAdminRealtimeSync() {
+      if (!db || !state.firebaseReady || unsubLeads) return;
+      try {
+        unsubLeads = onSnapshot(collection(db, "artifacts", appId, "public", "data", "customers"), (snap) => {
+          state.allLeads = snap.docs.map((d) => d.data()).sort((a, b) => (b.lastActiveAt || 0) - (a.lastActiveAt || 0));
+          if (!document.getElementById("adminModal")?.classList.contains("hidden")) renderAdminDashboard();
+        });
+        unsubOrders = onSnapshot(collection(db, "artifacts", appId, "public", "data", "orders"), (snap) => {
+          state.allOrders = snap.docs.map((d) => d.data()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          if (!document.getElementById("adminModal")?.classList.contains("hidden")) renderAdminDashboard();
+        });
+        unsubViews = onSnapshot(collection(db, "artifacts", appId, "public", "data", "price_views"), (snap) => {
+          state.allViews = snap.docs.map((d) => d.data()).sort((a, b) => (b.viewedAt || 0) - (a.viewedAt || 0));
+          if (!document.getElementById("adminModal")?.classList.contains("hidden")) renderAdminDashboard();
+        });
+      } catch (err) {
+        console.error("Admin realtime sync error:", err);
+      }
+    }
+
     function openAdminModal() {
       if (!isAdminUser()) return;
-      document.getElementById("adminModal").classList.remove("hidden");
+      startAdminRealtimeSync();
+      document.getElementById("adminModal")?.classList.remove("hidden");
       document.body.style.overflow = "hidden";
-      renderAdminPanel();
+      renderAdminDashboard();
     }
 
     function closeAdminModal() {
-      document.getElementById("adminModal").classList.add("hidden");
+      document.getElementById("adminModal")?.classList.add("hidden");
       document.body.style.overflow = "";
     }
 
@@ -2003,204 +2677,149 @@
       state.adminTab = tab;
       const tabs = { leads: "adminTabLeads", orders: "adminTabOrders", views: "adminTabViews" };
       Object.entries(tabs).forEach(([k, id]) => {
-        const btn = document.getElementById(id);
-        btn.className = k === tab
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = k === tab
           ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white cursor-pointer"
           : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white border border-slate-200 text-slate-700 cursor-pointer";
       });
-      renderAdminPanel();
+      renderAdminDashboard();
     }
 
-    function renderAdminPanel() {
-      document.getElementById("kpiLeads").textContent = state.allLeads.length;
-      document.getElementById("kpiOrders").textContent = state.allOrders.length;
-      const rev = state.allOrders.reduce((acc, o) => acc + (Number(o.finalPayable) || 0), 0);
-      document.getElementById("kpiRevenue").textContent = "₹" + rev.toLocaleString("en-IN");
+    function renderAdminDashboard() {
+      const kpiLeads = document.getElementById("kpiLeads");
+      const kpiOrders = document.getElementById("kpiOrders");
+      const kpiRevenue = document.getElementById("kpiRevenue");
+      if (kpiLeads) kpiLeads.textContent = String(state.allLeads.length);
+      if (kpiOrders) kpiOrders.textContent = String(state.allOrders.length);
+      const totalRev = state.allOrders.reduce((sum, o) => sum + Number(o.finalPayable || 0), 0);
+      if (kpiRevenue) kpiRevenue.textContent = `₹${totalRev.toLocaleString("en-IN")}`;
 
       const container = document.getElementById("adminTableContainer");
+      if (!container) return;
 
       if (state.adminTab === "leads") {
         if (state.allLeads.length === 0) {
-          container.innerHTML = `<div class="text-center py-10 text-xs text-slate-500">No customer leads captured yet. Every visitor who unlocks prices will appear here live.</div>`;
+          container.innerHTML = `<div class="text-xs text-slate-500 text-center py-8">No registered customer leads yet.</div>`;
           return;
         }
         container.innerHTML = `
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="border-b border-slate-200 text-[11px] text-slate-500 uppercase">
-                  <th class="py-2.5 pr-3">Date / Time</th>
-                  <th class="py-2.5 pr-3">Customer</th>
-                  <th class="py-2.5 pr-3">Mobile</th>
-                  <th class="py-2.5 pr-3">Vehicle</th>
-                  <th class="py-2.5 pr-3">Last Battery Viewed</th>
-                  <th class="py-2.5">Quick Action</th>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 pr-3">Date</th>
+                <th class="py-2 pr-3">Customer</th>
+                <th class="py-2 pr-3">Mobile</th>
+                <th class="py-2 pr-3">Vehicle</th>
+                <th class="py-2 pr-3">Pincode</th>
+                <th class="py-2">Last Viewed</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${state.allLeads.map((l) => `
+                <tr>
+                  <td class="py-2 pr-3 whitespace-nowrap text-slate-500">${formatDateTime(l.lastActiveAt || l.createdAt)}</td>
+                  <td class="py-2 pr-3 font-bold text-slate-900">${l.name || "-"}<div class="text-[10px] font-normal text-slate-400">${l.email || ""}</div></td>
+                  <td class="py-2 pr-3 font-mono font-bold text-[#0F3D99]">${l.phone || "-"}</td>
+                  <td class="py-2 pr-3">${l.vehicle || "-"}</td>
+                  <td class="py-2 pr-3">${l.pincode || "-"}</td>
+                  <td class="py-2 text-slate-600">${l.lastViewedBattery || "-"}</td>
                 </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${state.allLeads.map((l) => {
-                  const followMsg = `Hi ${l.name || ""}, thank you for checking battery prices at AARS Enterprise (APC Road, Kolkata) for your ${l.vehicle || "vehicle"}. We have fresh stock ready for 60-min doorstep installation (11 AM – 9 PM). Let us know if we can help!`;
-                  const waUrl = `https://api.whatsapp.com/send?phone=91${(l.phone || "").replace(/\D/g, "")}&text=${encodeURIComponent(followMsg)}`;
-                  return `
-                    <tr class="hover:bg-slate-50">
-                      <td class="py-2.5 pr-3 whitespace-nowrap text-slate-500">${formatDateTime(l.lastActiveAt || l.createdAt)}</td>
-                      <td class="py-2.5 pr-3">
-                        <div class="font-bold text-slate-900">${l.name || "-"}</div>
-                        <div class="text-[10px] text-slate-500">${l.email || "-"}</div>
-                      </td>
-                      <td class="py-2.5 pr-3 font-mono font-bold text-slate-800">${l.phone || "-"}</td>
-                      <td class="py-2.5 pr-3">${l.vehicle || "-"} ${l.pincode ? `<span class="text-[10px] text-slate-400">(${l.pincode})</span>` : ""}</td>
-                      <td class="py-2.5 pr-3 text-[#0F3D99] font-semibold">${l.lastViewedBattery || "-"}</td>
-                      <td class="py-2.5 whitespace-nowrap">
-                        <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-[11px]">
-                          💬 Follow Up
-                        </a>
-                      </td>
-                    </tr>
-                  `;
-                }).join("")}
-              </tbody>
-            </table>
-          </div>
+              `).join("")}
+            </tbody>
+          </table>
         `;
       } else if (state.adminTab === "orders") {
         if (state.allOrders.length === 0) {
-          container.innerHTML = `<div class="text-center py-10 text-xs text-slate-500">No confirmed orders recorded yet.</div>`;
+          container.innerHTML = `<div class="text-xs text-slate-500 text-center py-8">No confirmed orders yet.</div>`;
           return;
         }
         container.innerHTML = `
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="border-b border-slate-200 text-[11px] text-slate-500 uppercase">
-                  <th class="py-2.5 pr-3">Order / Date</th>
-                  <th class="py-2.5 pr-3">Customer</th>
-                  <th class="py-2.5 pr-3">Battery</th>
-                  <th class="py-2.5 pr-3">Bill / Advance</th>
-                  <th class="py-2.5 pr-3">Payment ID</th>
-                  <th class="py-2.5">GPS &amp; Address</th>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 pr-3">Order</th>
+                <th class="py-2 pr-3">Customer</th>
+                <th class="py-2 pr-3">Battery / Service</th>
+                <th class="py-2 pr-3">Final Bill</th>
+                <th class="py-2 pr-3">Advance</th>
+                <th class="py-2">Vehicle No. &amp; GPS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${state.allOrders.map((o) => `
+                <tr>
+                  <td class="py-2 pr-3 font-mono font-bold">${o.orderId || "-"}<div class="text-[10px] font-normal text-slate-400">${formatDateTime(o.createdAt)}</div></td>
+                  <td class="py-2 pr-3 font-bold">${o.customerName || "-"}<div class="text-[10px] font-mono text-[#0F3D99]">${o.phone || ""}</div></td>
+                  <td class="py-2 pr-3">${o.batteryModel || "-"}<div class="text-[10px] text-slate-400">${o.slot || ""}</div></td>
+                  <td class="py-2 pr-3 font-black">₹${Number(o.finalPayable || 0).toLocaleString("en-IN")}</td>
+                  <td class="py-2 pr-3 text-emerald-700 font-bold">₹${Number(o.advance || 0).toLocaleString("en-IN")}<div class="text-[10px] font-mono">${o.utr || ""}</div></td>
+                  <td class="py-2 text-[11px]">${o.vehicleNumber || "-"} ${o.gpsLink ? `<a href="${o.gpsLink}" target="_blank" class="text-blue-600 underline ml-1">Map Pin</a>` : ""}</td>
                 </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${state.allOrders.map((o) => `
-                  <tr class="hover:bg-slate-50">
-                    <td class="py-2.5 pr-3 whitespace-nowrap">
-                      <div class="font-mono font-bold text-slate-900">${o.orderId || "-"}</div>
-                      <div class="text-[10px] text-slate-500">${formatDateTime(o.createdAt)}</div>
-                    </td>
-                    <td class="py-2.5 pr-3">
-                      <div class="font-bold text-slate-900">${o.customerName}</div>
-                      <div class="text-[10px] font-mono text-slate-600">${o.phone} • ${o.vehicle}${o.vehicleNumber ? ` (${o.vehicleNumber})` : ""}</div>
-                    </td>
-                    <td class="py-2.5 pr-3">
-                      <div class="font-bold text-[#0F3D99]">${o.batteryModel}</div>
-                      <div class="text-[10px] text-slate-500">${o.batteryId} • Exch: ${o.exchangeOld ? "Yes" : "No"}</div>
-                    </td>
-                    <td class="py-2.5 pr-3 whitespace-nowrap">
-                      <div class="font-black text-slate-900">₹${Number(o.finalPayable || 0).toLocaleString("en-IN")}</div>
-                      <div class="text-[10px] text-amber-700 font-bold">Adv: ₹${Number(o.advance || 0).toLocaleString("en-IN")} | Bal: ₹${Number(o.balanceOnSpot || 0).toLocaleString("en-IN")}</div>
-                    </td>
-                    <td class="py-2.5 pr-3 font-mono text-[11px] font-bold text-emerald-700">${o.utr || "-"}</td>
-                    <td class="py-2.5">
-                      <div class="text-[11px] text-slate-700 max-w-xs truncate">${o.address} (${o.pincode})</div>
-                      ${o.gpsLink ? `<a href="${o.gpsLink}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-bold text-blue-600 hover:underline">📍 Open Google Maps Pin</a>` : ""}
-                    </td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
+              `).join("")}
+            </tbody>
+          </table>
         `;
       } else {
         if (state.allViews.length === 0) {
-          container.innerHTML = `<div class="text-center py-10 text-xs text-slate-500">No individual battery quote clicks logged yet.</div>`;
+          container.innerHTML = `<div class="text-xs text-slate-500 text-center py-8">No battery price checks logged yet.</div>`;
           return;
         }
         container.innerHTML = `
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="border-b border-slate-200 text-[11px] text-slate-500 uppercase">
-                  <th class="py-2.5 pr-3">Time</th>
-                  <th class="py-2.5 pr-3">Customer</th>
-                  <th class="py-2.5 pr-3">Mobile</th>
-                  <th class="py-2.5 pr-3">Battery Checked</th>
-                  <th class="py-2.5">Quoted Net Price</th>
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 pr-3">Time</th>
+                <th class="py-2 pr-3">Customer</th>
+                <th class="py-2 pr-3">Mobile</th>
+                <th class="py-2 pr-3">Battery Viewed</th>
+                <th class="py-2">Quoted Net</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              ${state.allViews.map((v) => `
+                <tr>
+                  <td class="py-2 pr-3 whitespace-nowrap text-slate-500">${formatDateTime(v.viewedAt)}</td>
+                  <td class="py-2 pr-3 font-bold">${v.customerName || "-"}</td>
+                  <td class="py-2 pr-3 font-mono text-[#0F3D99]">${v.phone || "-"}</td>
+                  <td class="py-2 pr-3">${v.batteryModel || "-"} (${v.batteryId || ""})</td>
+                  <td class="py-2 font-black">₹${Number(v.netPrice || 0).toLocaleString("en-IN")}</td>
                 </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${state.allViews.map((v) => `
-                  <tr class="hover:bg-slate-50">
-                    <td class="py-2.5 pr-3 whitespace-nowrap text-slate-500">${formatDateTime(v.viewedAt)}</td>
-                    <td class="py-2.5 pr-3 font-bold text-slate-900">${v.customerName} <span class="text-[10px] font-normal text-slate-500">(${v.email})</span></td>
-                    <td class="py-2.5 pr-3 font-mono font-bold">${v.phone}</td>
-                    <td class="py-2.5 pr-3 font-semibold text-[#0F3D99]">${v.batteryModel} <span class="text-[10px] text-slate-400">(${v.batteryId})</span></td>
-                    <td class="py-2.5 font-black text-emerald-700">₹${Number(v.netPrice || 0).toLocaleString("en-IN")}</td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
-          </div>
+              `).join("")}
+            </tbody>
+          </table>
         `;
       }
     }
 
-    function escapeCsv(val) {
-      const str = String(val ?? "").replace(/"/g, '""');
-      return `"${str}"`;
+    // =========================================================================
+    // 8. 1-CLICK EXCEL (.CSV) EXPORT
+    // =========================================================================
+    function csvEscape(val) {
+      const s = String(val ?? "");
+      return `"${s.replace(/"/g, '""')}"`;
     }
 
-    function exportAdminCSV(type) {
+    function exportAdminCSV(kind) {
       let headers = [];
       let rows = [];
-      let filename = "";
+      let filename = "aars_export.csv";
 
-      if (type === "customers") {
-        headers = ["Date & Time", "Name", "Verified Email", "Mobile", "Vehicle / Inverter", "Kolkata Pincode", "Address", "Last Battery Viewed"];
-        rows = state.allLeads.map((l) => [
-          formatDateTime(l.lastActiveAt || l.createdAt),
-          l.name || "",
-          l.email || "",
-          l.phone || "",
-          l.vehicle || "",
-          l.pincode || "",
-          l.address || "",
-          l.lastViewedBattery || "",
-        ]);
+      if (kind === "customers") {
         filename = `AARS_Customer_Leads_${new Date().toISOString().slice(0, 10)}.csv`;
-      } else {
-        headers = ["Order ID", "Date & Time", "Customer Name", "Email", "Mobile", "Vehicle", "Vehicle Number", "Category", "Battery Model", "Part Code", "MRP", "Discount", "Old Battery Exchange", "Rebate", "Delivery Charge", "Final Bill", "Advance Paid", "Balance On Spot", "Payment ID", "Slot", "Pincode", "Address", "GPS Coordinates", "Google Maps Link"];
-        rows = state.allOrders.map((o) => [
-          o.orderId || "",
-          formatDateTime(o.createdAt),
-          o.customerName || "",
-          o.email || "",
-          o.phone || "",
-          o.vehicle || "",
-          o.vehicleNumber || "",
-          o.category || "",
-          o.batteryModel || "",
-          o.batteryId || "",
-          o.mrp || 0,
-          o.discountAmt || 0,
-          o.exchangeOld ? "Yes" : "No",
-          o.rebateAmt || 0,
-          o.deliveryFee || 0,
-          o.finalPayable || 0,
-          o.advance || 0,
-          o.balanceOnSpot || 0,
-          o.utr || "",
-          o.slot || "",
-          o.pincode || "",
-          o.address || "",
-          o.gpsText || "",
-          o.gpsLink || "",
+        headers = ["Date & Time", "Full Name", "Email", "Mobile", "Vehicle", "Pincode", "Address", "Last Battery Viewed"];
+        rows = state.allLeads.map((l) => [
+          formatDateTime(l.lastActiveAt || l.createdAt), l.name, l.email, l.phone, l.vehicle, l.pincode, l.address, l.lastViewedBattery
         ]);
+      } else {
         filename = `AARS_Confirmed_Orders_${new Date().toISOString().slice(0, 10)}.csv`;
+        headers = ["Order ID", "Date & Time", "Customer", "Mobile", "Vehicle", "Vehicle Number", "Model", "Final Bill", "Delivery Fee", "Advance Paid", "Balance On Spot", "Payment ID", "Pincode", "Address", "GPS Pin"];
+        rows = state.allOrders.map((o) => [
+          o.orderId, formatDateTime(o.createdAt), o.customerName, o.phone, o.vehicle, o.vehicleNumber, o.batteryModel, o.finalPayable, o.deliveryFee, o.advance, o.balanceOnSpot, o.utr, o.pincode, o.address, o.gpsLink
+        ]);
       }
 
-      const csvContent = "\uFEFF" + [headers, ...rows].map((r) => r.map(escapeCsv).join(",")).join("\n");
+      const csvContent = "\uFEFF" + [headers.map(csvEscape).join(","), ...rows.map((r) => r.map(csvEscape).join(","))].join("\n");
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -2212,13 +2831,163 @@
       URL.revokeObjectURL(url);
 
       const toast = document.getElementById("adminExportToast");
-      toast.classList.remove("hidden");
-      setTimeout(() => toast.classList.add("hidden"), 3000);
+      if (toast) {
+        toast.textContent = "✅ Excel (.csv) downloaded!";
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 3000);
+      }
     }
 
     // =========================================================================
-    // 9. LOCAL PHOTO PREVIEW & CATALOGUE FILTERS / RENDERING
+    // 9. BATTERY PHOTO GUIDE MODAL & GUIDED VEHICLE FINDER
     // =========================================================================
+    function openPhotoGuideModal() {
+      const waBtn = document.getElementById("photoGuideWhatsappBtn");
+      if (waBtn) {
+        const vehicleHint = (state.finderBrand && state.finderModel)
+          ? `${state.finderBrand} ${state.finderModel}`
+          : (state.profile?.vehicle || "my vehicle");
+        const msg = `Hi ${BUSINESS.name}, I am sending a clear top-view photo of my current battery (${vehicleHint}) so you can confirm the exact replacement model and price.`;
+        waBtn.href = `https://api.whatsapp.com/send?phone=${BUSINESS.whatsappPhone}&text=${encodeURIComponent(msg)}`;
+      }
+      document.getElementById("photoGuideModal")?.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePhotoGuideModal() {
+      document.getElementById("photoGuideModal")?.classList.add("hidden");
+      if (document.getElementById("checkoutModal")?.classList.contains("hidden")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function updateFinderTypeButtons(mode) {
+      const map = {
+        "4-Wheeler": "finderType4W",
+        "2-Wheeler": "finderType2W",
+        "Commercial": "finderTypeComm",
+        "Home Inverter": "finderTypeInv",
+        "Services": "finderTypeSrv",
+      };
+      Object.entries(map).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const active = key === mode;
+        const colSpan = key === "Services" ? "col-span-2 sm:col-span-1 " : "";
+        el.className = active
+          ? `${colSpan}p-3 rounded-xl border-2 border-[#0F3D99] bg-blue-50/70 text-left transition cursor-pointer shadow-xs`
+          : `${colSpan}p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition cursor-pointer`;
+      });
+
+      const controls = document.getElementById("finderVehicleControls");
+      const brandSel = document.getElementById("finderBrandSelect");
+      const modelSel = document.getElementById("finderModelSelect");
+      if (!controls || !brandSel || !modelSel) return;
+
+      const brandsObj = VEHICLE_DB[mode];
+      if (!brandsObj) {
+        controls.classList.add("hidden");
+        return;
+      }
+
+      controls.classList.remove("hidden");
+      const brands = Object.keys(brandsObj);
+      const placeholderLabel = mode === "4-Wheeler"
+        ? "Car / SUV Brand"
+        : (mode === "2-Wheeler" ? "2-Wheeler Brand" : "Truck / Tractor / 3W / Genset Make");
+      brandSel.innerHTML = `<option value="">-- Choose ${placeholderLabel} --</option>` +
+        brands.map((b) => `<option value="${b}">${b}</option>`).join("");
+      brandSel.value = state.finderBrand || "";
+
+      if (state.finderBrand && brandsObj[state.finderBrand]) {
+        const models = Object.keys(brandsObj[state.finderBrand]);
+        modelSel.disabled = false;
+        modelSel.className = "w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:border-[#0F3D99] outline-none";
+        modelSel.innerHTML = `<option value="">-- Choose Model --</option>` +
+          models.map((m) => `<option value="${m}">${m}</option>`).join("");
+        modelSel.value = state.finderModel || "";
+      } else {
+        modelSel.disabled = true;
+        modelSel.className = "w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-xs sm:text-sm font-bold text-slate-500 focus:border-[#0F3D99] outline-none";
+        modelSel.innerHTML = `<option value="">-- Choose Brand First --</option>`;
+      }
+    }
+
+    function finderSelectType(mode) {
+      state.finderMode = mode;
+      state.finderBrand = "";
+      state.finderModel = "";
+      state.finderAllowedIds = null;
+      document.getElementById("finderMatchBanner")?.classList.add("hidden");
+      const codeInput = document.getElementById("finderCodeInput");
+      if (codeInput) codeInput.value = "";
+      const targetCat = mode === "Commercial" ? "4-Wheeler" : mode;
+      setCategory(targetCat, true);
+      updateFinderTypeButtons(mode);
+    }
+
+    function finderSelectBrand(brand) {
+      state.finderBrand = brand;
+      state.finderModel = "";
+      state.finderAllowedIds = null;
+      document.getElementById("finderMatchBanner")?.classList.add("hidden");
+      updateFinderTypeButtons(state.finderMode);
+      renderCatalogue();
+    }
+
+    function finderSelectModel(modelName) {
+      state.finderModel = modelName;
+      const brandsObj = VEHICLE_DB[state.finderMode];
+      const ids = brandsObj && state.finderBrand && brandsObj[state.finderBrand]
+        ? brandsObj[state.finderBrand][modelName]
+        : null;
+
+      if (ids && ids.length > 0) {
+        state.finderAllowedIds = ids;
+        state.brandFilter = "All";
+        state.seriesFilter = "All";
+        state.searchQuery = "";
+        const searchInput = document.getElementById("searchInput");
+        if (searchInput) searchInput.value = "";
+        const matchBanner = document.getElementById("finderMatchBanner");
+        const matchLabel = document.getElementById("finderMatchLabel");
+        if (matchLabel) matchLabel.textContent = `${state.finderBrand} ${modelName}`;
+        if (matchBanner) matchBanner.classList.remove("hidden");
+      } else {
+        state.finderAllowedIds = null;
+        document.getElementById("finderMatchBanner")?.classList.add("hidden");
+      }
+      state.visibleCount = ITEMS_PER_PAGE;
+      renderCatalogue();
+    }
+
+    function finderReset() {
+      state.finderBrand = "";
+      state.finderModel = "";
+      state.finderAllowedIds = null;
+      state.searchQuery = "";
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput) searchInput.value = "";
+      const codeInput = document.getElementById("finderCodeInput");
+      if (codeInput) codeInput.value = "";
+      document.getElementById("finderMatchBanner")?.classList.add("hidden");
+      updateFinderTypeButtons(state.finderMode);
+      state.visibleCount = ITEMS_PER_PAGE;
+      renderCatalogue();
+    }
+
+    function finderSearchByCode(val) {
+      const cleaned = val.trim();
+      state.finderAllowedIds = null;
+      state.finderModel = "";
+      document.getElementById("finderMatchBanner")?.classList.add("hidden");
+      const searchInput = document.getElementById("searchInput");
+      if (searchInput) searchInput.value = cleaned;
+      state.searchQuery = cleaned.toLowerCase();
+      state.visibleCount = ITEMS_PER_PAGE;
+      renderCatalogue();
+    }
+
     function previewLocalHero(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
@@ -2229,9 +2998,16 @@
       reader.readAsDataURL(file);
     }
 
-    function setCategory(cat) {
+    function setCategory(cat, preserveFinderMode = false) {
       state.category = cat;
+      if (!preserveFinderMode) {
+        state.finderMode = cat;
+      }
       state.seriesFilter = "All";
+      state.finderBrand = "";
+      state.finderModel = "";
+      state.finderAllowedIds = null;
+      document.getElementById("finderMatchBanner")?.classList.add("hidden");
       state.visibleCount = ITEMS_PER_PAGE;
       const map = { "4-Wheeler": "tab4W", "2-Wheeler": "tab2W", "Home Inverter": "tabInv", "Services": "tabSrv" };
       Object.entries(map).forEach(([key, id]) => {
@@ -2254,6 +3030,7 @@
           `${rules.discountPct}% OFF MRP • ${delText} • ₹${rules.advance.toLocaleString("en-IN")} Advance`;
       }
 
+      updateFinderTypeButtons(state.finderMode);
       renderSeriesBar();
       renderCatalogue();
     }
@@ -2484,6 +3261,9 @@
       const grid = document.getElementById("catalogueGrid");
       const filtered = CATALOGUE.filter((item) => {
         if (item.category !== state.category) return false;
+        if (Array.isArray(state.finderAllowedIds) && state.finderAllowedIds.length > 0) {
+          if (!state.finderAllowedIds.includes(item.id)) return false;
+        }
         if (!item.isService && state.brandFilter !== "All" && item.brand !== state.brandFilter) return false;
         if (state.category === "4-Wheeler" && state.seriesFilter !== "All" && item.series !== state.seriesFilter) return false;
         if (!state.searchQuery) return true;
@@ -2497,10 +3277,18 @@
         document.getElementById("resultCount").textContent = "0";
         document.getElementById("loadMoreContainer")?.classList.add("hidden");
         grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3">
             <div class="text-2xl">🔋</div>
             <div class="text-sm font-extrabold text-slate-800">No matching battery found</div>
-            <p class="text-xs text-slate-500">Try clearing the search box or switching the Series/Brand filter.</p>
+            <p class="text-xs text-slate-500">Not sure of your battery code? Send us a quick top-view photo of your current battery on WhatsApp for an instant expert match.</p>
+            <div class="flex items-center justify-center gap-2 pt-1">
+              <button type="button" onclick="finderReset()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold cursor-pointer">
+                ↺ Show All Models
+              </button>
+              <button type="button" onclick="openPhotoGuideModal()" class="px-4 py-2 rounded-xl bg-[#009944] hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
+                📸 Send Battery Photo
+              </button>
+            </div>
           </div>
         `;
         return;
@@ -2657,6 +3445,12 @@
       document.getElementById("rzpPayActionBox").classList.remove("hidden");
       document.getElementById("rzpPaidReceiptBox").classList.add("hidden");
       document.getElementById("rzpPayStatusBox").classList.add("hidden");
+      const termsCb = document.getElementById("acceptTermsCheck");
+      if (termsCb) termsCb.checked = false;
+
+      if (state.finderBrand && state.finderModel && !document.getElementById("custVehicle").value) {
+        document.getElementById("custVehicle").value = `${state.finderBrand} ${state.finderModel}`;
+      }
 
       document.getElementById("copyFeedback").classList.add("hidden");
       document.getElementById("checkoutModal").classList.remove("hidden");
@@ -3072,6 +3866,8 @@
       if (!pinOk) missingDetails.push("Valid Kolkata Pincode (700001–700163)");
       if (!addr) missingDetails.push("Full Address & Landmark");
       if (!state.gps) missingDetails.push("Mandatory Live GPS Location");
+      const termsAccepted = document.getElementById("acceptTermsCheck")?.checked;
+      if (!termsAccepted) missingDetails.push("Tick the Mandatory Cancellation & Wrong-Model Policy Agreement (on the left)");
 
       const rzpPayBtn = document.getElementById("rzpPayBtn");
       if (rzpPayBtn && !state.paymentInProgress) {
@@ -3146,6 +3942,13 @@
       handleSearch,
       toggleExchange,
       loadMoreModels,
+      finderSelectType,
+      finderSelectBrand,
+      finderSelectModel,
+      finderReset,
+      finderSearchByCode,
+      openPhotoGuideModal,
+      closePhotoGuideModal,
       previewLocalHero,
       handleCardAction,
       openAuthModal,
@@ -3177,6 +3980,7 @@
       const navWa = document.getElementById("navWhatsappBtn");
       const helloMsg = `Hi ${BUSINESS.name}, I need doorstep battery assistance in Kolkata.`;
       navWa.href = `https://api.whatsapp.com/send?phone=${BUSINESS.whatsappPhone}&text=${encodeURIComponent(helloMsg)}`;
+      updateFinderTypeButtons(state.category);
       renderSeriesBar();
       renderCatalogue();
       initAuthSystem();
