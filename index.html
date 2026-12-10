@@ -388,7 +388,7 @@
       </div>
 
       <!-- Active Vehicle Match Banner (Shown once a vehicle model is selected) -->
-      <div id="finderMatchBanner" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div id="finderMatchBanner" class="hidden scroll-mt-20 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="text-xs font-bold text-emerald-900">
           ✅ Showing exact compatible batteries for <strong id="finderMatchLabel"></strong>
         </div>
@@ -399,7 +399,7 @@
       </div>
 
       <!-- Unlisted Vehicle Safe Fallback Bar (Old Code Search + Photo Guide) -->
-      <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+      <div id="unlistedFallbackBar" class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
         <div class="text-[11px] sm:text-xs text-amber-950 font-semibold">
           <span class="font-black">Don't see your vehicle?</span> Type the code printed on your current battery (e.g., <span class="font-mono font-bold">38B20L</span>, <span class="font-mono font-bold">DIN55</span>, <span class="font-mono font-bold">TZ4L</span>) OR send us a quick photo for a 100% accurate match:
         </div>
@@ -416,10 +416,10 @@
     </section>
 
     <!-- Category Tabs + Search + Brand Filter + Exchange Toggle -->
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-3.5 sm:p-4 lg:p-5 space-y-3.5">
+    <section id="fullCatalogueControls" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-3.5 sm:p-4 lg:p-5 space-y-3.5">
       <!-- Row 1: Category Tabs + Exchange Toggle -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
-        <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl">
+        <div id="filterTabsCol" class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl">
           <button id="tab4W" type="button" onclick="setCategory('4-Wheeler')"
                   class="py-2.5 px-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-slate-900 text-white shadow-sm">
             🚗 4-Wheeler
@@ -452,7 +452,7 @@
       </div>
 
       <!-- Row 2: Search + Brand Filter -->
-      <div class="flex flex-col sm:flex-row gap-2.5">
+      <div id="filterSearchRow" class="flex flex-col sm:flex-row gap-2.5">
         <div class="relative flex-1">
           <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
           <input id="searchInput" type="text" oninput="handleSearch(this.value)"
@@ -480,7 +480,7 @@
     </section>
 
     <!-- Result Count & Category Policy Notice -->
-    <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+    <div id="catalogueResultsAnchor" class="scroll-mt-20 flex flex-wrap items-center justify-between gap-2 px-1">
       <div class="text-xs sm:text-sm font-extrabold text-slate-800">
         Showing <span id="resultCount" class="text-[#1347B8]">0</span> models
       </div>
@@ -2875,42 +2875,67 @@
         const active = key === mode;
         const colSpan = key === "Services" ? "col-span-2 sm:col-span-1 " : "";
         el.className = active
-          ? `${colSpan}p-3 rounded-xl border-2 border-[#0F3D99] bg-blue-50/70 text-left transition cursor-pointer shadow-xs`
+          ? `${colSpan}p-3 rounded-xl border-2 border-[#0F3D99] bg-blue-50/70 text-left transition cursor-pointer`
           : `${colSpan}p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition cursor-pointer`;
       });
 
       const controls = document.getElementById("finderVehicleControls");
-      const brandSel = document.getElementById("finderBrandSelect");
-      const modelSel = document.getElementById("finderModelSelect");
-      if (!controls || !brandSel || !modelSel) return;
-
+      const brandSelect = document.getElementById("finderBrandSelect");
+      const modelSelect = document.getElementById("finderModelSelect");
       const brandsObj = VEHICLE_DB[mode];
+
+      if (!controls || !brandSelect || !modelSelect) return;
+
       if (!brandsObj) {
         controls.classList.add("hidden");
         return;
       }
 
       controls.classList.remove("hidden");
-      const brands = Object.keys(brandsObj);
-      const placeholderLabel = mode === "4-Wheeler"
-        ? "Car / SUV Brand"
-        : (mode === "2-Wheeler" ? "2-Wheeler Brand" : "Truck / Tractor / 3W / Genset Make");
-      brandSel.innerHTML = `<option value="">-- Choose ${placeholderLabel} --</option>` +
-        brands.map((b) => `<option value="${b}">${b}</option>`).join("");
-      brandSel.value = state.finderBrand || "";
+      const brandNames = Object.keys(brandsObj).sort();
+      brandSelect.innerHTML =
+        `<option value="">-- Choose Brand --</option>` +
+        brandNames.map((b) => `<option value="${b}" ${b === state.finderBrand ? "selected" : ""}>${b}</option>`).join("");
 
       if (state.finderBrand && brandsObj[state.finderBrand]) {
-        const models = Object.keys(brandsObj[state.finderBrand]);
-        modelSel.disabled = false;
-        modelSel.className = "w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:border-[#0F3D99] outline-none";
-        modelSel.innerHTML = `<option value="">-- Choose Model --</option>` +
-          models.map((m) => `<option value="${m}">${m}</option>`).join("");
-        modelSel.value = state.finderModel || "";
+        const modelNames = Object.keys(brandsObj[state.finderBrand]);
+        modelSelect.disabled = false;
+        modelSelect.className = "w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 focus:border-[#0F3D99] outline-none";
+        modelSelect.innerHTML =
+          `<option value="">-- Choose Model &amp; Fuel --</option>` +
+          modelNames.map((m) => `<option value="${m}" ${m === state.finderModel ? "selected" : ""}>${m}</option>`).join("");
       } else {
-        modelSel.disabled = true;
-        modelSel.className = "w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-xs sm:text-sm font-bold text-slate-500 focus:border-[#0F3D99] outline-none";
-        modelSel.innerHTML = `<option value="">-- Choose Brand First --</option>`;
+        modelSelect.disabled = true;
+        modelSelect.className = "w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-xs sm:text-sm font-bold text-slate-500 focus:border-[#0F3D99] outline-none";
+        modelSelect.innerHTML = `<option value="">-- Choose Brand First --</option>`;
       }
+    }
+
+    function scrollToCatalogueResults(targetId = "catalogueResultsAnchor") {
+      setTimeout(() => {
+        const el = document.getElementById(targetId) || document.getElementById("catalogueGrid");
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 60);
+    }
+
+    function setCompactMatchMode(isMatched) {
+      const tabsCol = document.getElementById("filterTabsCol");
+      const searchRow = document.getElementById("filterSearchRow");
+      const seriesBar = document.getElementById("seriesFilterBar");
+      const unlistedBar = document.getElementById("unlistedFallbackBar");
+      const exchBar = document.getElementById("exchangeToggleBar");
+
+      if (tabsCol) tabsCol.classList.toggle("hidden", isMatched);
+      if (searchRow) searchRow.classList.toggle("hidden", isMatched);
+      if (unlistedBar) unlistedBar.classList.toggle("hidden", isMatched);
+      if (seriesBar && isMatched) seriesBar.classList.add("hidden");
+      if (exchBar) {
+        exchBar.classList.toggle("lg:col-span-12", isMatched);
+        exchBar.classList.toggle("lg:col-span-5", !isMatched);
+      }
+      if (!isMatched) renderSeriesBar();
     }
 
     function finderSelectType(mode) {
@@ -2919,11 +2944,15 @@
       state.finderModel = "";
       state.finderAllowedIds = null;
       document.getElementById("finderMatchBanner")?.classList.add("hidden");
+      setCompactMatchMode(false);
       const codeInput = document.getElementById("finderCodeInput");
       if (codeInput) codeInput.value = "";
       const targetCat = mode === "Commercial" ? "4-Wheeler" : mode;
       setCategory(targetCat, true);
       updateFinderTypeButtons(mode);
+      if (mode === "Home Inverter" || mode === "Services") {
+        scrollToCatalogueResults("catalogueResultsAnchor");
+      }
     }
 
     function finderSelectBrand(brand) {
@@ -2931,6 +2960,7 @@
       state.finderModel = "";
       state.finderAllowedIds = null;
       document.getElementById("finderMatchBanner")?.classList.add("hidden");
+      setCompactMatchMode(false);
       updateFinderTypeButtons(state.finderMode);
       renderCatalogue();
     }
@@ -2953,12 +2983,17 @@
         const matchLabel = document.getElementById("finderMatchLabel");
         if (matchLabel) matchLabel.textContent = `${state.finderBrand} ${modelName}`;
         if (matchBanner) matchBanner.classList.remove("hidden");
+        setCompactMatchMode(true);
+        state.visibleCount = ITEMS_PER_PAGE;
+        renderCatalogue();
+        scrollToCatalogueResults("finderMatchBanner");
       } else {
         state.finderAllowedIds = null;
         document.getElementById("finderMatchBanner")?.classList.add("hidden");
+        setCompactMatchMode(false);
+        state.visibleCount = ITEMS_PER_PAGE;
+        renderCatalogue();
       }
-      state.visibleCount = ITEMS_PER_PAGE;
-      renderCatalogue();
     }
 
     function finderReset() {
@@ -2971,6 +3006,7 @@
       const codeInput = document.getElementById("finderCodeInput");
       if (codeInput) codeInput.value = "";
       document.getElementById("finderMatchBanner")?.classList.add("hidden");
+      setCompactMatchMode(false);
       updateFinderTypeButtons(state.finderMode);
       state.visibleCount = ITEMS_PER_PAGE;
       renderCatalogue();
@@ -3008,6 +3044,7 @@
       state.finderModel = "";
       state.finderAllowedIds = null;
       document.getElementById("finderMatchBanner")?.classList.add("hidden");
+      setCompactMatchMode(false);
       state.visibleCount = ITEMS_PER_PAGE;
       const map = { "4-Wheeler": "tab4W", "2-Wheeler": "tab2W", "Home Inverter": "tabInv", "Services": "tabSrv" };
       Object.entries(map).forEach(([key, id]) => {
