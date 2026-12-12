@@ -249,7 +249,7 @@
           <h2 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
             <span>🎯</span><span>Find Your Exact Battery in 10 Seconds</span>
           </h2>
-          <p class="text-xs text-slate-500">Official Amaron Application Chart database — 30 Car brands, 14 Two-Wheeler brands &amp; Commercial/3W vehicles.</p>
+          <p class="text-xs text-slate-500">Official Amaron Application Chart database — Cars, SUVs, Two-Wheelers &amp; Commercial/3W vehicles.</p>
         </div>
         <button type="button" onclick="finderReset()"
                 class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition cursor-pointer">
@@ -314,11 +314,12 @@
           <div class="space-y-2.5">
             <div class="h-32 rounded-xl bg-white border border-slate-100 flex items-center justify-center p-2 overflow-hidden">
               <img src="images/amaron-pro.jpg" alt="Amaron & Exide Car Batteries"
+                   data-fallbacks="images/amaron-pro.jpeg,images/amaron-pro.png,images/amaron-pro.webp,images/amaron-go.jpg,images/amaron-flo.jpg,images/exide-mileage.jpg"
                    class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"
-                   onerror="this.replaceWith(createImgFallback('AMARON • EXIDE', 'Car & SUV'))" />
+                   onerror="handleImgFallback(this, 'AMARON • EXIDE', 'Car & SUV')" />
             </div>
             <div class="text-base font-black text-slate-900 group-hover:text-[#0F3D99]">Car &amp; SUV Batteries</div>
-            <p class="text-xs text-slate-500 leading-relaxed">Amaron PRO, FLO, GO &amp; Exide Mileage for all 30 car brands.</p>
+            <p class="text-xs text-slate-500 leading-relaxed">Amaron PRO, FLO, GO &amp; Exide Mileage for all car brands.</p>
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-slate-100">
             <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">10% OFF + Exchange</span>
@@ -332,8 +333,9 @@
           <div class="space-y-2.5">
             <div class="h-32 rounded-xl bg-white border border-slate-100 flex items-center justify-center p-2 overflow-hidden">
               <img src="images/exide-xplore.jpg" alt="Amaron Pro Rider & Exide Xplore 2-Wheeler Batteries"
+                   data-fallbacks="images/amaron-pro-bike.jpg,images/amaron-go.jpg"
                    class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"
-                   onerror="this.replaceWith(createImgFallback('PRO RIDER • XPLORE', '2-Wheeler'))" />
+                   onerror="handleImgFallback(this, 'PRO RIDER • XPLORE', '2-Wheeler')" />
             </div>
             <div class="text-base font-black text-slate-900 group-hover:text-[#009944]">2-Wheeler Batteries</div>
             <p class="text-xs text-slate-500 leading-relaxed">Factory-charged Amaron Pro Rider &amp; Exide Xplore for scooters &amp; bikes.</p>
@@ -350,8 +352,9 @@
           <div class="space-y-2.5">
             <div class="h-32 rounded-xl bg-white border border-slate-100 flex items-center justify-center p-2 overflow-hidden">
               <img src="images/amaron-current.jpg" alt="Amaron Current & Exide InvaTubular Home Inverter Batteries"
+                   data-fallbacks="images/exide-invatubular.jpg"
                    class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"
-                   onerror="this.replaceWith(createImgFallback('TALL TUBULAR', '150Ah – 200Ah'))" />
+                   onerror="handleImgFallback(this, 'TALL TUBULAR', '150Ah – 200Ah')" />
             </div>
             <div class="text-base font-black text-slate-900 group-hover:text-[#0F3D99]">Home Inverter Batteries</div>
             <p class="text-xs text-slate-500 leading-relaxed">150Ah – 200Ah Amaron Current &amp; Exide InvaTubular tall tubular backups.</p>
@@ -368,8 +371,9 @@
           <div class="space-y-2.5">
             <div class="h-32 rounded-xl bg-slate-900 border border-slate-100 overflow-hidden">
               <img src="images/jump-start-car-battery.jpeg" alt="Emergency Car Jump-Start & Inverter Servicing in Kolkata"
+                   data-fallbacks="images/jump-start-car-battery.jpg,images/inverter-battery-water.webp"
                    class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                   onerror="this.replaceWith(createImgFallback('DOORSTEP RESCUE', 'Jump-Start ₹500'))" />
+                   onerror="handleImgFallback(this, 'DOORSTEP RESCUE', 'Jump-Start ₹500')" />
             </div>
             <div class="text-base font-black text-slate-900 group-hover:text-amber-700">Jump-Start &amp; Servicing</div>
             <p class="text-xs text-slate-500 leading-relaxed">Emergency Car Jump-Start (₹500) &amp; Inverter Health Check + Water Top-Up (₹750).</p>
@@ -391,7 +395,7 @@
           </div>
           <div>
             <div class="text-sm font-black">Trucks, LCVs, 3-Wheelers, Tractors, JCB &amp; Gensets?</div>
-            <p class="text-xs text-slate-300">Amaron HIWAY, HARVEST &amp; BLACK heavy-duty commercial range (32Ah – 200Ah).</p>
+            <p class="text-xs text-slate-300">Amaron HIWAY, HARVEST &amp; BLACK heavy-duty commercial range (32Ah – 180Ah).</p>
           </div>
         </div>
         <button type="button" onclick="navigateTo('commercial')"
@@ -466,6 +470,12 @@
           </div>
         </label>
         <div id="catalogueCountText" class="text-xs font-extrabold text-slate-500">Showing models</div>
+      </div>
+
+      <!-- Product Image Representation Disclaimer -->
+      <div class="bg-slate-100/90 border border-slate-200 rounded-xl px-3.5 py-2 text-[11px] text-slate-600 font-medium flex items-center gap-2">
+        <span class="shrink-0">ℹ️</span>
+        <span><strong>Image Disclaimer:</strong> Product images shown are for representation purposes only. Actual battery size, terminal layout, and model label may vary depending on the exact part code for your vehicle.</span>
       </div>
 
       <!-- Battery / Service Cards Grid -->
@@ -631,7 +641,7 @@
 
       <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-3 text-[11px] leading-relaxed text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
-          <strong class="text-amber-300">Note:</strong> Prices are subject to company MRP revisions and availability is subject to company stock. Orders cannot be cancelled once placed (advance forfeited); wrong-model re-visit charges apply.
+          <strong class="text-amber-300">Note:</strong> Product images are for representation purposes only; actual battery size and model may differ. Prices are subject to company MRP revisions and availability is subject to company stock. Orders cannot be cancelled once placed (advance forfeited); wrong-model re-visit charges apply.
         </div>
         <a href="policies.html"
            class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-amber-300 text-[11px] font-extrabold whitespace-nowrap shrink-0">
@@ -874,332 +884,292 @@
     };
 
     const SERIES_IMAGES = {
-      "AMARON:PRO": { src: "images/amaron-pro.jpg", fit: "contain", bg: "bg-white" },
-      "AMARON:FLO": { src: "images/amaron-flo.jpg", fit: "contain", bg: "bg-white" },
-      "AMARON:GO": { src: "images/amaron-go.jpg", fit: "contain", bg: "bg-white" },
-      "AMARON:BLACK": { src: "images/amaron-black.jpg", fit: "contain", bg: "bg-white" },
-      "AMARON:FRESH": { src: "images/amaron-black.jpg", fit: "contain", bg: "bg-white" },
-      "AMARON:HIWAY": { src: "images/amaron-hiway.jpg", fit: "contain", bg: "bg-white" },
-      "AMARON:HARVEST": { src: "images/amaron-harvest.jpg", fit: "contain", bg: "bg-white" },
-      "AMARON:PRO RIDER": { src: "images/amaron-pro-bike.jpg", fit: "contain", bg: "bg-black" },
-      "AMARON:CURRENT": { src: "images/amaron-current.jpg", fit: "contain", bg: "bg-white" },
-      "EXIDE:MILEAGE": { src: "images/exide-mileage.jpg", fit: "contain", bg: "bg-white" },
-      "EXIDE:XPLORE": { src: "images/exide-xplore.jpg", fit: "contain", bg: "bg-white" },
-      "EXIDE:INVATUBULAR": { src: "images/exide-invatubular.jpg", fit: "contain", bg: "bg-white" },
-      "SERVICE:JUMP": { src: "images/jump-start-car-battery.jpeg", fit: "cover", bg: "bg-slate-900" },
-      "SERVICE:INVERTER": { src: "images/inverter-battery-water.webp", fit: "cover", bg: "bg-slate-900" },
+      "AMARON:PRO": {
+        src: "images/amaron-pro.jpg",
+        fallbacks: ["images/amaron-pro.jpeg", "images/amaron-pro.png", "images/amaron-pro.webp", "images/amaron-go.jpg", "images/amaron-flo.jpg", "images/exide-mileage.jpg"],
+        fit: "contain",
+        bg: "bg-white",
+      },
+      "AMARON:FLO": {
+        src: "images/amaron-flo.jpg",
+        fallbacks: ["images/amaron-flo.jpeg", "images/amaron-flo.png", "images/amaron-go.jpg", "images/amaron-pro.jpg", "images/exide-mileage.jpg"],
+        fit: "contain",
+        bg: "bg-white",
+      },
+      "AMARON:GO": {
+        src: "images/amaron-go.jpg",
+        fallbacks: ["images/amaron-go.jpeg", "images/amaron-go.png", "images/amaron-flo.jpg", "images/amaron-pro.jpg", "images/exide-mileage.jpg"],
+        fit: "contain",
+        bg: "bg-white",
+      },
+      "AMARON:BLACK": {
+        src: "images/amaron-black.jpg",
+        fallbacks: ["images/amaron-black.jpeg", "images/amaron-black.png", "images/amaron-hiway.jpg", "images/amaron-go.jpg"],
+        fit: "contain",
+        bg: "bg-white",
+      },
+      "AMARON:FRESH": {
+        src: "images/amaron-black.jpg",
+        fallbacks: ["images/amaron-black.jpeg", "images/amaron-black.png", "images/amaron-go.jpg"],
+        fit: "contain",
+        bg: "bg-white",
+      },
+      "AMARON:HIWAY": {
+        src: "images/amaron-hiway.jpg",
+        fallbacks: ["images/amaron-hiway.jpeg", "images/amaron-hiway.png", "images/amaron-black.jpg"],
+        fit: "contain",
+        bg: "bg-white",
+      },
+      "AMARON:HARVEST": {
+        src: "images/amaron-harvest.jpg",
+        fallbacks: ["images/amaron-harvest.jpeg", "images/amaron-harvest.png", "images/amaron-black.jpg"],
+        fit: "contain",
+        bg: "bg-white",
+      },
+      "AMARON:PRO RIDER": {
+        src: "images/amaron-pro-bike.jpg",
+        fallbacks: ["images/amaron-pro-bike.jpeg", "images/amaron-pro-bike.png", "images/amaron-pro-rider.jpg", "images/exide-xplore.jpg", "images/amaron-go.jpg"],
+        fit: "contain",
+        bg: "bg-black",
+      },
+      "AMARON:CURRENT": {
+        src: "images/amaron-current.jpg",
+        fallbacks: ["images/amaron-current.jpeg", "images/amaron-current.png", "images/exide-invatubular.jpg"],
+        fit: "contain",
+        bg: "bg-white",
+      },
+      "EXIDE:MILEAGE": {
+        src: "images/exide-mileage.jpg",
+        fallbacks: ["images/exide-mileage.jpeg", "images/exide-mileage.png", "images/amaron-go.jpg"],
+        fit: "contain",
+        bg: "bg-white",
+      },
+      "EXIDE:XPLORE": {
+        src: "images/exide-xplore.jpg",
+        fallbacks: ["images/exide-xplore.jpeg", "images/exide-xplore.png", "images/amaron-pro-bike.jpg"],
+        fit: "contain",
+        bg: "bg-white",
+      },
+      "EXIDE:INVATUBULAR": {
+        src: "images/exide-invatubular.jpg",
+        fallbacks: ["images/exide-invatubular.jpeg", "images/exide-invatubular.png", "images/amaron-current.jpg"],
+        fit: "contain",
+        bg: "bg-white",
+      },
+      "SERVICE:JUMP": {
+        src: "images/jump-start-car-battery.jpeg",
+        fallbacks: ["images/jump-start-car-battery.jpg", "images/jump-start-car-battery.png"],
+        fit: "cover",
+        bg: "bg-slate-900",
+      },
+      "SERVICE:INVERTER": {
+        src: "images/inverter-battery-water.webp",
+        fallbacks: ["images/inverter-battery-water.jpg", "images/inverter-battery-water.png", "images/amaron-current.jpg"],
+        fit: "cover",
+        bg: "bg-slate-900",
+      },
     };
 
     // =========================================================================
-    // 2. COMPLETE BATTERY & SERVICE CATALOGUE (Updated FLO 72M/60M & GO 60M/48M)
+    // 2. COMPLETE BUILT-IN CATALOGUE (UPDATED FLO 72M/60M & GO 60M/48M)
     // =========================================================================
     let CATALOGUE = [
-      // --- 4-WHEELER AMARON (PRO / FLO / GO / BLACK / HIWAY / HARVEST) ---
-      { id: "AAM-PR-00050B20L", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 50B20L (35Ah)", ah: "35Ah", mrp: 6150, rebate: 950, warranty: "66 Months (36F+30P)", fits: "Swift, Baleno, WagonR, Alto, Dzire, City (P), Amaze (P), Jazz (P), Innova (P), Spark" },
-      { id: "AAM-FL-00042B20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 42B20L (35Ah)", ah: "35Ah", mrp: 5450, rebate: 950, warranty: "72 Months (36F+36P)", fits: "Swift, Baleno, WagonR, Alto, Celerio, Ignis, City (P), Amaze (P), Etios (P), Glanza" },
-      { id: "AAM-GO-00038B20L", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 38B20L (35Ah)", ah: "35Ah", mrp: 4850, rebate: 900, warranty: "60 Months (30F+30P)", fits: "Alto, WagonR, Celerio, Swift (P), Eeco, S-Presso, City (P), Brio, Kwid, Triber" },
-      { id: "AAM-BL-00BL400LMF", brand: "Amaron", series: "BLACK", category: "4-Wheeler", model: "Amaron BLACK BL400LMF (35Ah)", ah: "35Ah", mrp: 4250, rebate: 850, warranty: "18 Months Free", fits: "Budget fitment for 35Ah Left-layout petrol cars & Tata Ace / Magic" },
+      // --- 4-WHEELER CAR & SUV (AMARON PRO, FLO, GO & EXIDE MILEAGE) ---
+      { id: "AAM-PR-00042B20L", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 42B20L (35Ah)", ah: "35 Ah", mrp: 5250, rebate: 950, warranty: "66M (36F+30P)", fits: "Maruti Swift Petrol, Baleno, WagonR, Alto, Celerio, Dzire, Ignis, Honda Amaze, City, Jazz, Hyundai Santro" },
+      { id: "AAM-FL-00042B20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 42B20L (35Ah)", ah: "35 Ah", mrp: 4850, rebate: 950, warranty: "72M (36F+36P)", fits: "Maruti Swift Petrol, Baleno, WagonR, Alto, Celerio, Dzire, Ertiga, Honda City, Amaze, Jazz, Toyota Glanza" },
+      { id: "AAM-FL-0BH40B20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO BH40B20L (35Ah)", ah: "35 Ah", mrp: 4750, rebate: 950, warranty: "72M (36F+36P)", fits: "Maruti Alto 800, K10, S-Presso, WagonR, Celerio, Eeco, Honda Brio, Amaze Petrol" },
+      { id: "AAM-GO-00038B20L", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 38B20L (35Ah)", ah: "35 Ah", mrp: 4350, rebate: 950, warranty: "60M (30F+30P)", fits: "Maruti Alto, WagonR, Swift Petrol, Celerio, Eeco, Hyundai Santro, Honda Amaze, City Petrol" },
+      { id: "EXD-ML-38B20L", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage ML38B20L (35Ah)", ah: "35 Ah", mrp: 4800, rebate: 950, warranty: "60M (30F+30P)", fits: "Maruti Swift Petrol, Baleno, WagonR, Alto, Dzire, Honda City, Amaze, Toyota Glanza" },
 
-      { id: "AAM-PR-00050B20R", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 50B20R (35Ah)", ah: "35Ah", mrp: 6150, rebate: 950, warranty: "66 Months (36F+30P)", fits: "Santro Xing, Omni, Gypsy, Altroz (P), Nano, Indica (P), Swift (pre-2012), Matiz" },
-      { id: "AAM-FL-00042B20R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 42B20R (35Ah)", ah: "35Ah", mrp: 5450, rebate: 950, warranty: "72 Months (36F+36P)", fits: "Santro Xing, Omni, Esteem, Altroz (P), Indica (P), Nano, Lancer (P)" },
-      { id: "AAM-GO-00038B20R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 38B20R (35Ah)", ah: "35Ah", mrp: 4850, rebate: 900, warranty: "60 Months (30F+30P)", fits: "Santro, Omni, Alto K10 Old, Eon, Nano, Altroz (P), Maruti Super Carry" },
-      { id: "AAM-FL-0BH40B20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO BH40B20L (35Ah/40B20)", ah: "35Ah", mrp: 5850, rebate: 1000, warranty: "72 Months (36F+36P)", fits: "Hyundai i10, Grand i10, Nios, Aura, Elite i20 (P), Venue (P), New Santro, Kwid" },
-      { id: "AAM-FL-0BH45D20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO BH45D20L (45Ah)", ah: "45Ah", mrp: 6650, rebate: 1100, warranty: "60 Months (30F+30P)", fits: "Hyundai i20 (P), Fluidic Verna (P), Grand i10 (D), Xcent (D), Creta (P)" },
-      { id: "AAM-PR-0055B24LS", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 55B24LS (45Ah)", ah: "45Ah", mrp: 6950, rebate: 1150, warranty: "66 Months (36F+30P)", fits: "Honda City (D), Amaze (D), Civic, Accord, CR-V, WR-V (D), Corolla Altis, Accent" },
-      { id: "AAM-FL-00050B24L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 50B24L (45Ah)", ah: "45Ah", mrp: 6350, rebate: 1100, warranty: "60 Months (30F+30P)", fits: "Celerio (D), Baleno RS, Magnite, Triber RXZ, Versa" },
+      { id: "AAM-PR-00042B20R", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 42B20R (35Ah)", ah: "35 Ah", mrp: 5250, rebate: 950, warranty: "66M (36F+30P)", fits: "Hyundai i10, Santro Xing, Eon, Maruti Omni, Gypsy, Zen, Esteem, Honda Civic Old" },
+      { id: "AAM-FL-00042B20R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 42B20R (35Ah)", ah: "35 Ah", mrp: 4850, rebate: 950, warranty: "72M (36F+36P)", fits: "Hyundai i10, Santro Xing, Eon, Maruti Omni, Zen, Esteem, Tata Nano" },
+      { id: "AAM-GO-00038B20R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 38B20R (35Ah)", ah: "35 Ah", mrp: 4350, rebate: 950, warranty: "60M (30F+30P)", fits: "Hyundai i10, Santro Xing, Eon, Maruti Omni, Zen, Tata Nano" },
+      { id: "AAM-GO-0BH38B20R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO BH38B20R (35Ah)", ah: "35 Ah", mrp: 4300, rebate: 950, warranty: "60M (30F+30P)", fits: "Hyundai i10, Santro Xing, Eon, Maruti Omni, Compact Hatchbacks (Right Terminal)" },
+      { id: "EXD-ML-38B20R", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage ML38B20R (35Ah)", ah: "35 Ah", mrp: 4800, rebate: 950, warranty: "60M (30F+30P)", fits: "Hyundai i10, Santro Xing, Eon, Maruti Omni, Tata Nano" },
 
-      // --- DIN SERIES ---
-      { id: "AAM-FL-545106036", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN45 (45Ah)", ah: "45Ah", mrp: 6800, rebate: 1150, warranty: "60 Months (30F+30P)", fits: "VW Polo (P), Ameo (P), Ford Figo/EcoSport (pre-2016), Fiat Punto/Linea (P)" },
-      { id: "AAM-FL-550114042", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN50 (50Ah)", ah: "50Ah", mrp: 7450, rebate: 1300, warranty: "60 Months (30F+30P)", fits: "Swift/Dzire/Baleno/Brezza/Ertiga/Ciaz (D), Seltos (P), Sonet, Tiago/Tigor (P), Duster (P)" },
-      { id: "AAM-FL-555112054", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN55 (55Ah)", ah: "55Ah", mrp: 7950, rebate: 1400, warranty: "60 Months (30F+30P)", fits: "Tata Nexon (D), Tiago/Tigor (D), Ford EcoSport (D), Freestyle (D), Aveo, Platinum Etios (D)" },
-      { id: "AAM-FL-565106590", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN65 (65Ah)", ah: "65Ah", mrp: 9100, rebate: 1650, warranty: "60 Months (30F+30P)", fits: "Innova Crysta (D), Fortuner (D 2017+), Swift/Dzire/Ertiga (D pre-2015), Endeavour (2016)" },
-      { id: "AAM-FL-566112060", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN66 (66Ah)", ah: "66Ah", mrp: 9350, rebate: 1700, warranty: "60 Months (30F+30P)", fits: "Skoda Octavia/Rapid/Fabia, VW Polo/Vento (D), Kia Seltos (D), Venue (D), XUV300, Duster (D)" },
-      { id: "AAM-PR-574102069", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN74 (74Ah)", ah: "74Ah", mrp: 11850, rebate: 2000, warranty: "66 Months (36F+30P)", fits: "Jeep Compass, Tata Harrier, Skoda Superb/Kodiaq, VW Jetta/Passat, Audi Q3, BMW X3/Z4, Volvo S60" },
-      { id: "AAM-FL-580112073", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN80 (80Ah)", ah: "80Ah", mrp: 12400, rebate: 2150, warranty: "60 Months (30F+30P)", fits: "BMW X1/X4, Mercedes A-Class, Volvo XC60, Chevrolet Cruze/Captiva, Fortuner AT (P)" },
-      { id: "AAM-PR-600109087", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN100 (100Ah)", ah: "100Ah", mrp: 15950, rebate: 2650, warranty: "66 Months (36F+30P)", fits: "Mercedes C/E/S/GL Class, BMW 3/5/7 Series & X5/X7, Audi A4/A6/Q5/Q7, Jaguar XF/XE/F-Pace, Porsche" },
+      { id: "AAM-FL-00055B24LS", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 55B24LS (45Ah)", ah: "45 Ah", mrp: 6150, rebate: 1150, warranty: "60M (30F+30P)", fits: "Maruti Brezza Petrol, Ciaz Petrol, Ertiga Smart Hybrid, Grand Vitara, Toyota Hyryder, Urban Cruiser, Honda City i-VTEC" },
+      { id: "AAM-GO-00045B24LS", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 45B24LS (45Ah)", ah: "45 Ah", mrp: 5550, rebate: 1150, warranty: "48M (24F+24P)", fits: "Maruti Ciaz Petrol, Brezza Petrol, Ertiga, Honda Civic, CR-V, Toyota Corolla Altis" },
+      { id: "EXD-ML-55B24LS", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage ML55B24LS (45Ah)", ah: "45 Ah", mrp: 6100, rebate: 1150, warranty: "60M (30F+30P)", fits: "Maruti Brezza, Ciaz, Ertiga, Honda Civic, Toyota Corolla Altis" },
 
-      // --- HEAVY SUV / MUV ---
-      { id: "AAM-FL-00080D23L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 80D23L (55Ah)", ah: "55Ah", mrp: 7650, rebate: 1350, warranty: "60 Months (30F+30P)", fits: "MG Hector, Toyota Etios (D), Etios Liva (D), Camry (P)" },
-      { id: "AAM-FL-0BH90D23L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO BH90D23L (70Ah)", ah: "70Ah", mrp: 8850, rebate: 1650, warranty: "60 Months (30F+30P)", fits: "Hyundai Creta (D), Elite i20 (D), Verna (D), Elantra (D), Corolla Altis (D), Outlander" },
-      { id: "AAM-FL-00095D26R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 95D26R (65Ah)", ah: "65Ah", mrp: 8650, rebate: 1650, warranty: "60 Months (30F+30P)", fits: "Mahindra Scorpio, Bolero, Thar, Xylo, Tavera, Ambassador (P), Tata Indica/Manza (D)" },
-      { id: "AAM-FL-00095D26L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 95D26L (65Ah)", ah: "65Ah", mrp: 8650, rebate: 1650, warranty: "60 Months (30F+30P)", fits: "Toyota Innova (D old), Qualis (P & D)" },
-      { id: "AAM-FL-00105D26R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 105D26R (72Ah)", ah: "72Ah", mrp: 9450, rebate: 1800, warranty: "60 Months (30F+30P)", fits: "Mahindra Micro-Hybrid Start-Stop Scorpio, Bolero, TUV300 Plus, Quanto" },
-      { id: "AAM-FL-00105D31R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 105D31R (86Ah)", ah: "86Ah", mrp: 10450, rebate: 2100, warranty: "60 Months (30F+30P)", fits: "Tata Safari Dicor, Sumo Gold, Pajero Sport, Force One/Gurkha, Endeavour (pre-2016)" },
-      { id: "AAM-FL-00105D31L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 105D31L (86Ah)", ah: "86Ah", mrp: 10450, rebate: 2100, warranty: "60 Months (30F+30P)", fits: "Toyota Fortuner (D), Land Cruiser, Tata Safari Storme, Hexa, Hyundai Santa Fe/Tucson" },
-      { id: "AAM-FL-00135D31R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 135D31R (90Ah)", ah: "90Ah", mrp: 11450, rebate: 2250, warranty: "60 Months (30F+30P)", fits: "Mahindra XUV500 (D), TUV300 AT, Rexton, Mercedes 100/140" },
+      { id: "AAM-PR-0000DIN45", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN45 (45Ah)", ah: "45 Ah", mrp: 6850, rebate: 1150, warranty: "66M (36F+30P)", fits: "Hyundai Grand i10, i20 Petrol, Venue Petrol, Aura, Exter, Tata Tiago, Tigor, Punch, Altroz Petrol, Kia Sonet Petrol, Renault Kwid, Triber, Kiger" },
+      { id: "AAM-FL-0000DIN45", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN45 (45Ah)", ah: "45 Ah", mrp: 6250, rebate: 1150, warranty: "60M (30F+30P)", fits: "Hyundai Grand i10, i20 Petrol, Venue, Aura, Tata Tiago, Punch, Altroz, Kia Sonet Petrol, Renault Kwid, Triber, Nissan Magnite" },
+      { id: "AAM-PR-0000DIN50", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN50 (50Ah)", ah: "50 Ah", mrp: 7250, rebate: 1250, warranty: "66M (36F+30P)", fits: "Hyundai Creta Petrol, Verna Petrol, i20 Turbo, Kia Seltos Petrol, Tata Nexon Petrol, Ford EcoSport Petrol, VW Polo Petrol, Skoda Rapid Petrol" },
+      { id: "EXD-ML-DIN50", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MLDIN50 (50Ah)", ah: "50 Ah", mrp: 7100, rebate: 1250, warranty: "60M (30F+30P)", fits: "Hyundai Creta Petrol, Verna, Kia Seltos Petrol, Tata Nexon Petrol, VW Polo, Skoda Rapid" },
+      { id: "AAM-FL-0000DIN55", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN55 (55Ah)", ah: "55 Ah", mrp: 7450, rebate: 1400, warranty: "60M (30F+30P)", fits: "Maruti Swift Diesel, Dzire Diesel, Baleno Diesel, Brezza Diesel, Ertiga Diesel, Tata Nexon Diesel, Altroz Diesel, Mahindra XUV300, VW Vento, Skoda Kushaq, Slavia" },
+      { id: "AAM-PR-0000DIN60", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN60 (60Ah)", ah: "60 Ah", mrp: 8250, rebate: 1500, warranty: "66M (36F+30P)", fits: "Hyundai Creta Diesel, Verna Diesel, i20 Diesel, Kia Seltos Diesel, Sonet Diesel, Carens, MG Astor, Hector Petrol, Jeep Compass Petrol" },
+      { id: "AAM-FL-0000DIN65", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN65 (65Ah)", ah: "65 Ah", mrp: 8150, rebate: 1600, warranty: "60M (30F+30P)", fits: "Ford EcoSport Diesel, Endeavour, VW Polo Diesel, Vento Diesel, Taigun, Skoda Octavia, Superb, Tata Harrier, Safari, MG Hector Diesel" },
+      { id: "AAM-PR-0000DIN66", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN66 (66Ah)", ah: "66 Ah", mrp: 8950, rebate: 1650, warranty: "66M (36F+30P)", fits: "Tata Harrier, Safari, Mahindra XUV700, Thar, Scorpio-N, Jeep Compass Diesel, Skoda Octavia, VW Jetta, MG Hector" },
+      { id: "EXD-ML-DIN66", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MLDIN66 (66Ah)", ah: "66 Ah", mrp: 8750, rebate: 1650, warranty: "60M (30F+30P)", fits: "Tata Harrier, Safari, Mahindra XUV700, Thar, Skoda Octavia, VW Diesel, Jeep Compass" },
+      { id: "AAM-PR-0000DIN74", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN74 (74Ah)", ah: "74 Ah", mrp: 10200, rebate: 1850, warranty: "66M (36F+30P)", fits: "Audi A3, A4, Q3, BMW X1, 3 Series, Mercedes A-Class, CLA, GLA, Skoda Kodiaq, Superb Diesel, Volvo XC40" },
+      { id: "AAM-PR-0000DIN80", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN80 (80Ah)", ah: "80 Ah", mrp: 11400, rebate: 2050, warranty: "66M (36F+30P)", fits: "BMW 3 Series, 5 Series, X3, Mercedes C-Class, E-Class, GLC, Audi A4, A6, Q5, Volvo XC60, Jaguar XE/XF" },
+      { id: "AAM-PR-00DIN100", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN100 (100Ah)", ah: "100 Ah", mrp: 14200, rebate: 2650, warranty: "66M (36F+30P)", fits: "Mercedes E-Class, S-Class, GLE, GLS, BMW 5 Series, 7 Series, X5, Audi A6, Q7, Land Rover Discovery, Range Rover" },
 
-      // --- COMMERCIAL / TRACTOR / 3W / GENSET ---
-      { id: "AAM-FR-0FR300RMF", brand: "Amaron", series: "FRESH", category: "4-Wheeler", model: "Amaron FRESH FR300RMF (32Ah)", ah: "32Ah", mrp: 3850, rebate: 750, warranty: "12 Months Free", fits: "Bajaj RE / Maxima 3-Wheeler, Piaggio Ape CNG, TVS King, Atul Shakti CNG, Auto Rickshaw" },
-      { id: "AAM-BL-00BL600RMF", brand: "Amaron", series: "BLACK", category: "4-Wheeler", model: "Amaron BLACK BL600RMF (60Ah)", ah: "60Ah", mrp: 6450, rebate: 1450, warranty: "18 Months Free", fits: "Ashok Leyland Dost, Piaggio Ape Diesel 3W, Mahindra Alfa/Champion/Gio/Maxximo, Atul Diesel 3W" },
-      { id: "AAM-BL-00BL700RMF", brand: "Amaron", series: "BLACK", category: "4-Wheeler", model: "Amaron BLACK BL700RMF (65Ah)", ah: "65Ah", mrp: 6950, rebate: 1600, warranty: "18 Months Free", fits: "Tata Super Ace, Mahindra Bolero Pickup / Loadking, 5 KVA Gensets" },
-      { id: "AAM-HR-TR500D31R", brand: "Amaron", series: "HARVEST", category: "4-Wheeler", model: "Amaron HARVEST 75Ah Tractor", ah: "75Ah", mrp: 8250, rebate: 1950, warranty: "36 Months (18F+18P)", fits: "Eicher, Escorts Farmtrac, Sonalika, Mahindra Yuvo, Massey Ferguson, New Holland Tractors" },
-      { id: "AAM-HW-HC620D31R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY 80Ah Commercial", ah: "80Ah", mrp: 8650, rebate: 2000, warranty: "24 Months (18F+6P)", fits: "Tata 407/207, Ashok Leyland Partner, Eicher 10.50–11.12, SML Isuzu, Force Traveller" },
-      { id: "AAM-HW-NT700E41R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY 100Ah Heavy Duty", ah: "100Ah", mrp: 10250, rebate: 2450, warranty: "24 Months (18F+6P)", fits: "Tata 709/909/1613, Ashok Leyland Boss/Comet, John Deere/Swaraj Tractors, 35–63 KVA Gensets" },
-      { id: "AAM-HW-NT800F51R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY 120Ah Truck/JCB", ah: "120Ah", mrp: 11950, rebate: 2950, warranty: "24 Months (18F+6P)", fits: "JCB 3DX/4DX, Tata LPT/LPK Trucks, Ashok Leyland 2518/3518, 75–125 KVA Gensets" },
-      { id: "AAM-HW-NTX00D04R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY 150Ah Heavy Truck", ah: "150Ah", mrp: 14650, rebate: 3650, warranty: "24 Months (18F+6P)", fits: "BharatBenz Trucks, Ashok Leyland Buses, Tata LPT 2518/3118, Kobelco/CAT, 160–400 KVA Gensets" },
-      { id: "AAM-HW-HC180D04R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY 180Ah Volvo/Genset", ah: "180Ah", mrp: 17450, rebate: 4400, warranty: "24 Months (18F+6P)", fits: "Volvo B9R/B11R/FMX, Komatsu Dumpers, 250–625 KVA Heavy Gensets" },
+      { id: "AAM-PR-00080D23L", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 80D23L (65Ah)", ah: "65 Ah", mrp: 7950, rebate: 1550, warranty: "66M (36F+30P)", fits: "Toyota Innova Petrol, Crysta Petrol, Camry, Honda Accord, CR-V, Maruti Grand Vitara Old, Hyundai Tucson" },
+      { id: "AAM-FL-00080D23L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 80D23L (65Ah)", ah: "65 Ah", mrp: 7450, rebate: 1550, warranty: "60M (30F+30P)", fits: "Toyota Innova Petrol, Crysta Petrol, Camry, Honda Accord, Nissan X-Trail" },
+      { id: "EXD-ML-75D23L", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage ML75D23L (65Ah)", ah: "65 Ah", mrp: 7400, rebate: 1550, warranty: "60M (30F+30P)", fits: "Toyota Innova Petrol, Crysta Petrol, Honda Accord, Hyundai Elantra" },
 
-      // --- 4-WHEELER EXIDE ---
-      { id: "EXD-ML-38B20L", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MRED38B20L (35Ah)", ah: "35Ah", mrp: 5450, rebate: 950, warranty: "60 Months (30F+30P)", fits: "Swift, Baleno, WagonR, Alto, Dzire, City (P), Amaze (P), Innova (P)" },
-      { id: "EXD-ML-38B20R", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MRED38B20R (35Ah)", ah: "35Ah", mrp: 5450, rebate: 950, warranty: "60 Months (30F+30P)", fits: "Santro Xing, Omni, Gypsy, Altroz (P), Indica (P), Nano" },
-      { id: "EXD-ML-DIN50", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MREDDIN50 (50Ah)", ah: "50Ah", mrp: 7550, rebate: 1300, warranty: "60 Months (30F+30P)", fits: "Swift/Dzire/Baleno/Brezza/Ertiga (D), Seltos (P), Sonet, Tiago (P)" },
-      { id: "EXD-ML-DIN65", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MREDDIN65 (65Ah)", ah: "65Ah", mrp: 9150, rebate: 1650, warranty: "60 Months (30F+30P)", fits: "Innova Crysta (D), Fortuner (D), VW/Skoda Diesel, Seltos (D)" },
+      { id: "AAM-PR-00095D26R", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 95D26R (65Ah)", ah: "65 Ah", mrp: 7950, rebate: 1650, warranty: "66M (36F+30P)", fits: "Mahindra Scorpio, Bolero, XUV500, TUV300, Marazzo, Tata Sumo, Safari Dicor, Storme, Force Gurkha" },
+      { id: "AAM-FL-00095D26R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 95D26R (65Ah)", ah: "65 Ah", mrp: 7450, rebate: 1650, warranty: "60M (30F+30P)", fits: "Mahindra Scorpio, Bolero, XUV500, TUV300, Tata Sumo, Safari Storme" },
+      { id: "EXD-ML-95D26R", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage ML95D26R (65Ah)", ah: "65 Ah", mrp: 7350, rebate: 1650, warranty: "60M (30F+30P)", fits: "Mahindra Scorpio, Bolero, XUV500, Tata Sumo, Safari Storme" },
+      { id: "AAM-PR-00095D26L", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 95D26L (65Ah)", ah: "65 Ah", mrp: 7950, rebate: 1650, warranty: "66M (36F+30P)", fits: "Toyota Innova Diesel, Innova Crysta Diesel, Fortuner, Hilux, Kia Carnival, Isuzu D-Max" },
+      { id: "AAM-FL-00095D26L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 95D26L (65Ah)", ah: "65 Ah", mrp: 7450, rebate: 1650, warranty: "60M (30F+30P)", fits: "Toyota Innova Diesel, Crysta Diesel, Fortuner, Isuzu D-Max, Mitsubishi Pajero" },
+      { id: "AAM-PR-00105D31R", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 105D31R (80Ah)", ah: "80 Ah", mrp: 9850, rebate: 2000, warranty: "66M (36F+30P)", fits: "Mahindra Alturas G4, Tata Xenon, Heavy SUVs & Pickups (Right Terminal)" },
+      { id: "AAM-FL-00105D31R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 105D31R (80Ah)", ah: "80 Ah", mrp: 9150, rebate: 2000, warranty: "60M (30F+30P)", fits: "Heavy Diesel SUVs, Pickups & Commercial Utility Vehicles" },
 
-      // --- 2-WHEELER AMARON PRO RIDER & EXIDE XPLORE ---
-      { id: "AAM-2W-APBTX25", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider AP-BTX25 (2.5Ah)", ah: "2.5Ah", mrp: 1090, rebate: 100, warranty: "48 Months (24F+24P)", fits: "Kick-start Bikes: Splendor (KS), Platina (KS), CT100 (KS), RX100, Max100" },
-      { id: "AAM-2W-APBTZ4L", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider AP-BTZ4L (3Ah)", ah: "3Ah", mrp: 1450, rebate: 150, warranty: "48 Months (24F+24P)", fits: "Honda Activa 3G 4G 5G 6G, Dio, Shine, Splendor ES, Passion Pro, Access 125 BS6, Burgman" },
-      { id: "AAM-2W-APBTZ5L", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider AP-BTZ5L (4Ah)", ah: "4Ah", mrp: 1690, rebate: 200, warranty: "48 Months (24F+24P)", fits: "Pulsar 125 150 NS160, Activa 125 BS6, Destini 125, Maestro, Jupiter BS6, Ntorq, FZ V3, R15 V3, MT-15" },
-      { id: "AAM-2W-APBTX50", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider AP-BTX50 (5Ah)", ah: "5Ah", mrp: 1790, rebate: 200, warranty: "48 Months (24F+24P)", fits: "Activa (pre-2012), Jupiter BS4, Access 125 (Old), Fascino, RayZR, Vespa, Bullet (KS), Apache (Old)" },
-      { id: "AAM-2W-APBTZ7L", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider AP-BTZ7L (6Ah)", ah: "6Ah", mrp: 2290, rebate: 250, warranty: "48 Months (24F+24P)", fits: "Honda Hornet 160, Unicorn BS6, CBR 250R, Apache RTR 160 180 200, Gixxer 250, FZ25, Xpulse 200" },
-      { id: "AAM-2W-APBTZ9R", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider AP-BTZ9R (8Ah)", ah: "8Ah", mrp: 2690, rebate: 300, warranty: "48 Months (24F+24P)", fits: "Royal Enfield Classic 350 Bullet ES Himalayan, Pulsar 220F NS200 RS200, Dominar, KTM Duke, Jawa, Benelli" },
-      { id: "EXD-2W-XLTZ4", brand: "Exide", series: "XPLORE", category: "2-Wheeler", model: "Exide Xplore 12XL4L-B / TZ4 (3Ah)", ah: "3Ah", mrp: 1420, rebate: 150, warranty: "48 Months (24F+24P)", fits: "Honda Activa 3G 4G 5G 6G, Dio, Shine, Splendor ES, Access 125 BS6" },
-      { id: "EXD-2W-XLTZ5", brand: "Exide", series: "XPLORE", category: "2-Wheeler", model: "Exide Xplore 12XL5L-B / TZ5 (4Ah)", ah: "4Ah", mrp: 1650, rebate: 200, warranty: "48 Months (24F+24P)", fits: "Pulsar 125 150, Jupiter BS6, Ntorq, FZ V3, R15 V3, Activa 125 BS6" },
-      { id: "EXD-2W-XLTZ9", brand: "Exide", series: "XPLORE", category: "2-Wheeler", model: "Exide Xplore 12XL9-B / TZ9 (8Ah)", ah: "8Ah", mrp: 2650, rebate: 300, warranty: "48 Months (24F+24P)", fits: "Royal Enfield Classic 350, Bullet ES, Pulsar 220F, Dominar 400, KTM Duke" },
+      // --- COMMERCIAL, 3-WHEELER, TRACTOR & GENSET (AMARON FRESH, BLACK, HARVEST, HIWAY) ---
+      { id: "AAM-FR-0FR300RMF", brand: "Amaron", series: "FRESH", category: "4-Wheeler", model: "Amaron FRESH FR300RMF (32Ah)", ah: "32 Ah", mrp: 3950, rebate: 850, warranty: "18M (18F)", fits: "3-Wheelers: Bajaj RE Compact Petrol/CNG/LPG, TVS King, Piaggio Ape Petrol/CNG Auto Rickshaw" },
+      { id: "AAM-BL-00BL600RMF", brand: "Amaron", series: "BLACK", category: "4-Wheeler", model: "Amaron BLACK BL600RMF (60Ah)", ah: "60 Ah", mrp: 5850, rebate: 1450, warranty: "24M (18F+6P)", fits: "3-Wheeler Diesel: Piaggio Ape Xtra/City Diesel, Bajaj Maxima Z/C Diesel, Mahindra Alfa, Atul Gem, Tata Ace Magic" },
+      { id: "AAM-BL-00BL700LMF", brand: "Amaron", series: "BLACK", category: "4-Wheeler", model: "Amaron BLACK BL700LMF (70Ah)", ah: "70 Ah", mrp: 6750, rebate: 1700, warranty: "24M (18F+6P)", fits: "LCVs & Pickups: Tata Ace Gold, Intra V30, Mahindra Bolero Pickup, Supro, Ashok Leyland Dost" },
+      { id: "AAM-HR-00HR800RMF", brand: "Amaron", series: "HARVEST", category: "4-Wheeler", model: "Amaron HARVEST HR800RMF (80Ah)", ah: "80 Ah", mrp: 7850, rebate: 1950, warranty: "42M (24F+18P)", fits: "Tractors: Mahindra Arjun/Yuvo, Swaraj 735/744, Sonalika DI, John Deere, Massey Ferguson, Eicher Tractor" },
+      { id: "AAM-HW-0HW1000RMF", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY HW1000RMF (100Ah)", ah: "100 Ah", mrp: 10200, rebate: 2400, warranty: "42M (24F+18P)", fits: "Tata 407, 709, Eicher Pro, Ashok Leyland Bada Dost, Swaraj Mazda, Force Traveller" },
+      { id: "AAM-HW-0HW1300RMF", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY HW1300RMF (130Ah)", ah: "130 Ah", mrp: 12900, rebate: 3100, warranty: "42M (24F+18P)", fits: "Heavy Commercial Trucks, Tippers, Tata LPT, Ashok Leyland Trucks, JCB 3DX Backhoe Loader" },
+      { id: "AAM-HW-0HW1500RMF", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY HW1500RMF (150Ah)", ah: "150 Ah", mrp: 14800, rebate: 3600, warranty: "42M (24F+18P)", fits: "Heavy Trucks, Buses, BharatBenz, Volvo Commercial, 15kVA–62.5kVA DG Gensets" },
+      { id: "AAM-HW-0HW1800RMF", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY HW1800RMF (180Ah)", ah: "180 Ah", mrp: 17500, rebate: 4200, warranty: "42M (24F+18P)", fits: "Heavy Multi-Axle Trucks, AC Buses, Earthmovers, Industrial DG Gensets (62.5kVA+)" },
 
-      // --- HOME INVERTER BATTERIES ---
-      { id: "AAM-INV-CRTT150", brand: "Amaron", series: "CURRENT", category: "Home Inverter", model: "Amaron Current 150Ah Tall Tubular", ah: "150Ah", mrp: 17900, rebate: 3800, warranty: "60 Months (36F+24P)", fits: "Home & Office Single/Double Battery Inverters (3–5 hrs backup)", requiresVehicleNumber: false },
-      { id: "AAM-INV-CRTT180", brand: "Amaron", series: "CURRENT", category: "Home Inverter", model: "Amaron Current 180Ah Tall Tubular", ah: "180Ah", mrp: 20400, rebate: 4300, warranty: "60 Months (36F+24P)", fits: "Heavy-Duty Home & Shop Inverters (4–6 hrs backup)", requiresVehicleNumber: false },
-      { id: "AAM-INV-CRTT200", brand: "Amaron", series: "CURRENT", category: "Home Inverter", model: "Amaron Current 200Ah Tall Tubular", ah: "200Ah", mrp: 22900, rebate: 4700, warranty: "60 Months (36F+24P)", fits: "Max Backup Tall Tubular for Large Homes & Offices", requiresVehicleNumber: false },
-      { id: "EXD-INV-IT500", brand: "Exide", series: "INVATUBULAR", category: "Home Inverter", model: "Exide InvaTubular IT500 (150Ah)", ah: "150Ah", mrp: 18500, rebate: 3800, warranty: "66 Months (48F+18P)", fits: "India's #1 Tall Tubular Home Inverter Battery (150Ah)", requiresVehicleNumber: false },
-      { id: "EXD-INV-IT750", brand: "Exide", series: "INVATUBULAR", category: "Home Inverter", model: "Exide InvaTubular IT750 (200Ah)", ah: "200Ah", mrp: 23500, rebate: 4700, warranty: "66 Months (48F+18P)", fits: "Ultra-Long Backup Exide Tall Tubular (200Ah)", requiresVehicleNumber: false },
+      // --- 2-WHEELER (AMARON PRO RIDER & EXIDE XPLORE) ---
+      { id: "AAM-2W-APBTX25", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider APBTX25 (2.5Ah)", ah: "2.5 Ah", mrp: 1202, rebate: 100, warranty: "48M (24F+24P)", fits: "Kick-Start Bikes: Bajaj CT100, Platina KS, Hero Splendor KS, Passion KS, Honda Shine KS, TVS Star City KS" },
+      { id: "AAM-2W-APBTZ4L", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ4L (3Ah)", ah: "3 Ah", mrp: 1450, rebate: 120, warranty: "48M (24F+24P)", fits: "Honda Activa 3G/4G/5G/6G, Dio, Aviator, Shine ES, Hero Splendor+ ES, HF Deluxe, Passion Pro, Suzuki Access 125 BS6, Burgman" },
+      { id: "EXD-2W-XLTZ4", brand: "Exide", series: "XPLORE", category: "2-Wheeler", model: "Exide Xplore XLTZ4 (3Ah)", ah: "3 Ah", mrp: 1420, rebate: 120, warranty: "48M (24F+24P)", fits: "Honda Activa 3G/4G/5G/6G, Dio, Shine ES, Hero Splendor+ ES, Passion Pro, Suzuki Access 125" },
+      { id: "AAM-2W-APBTZ5L", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ5L (4Ah)", ah: "4 Ah", mrp: 1650, rebate: 150, warranty: "48M (24F+24P)", fits: "Honda Activa 125 BS6, Grazia, TVS Jupiter BS6, Ntorq 125, Raider, Bajaj Pulsar 125/150/NS160, Yamaha FZ V3, R15 V3, MT-15, Fascino, RayZR, Hero Destini, Pleasure+" },
+      { id: "EXD-2W-XLTZ5", brand: "Exide", series: "XPLORE", category: "2-Wheeler", model: "Exide Xplore XLTZ5 (4Ah)", ah: "4 Ah", mrp: 1620, rebate: 150, warranty: "48M (24F+24P)", fits: "Honda Activa 125, TVS Jupiter, Ntorq, Bajaj Pulsar 125/150, Yamaha FZ, R15, Fascino, Hero Destini" },
+      { id: "AAM-2W-APBTX50", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider APBTX50 (5Ah)", ah: "5 Ah", mrp: 1850, rebate: 180, warranty: "48M (24F+24P)", fits: "Suzuki Access 125 Old, Vespa 125/150, Aprilia SR125/160, TVS Apache RTR 160 Old, Bajaj Discover 150" },
+      { id: "AAM-2W-APBTZ7L", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ7L (6Ah)", ah: "6 Ah", mrp: 2250, rebate: 220, warranty: "48M (24F+24P)", fits: "Honda Unicorn BS6, Hornet 160/2.0, CB200X, TVS Apache RTR 160 4V/180/200 4V, Suzuki Gixxer 155/250, Yamaha FZ25, Hero Xpulse 200, Xtreme 160R" },
+      { id: "AAM-2W-APBTZ9R", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ9R (8Ah)", ah: "8 Ah", mrp: 2650, rebate: 280, warranty: "48M (24F+24P)", fits: "Royal Enfield Classic 350, Bullet 350 ES, Meteor 350, Hunter 350, Himalayan, Bajaj Pulsar 220F, NS200, RS200, Dominar 250/400, KTM Duke/RC 200/390, Jawa, Yezdi" },
+      { id: "EXD-2W-XLTZ9", brand: "Exide", series: "XPLORE", category: "2-Wheeler", model: "Exide Xplore XLTZ9 (8Ah)", ah: "8 Ah", mrp: 2590, rebate: 280, warranty: "48M (24F+24P)", fits: "Royal Enfield Classic 350, Meteor 350, Hunter 350, Pulsar 220F/NS200, Dominar 400, KTM Duke/RC, Jawa" },
+
+      // --- HOME INVERTER (AMARON CURRENT & EXIDE INVATUBULAR) ---
+      { id: "AAM-INV-AR150TT54", brand: "Amaron", series: "CURRENT", category: "Home Inverter", model: "Amaron Current 150Ah Tall Tubular", ah: "150 Ah", mrp: 17900, rebate: 3800, warranty: "60M (36F+24P)", fits: "2BHK–3BHK Home UPS / Inverters (Luminous, Microtek, Exide, Amaron, Livguard, V-Guard)" },
+      { id: "EXD-INV-IT500", brand: "Exide", series: "INVATUBULAR", category: "Home Inverter", model: "Exide InvaTubular IT500 (150Ah)", ah: "150 Ah", mrp: 18600, rebate: 3800, warranty: "66M (48F+18P)", fits: "2BHK–3BHK Home UPS / Inverters — Deep-Cycle Torr Tubular Backup" },
+      { id: "AAM-INV-AR180TT54", brand: "Amaron", series: "CURRENT", category: "Home Inverter", model: "Amaron Current 180Ah Tall Tubular", ah: "180 Ah", mrp: 20400, rebate: 4300, warranty: "60M (36F+24P)", fits: "3BHK–4BHK Homes & Work-From-Home Extended Backup Systems" },
+      { id: "AAM-INV-AR200TT54", brand: "Amaron", series: "CURRENT", category: "Home Inverter", model: "Amaron Current 200Ah Tall Tubular", ah: "200 Ah", mrp: 22400, rebate: 4700, warranty: "60M (36F+24P)", fits: "Independent Houses, Clinics, Shops & Heavy Power-Cut Zones" },
+      { id: "EXD-INV-IT750", brand: "Exide", series: "INVATUBULAR", category: "Home Inverter", model: "Exide InvaTubular IT750 (200Ah)", ah: "200 Ah", mrp: 23200, rebate: 4700, warranty: "66M (48F+18P)", fits: "Independent Houses, Offices & Clinics — Heavy-Duty 200Ah Torr Tubular" },
 
       // --- DOORSTEP SERVICES ---
-      { id: "SRV-JUMPSTART", brand: "AARS", series: "SERVICE", category: "Services", model: "Emergency Car Jump-Start Service", ah: "12V Boost", mrp: 500, rebate: 0, warranty: "Includes Alternator Check", fits: "Dead car battery jump-start at your location + digital voltage & alternator check (11 AM – 9 PM)", isService: true, requiresVehicleNumber: true },
-      { id: "SRV-INVERTER", brand: "AARS", series: "SERVICE", category: "Services", model: "Inverter Health Check & Water Top-Up", ah: "Full Service", mrp: 750, rebate: 0, warranty: "Terminal Clean + Gravity Check", fits: "Complete home inverter checkup, distilled water top-up, terminal anti-corrosion spray & specific gravity test", isService: true, requiresVehicleNumber: false },
+      { id: "SRV-JUMP-START", brand: "AARS", series: "SERVICE", category: "Services", model: "Emergency Car Jump-Start (12V)", ah: "35Ah–100Ah", mrp: 500, rebate: 0, warranty: "ECU-Safe Booster + Alternator Check", fits: "All Petrol, Diesel, Automatic & Luxury Cars across Kolkata (11 AM – 9 PM). ₹200 Advance.", isService: true, requiresVehicleNumber: true },
+      { id: "SRV-INV-CHECK", brand: "AARS", series: "SERVICE", category: "Services", model: "Inverter Health Check & Water Top-Up", ah: "100Ah–220Ah", mrp: 750, rebate: 0, warranty: "DM Distilled Water + Gravity Test", fits: "Home & Office Tubular Inverter Batteries — Distilled Water Top-Up, Hydrometer Test & Terminal Cleaning.", isService: true, requiresVehicleNumber: false },
     ];
 
     // =========================================================================
-    // 3. OFFICIAL AMARON APPLICATION CHART VEHICLE DATABASE
+    // 3. VEHICLE APPLICATION DATABASE (CARS, 2-WHEELERS & COMMERCIAL/3W)
     // =========================================================================
     const VEHICLE_DB = {
       "4-Wheeler": {
-        "Ashok Leyland": { "Stile (D)": ["AAM-FL-0BH90D23L"] },
-        "Audi": {
-          "A3 / A4 / A5 / A6 / A8 L / RS5 / RS7 / S5": ["AAM-PR-600109087"],
-          "A7 3.0 (D) / Q3 (D) Quattro": ["AAM-PR-574102069"],
-          "Q3 (P) / Q5 / Q7": ["AAM-PR-600109087"],
-        },
-        "BMW": {
-          "3 / 5 / 6 / 7 Series / GT / M2 / M5 / X5 / X7": ["AAM-PR-600109087"],
-          "X1 (P & D) / X4 (P)": ["AAM-FL-580112073"],
-          "X3 (P & D) / Z4": ["AAM-PR-574102069"],
-        },
-        "Chevrolet": {
-          "Spark (P)": ["AAM-PR-00050B20L", "AAM-FL-00042B20L", "AAM-GO-00038B20L"],
-          "Beat (D) / U-VA (P)": ["AAM-FL-550114042"],
-          "Aveo 1.4 / 1.6 (P)": ["AAM-FL-555112054"],
-          "Cruze (D) / Captiva (D)": ["AAM-FL-580112073"],
-          "Tavera (D) / Enjoy (D) / Sail (D)": ["AAM-FL-00095D26R"],
-        },
-        "Daewoo": {
-          "Matiz": ["AAM-PR-00050B20R", "AAM-FL-00042B20R", "AAM-GO-00038B20R"],
-          "Cielo / Nexia": ["AAM-FL-555112054"],
-        },
-        "Fiat": {
-          "Punto / Linea / Avventura (P)": ["AAM-FL-545106036"],
-          "Punto / Linea / Avventura (D)": ["AAM-FL-550114042"],
-          "Adventure (D)": ["AAM-FL-566112060"],
-        },
-        "Force": { "Force One / Gurkha / Traveller / Trax": ["AAM-FL-00105D31R"] },
-        "Ford": {
-          "Figo / Fiesta / Classic / EcoSport (pre-2016)": ["AAM-FL-545106036"],
-          "Aspire / Freestyle (P)": ["AAM-FL-550114042"],
-          "EcoSport (D 2017+) / Freestyle (D)": ["AAM-FL-555112054"],
-          "Endeavour (2016–17 D)": ["AAM-FL-565106590"],
-          "Endeavour (2018+ D)": ["AAM-PR-574102069"],
-          "Endeavour (pre-2016 D)": ["AAM-FL-00105D31R", "AAM-FL-00135D31R"],
-        },
-        "Hindustan Motors": {
-          "Ambassador (P)": ["AAM-FL-00095D26R"],
-          "Ambassador (D) / Pajero / Pajero Sport": ["AAM-FL-00105D31R", "AAM-FL-00135D31R"],
-          "Lancer / Cedia (P)": ["AAM-PR-00050B20R", "AAM-FL-00042B20R"],
-          "Outlander / Montero": ["AAM-FL-0BH90D23L"],
-        },
-        "Honda": {
-          "City / Amaze / Jazz / Brio / WR-V / BR-V / Mobilio (Petrol)": ["AAM-PR-00050B20L", "AAM-FL-00042B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"],
-          "City / Amaze / Jazz / WR-V / BR-V / Civic / Accord / CR-V (Diesel / 45Ah)": ["AAM-PR-0055B24LS"],
+        "Maruti Suzuki": {
+          "Alto 800 / K10 / S-Presso (Petrol/CNG)": ["AAM-FL-0BH40B20L", "AAM-FL-00042B20L", "AAM-GO-00038B20L", "AAM-PR-00042B20L", "EXD-ML-38B20L"],
+          "WagonR / Celerio / Ignis / Eeco (Petrol/CNG)": ["AAM-FL-00042B20L", "AAM-FL-0BH40B20L", "AAM-GO-00038B20L", "AAM-PR-00042B20L", "EXD-ML-38B20L"],
+          "Swift / Dzire / Baleno / Fronx (Petrol/CNG)": ["AAM-PR-00042B20L", "AAM-FL-00042B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"],
+          "Swift / Dzire / Baleno / Brezza (Diesel)": ["AAM-FL-0000DIN55", "AAM-PR-0000DIN50", "EXD-ML-DIN50"],
+          "Brezza / Ertiga / XL6 / Ciaz / Grand Vitara (Petrol/Hybrid)": ["AAM-FL-00055B24LS", "AAM-GO-00045B24LS", "EXD-ML-55B24LS", "AAM-FL-00042B20L"],
+          "Omni / Gypsy / Zen / Esteem": ["AAM-FL-00042B20R", "AAM-GO-00038B20R", "AAM-GO-0BH38B20R", "EXD-ML-38B20R"],
         },
         "Hyundai": {
-          "i10 / Grand i10 / Nios / Aura / Elite i20 (P) / Venue (P) / New Santro (2018+)": ["AAM-FL-0BH40B20L"],
-          "Santro / Santro Xing (pre-2015) / Eon": ["AAM-PR-00050B20R", "AAM-FL-00042B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"],
-          "i20 (2008–14 P) / Verna (P) / Grand i10 (D) / Xcent (D) / Creta (P)": ["AAM-FL-0BH45D20L"],
-          "Grand i10 Nios (D) / Aura (D)": ["AAM-FL-550114042"],
-          "Creta (D) / Elite i20 (D) / Verna (D) / Elantra (D)": ["AAM-FL-0BH90D23L"],
-          "Venue (D) / Tucson (P)": ["AAM-FL-566112060"],
-          "Santa Fe (D) / Tucson (D)": ["AAM-FL-00105D31L"],
-        },
-        "ICML": { "Rhino / Extreme (D)": ["AAM-FL-00095D26R"] },
-        "Isuzu": { "D-MAX V-Cross / MU-X (D)": ["AAM-PR-574102069"] },
-        "Jaguar": { "F-Pace / F-Type / XE / XF / XJ": ["AAM-PR-600109087"] },
-        "Jeep": { "Compass / Grand Cherokee / Wrangler": ["AAM-PR-574102069"] },
-        "Kia": {
-          "Seltos (P) / Sonet": ["AAM-FL-550114042", "EXD-ML-DIN50"],
-          "Seltos (D)": ["AAM-FL-566112060", "EXD-ML-DIN65"],
-        },
-        "Mahindra": {
-          "Scorpio / Bolero / Thar / Xylo / Pickup (D)": ["AAM-FL-00095D26R"],
-          "Scorpio / Bolero / TUV300 Plus (Micro-Hybrid Start-Stop)": ["AAM-FL-00105D26R"],
-          "XUV500 (D) / TUV300 AT / Rexton": ["AAM-FL-00135D31R"],
-          "XUV300 (P & D) / Verito (D)": ["AAM-FL-566112060"],
-          "Logan / Verito (P)": ["AAM-FL-550114042"],
-        },
-        "Maruti Suzuki": {
-          "Swift / Dzire / Baleno / WagonR / Alto / Celerio / Ignis / Eeco / Ertiga / Brezza / Ciaz / S-Presso (Petrol / CNG)": ["AAM-PR-00050B20L", "AAM-FL-00042B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"],
-          "Swift / Dzire / Baleno / Brezza / Ertiga / Ciaz / S-Cross (Diesel 2015+)": ["AAM-FL-550114042", "EXD-ML-DIN50"],
-          "Swift / Dzire / Ertiga / SX4 / Ritz (Diesel pre-2015)": ["AAM-FL-565106590", "EXD-ML-DIN65"],
-          "Omni / Gypsy / 800 / Esteem / Swift (pre-2012 P)": ["AAM-PR-00050B20R", "AAM-FL-00042B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"],
-          "Celerio (D) / Baleno RS": ["AAM-FL-00050B24L"],
-        },
-        "Mercedes-Benz": {
-          "C-Class / E-Class / S-Class / GL / M / G-Class": ["AAM-PR-600109087"],
-          "A-Class (P & D)": ["AAM-FL-580112073"],
-        },
-        "MG": { "Hector": ["AAM-FL-00080D23L"] },
-        "Nissan / Datsun": {
-          "Micra / Sunny / Datsun GO / GO+ (P)": ["AAM-PR-00050B20L", "AAM-FL-00042B20L", "AAM-GO-00038B20L"],
-          "Datsun Redi-GO (P)": ["AAM-FL-0BH40B20L"],
-          "Magnite (P)": ["AAM-FL-00050B24L"],
-          "Terrano / Kicks / Sunny (D)": ["AAM-FL-566112060"],
-        },
-        "Opel": { "Corsa / Astra (P)": ["AAM-FL-555112054"], "Vectra (D)": ["AAM-PR-574102069"] },
-        "Porsche": { "911 Carrera / Cayenne / GT2 / Turbo": ["AAM-PR-600109087"] },
-        "Premier": { "Rio (D)": ["AAM-PR-0055B24LS"] },
-        "Renault": {
-          "Kwid (P)": ["AAM-FL-0BH40B20L"],
-          "Triber RXE/RXL/RXT (P) / Pulse (P) / Scala (P)": ["AAM-PR-00050B20L", "AAM-FL-00042B20L", "AAM-GO-00038B20L"],
-          "Triber RXZ (P)": ["AAM-FL-00050B24L"],
-          "Duster (P)": ["AAM-FL-550114042"],
-          "Duster 85PS (D) / Lodgy (D)": ["AAM-FL-566112060"],
-          "Duster 110PS (D) / Captur / Koleos": ["AAM-PR-574102069"],
-        },
-        "Skoda": {
-          "Octavia (P) / Rapid (P & D) / Fabia (P)": ["AAM-FL-566112060"],
-          "Superb (D) / Octavia (D) / Laura / Yeti / Kodiaq": ["AAM-PR-574102069"],
+          "Santro Xing / i10 / Eon (Petrol)": ["AAM-PR-00042B20R", "AAM-FL-00042B20R", "AAM-GO-00038B20R", "AAM-GO-0BH38B20R", "EXD-ML-38B20R"],
+          "New Santro / Grand i10 / Nios / Aura / Exter (Petrol/CNG)": ["AAM-PR-0000DIN45", "AAM-FL-0000DIN45", "AAM-FL-00042B20L"],
+          "i20 / Venue (Petrol)": ["AAM-PR-0000DIN45", "AAM-FL-0000DIN45", "AAM-PR-0000DIN50"],
+          "Creta / Verna / Alcazar (Petrol)": ["AAM-PR-0000DIN50", "EXD-ML-DIN50", "AAM-FL-0000DIN55"],
+          "i20 / Venue / Creta / Verna (Diesel)": ["AAM-PR-0000DIN60", "AAM-FL-0000DIN55", "AAM-FL-0000DIN65"],
         },
         "Tata": {
-          "Altroz (P) / Nano / Indica (P) / Indigo (P)": ["AAM-PR-00050B20R", "AAM-FL-00042B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"],
-          "Tiago (P) / Tigor (P)": ["AAM-FL-550114042", "EXD-ML-DIN50"],
-          "Nexon (D) / Tiago (D) / Tigor (D) / Zest (D) / Bolt (D)": ["AAM-FL-555112054"],
-          "Harrier (D)": ["AAM-PR-574102069"],
-          "Safari Storme / Hexa / Aria": ["AAM-FL-00105D31L"],
-          "Safari Dicor / Sumo Gold": ["AAM-FL-00105D31R"],
+          "Tiago / Tigor / Punch / Altroz (Petrol/CNG)": ["AAM-PR-0000DIN45", "AAM-FL-0000DIN45", "AAM-PR-0000DIN50"],
+          "Nexon (Petrol)": ["AAM-PR-0000DIN50", "EXD-ML-DIN50", "AAM-FL-0000DIN45"],
+          "Nexon / Altroz (Diesel)": ["AAM-FL-0000DIN55", "AAM-PR-0000DIN60"],
+          "Harrier / Safari New (Diesel)": ["AAM-PR-0000DIN66", "EXD-ML-DIN66", "AAM-FL-0000DIN65"],
+          "Sumo / Safari Dicor / Storme (Diesel)": ["AAM-PR-00095D26R", "AAM-FL-00095D26R", "EXD-ML-95D26R"],
+          "Nano": ["AAM-FL-00042B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"],
+        },
+        "Honda": {
+          "City / Amaze / Jazz / Brio / WR-V / Elevate (Petrol)": ["AAM-PR-00042B20L", "AAM-FL-00042B20L", "AAM-FL-0BH40B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"],
+          "City / Amaze / Jazz / WR-V (Diesel)": ["AAM-FL-00055B24LS", "AAM-GO-00045B24LS", "EXD-ML-55B24LS"],
+          "Civic / CR-V / Accord": ["AAM-FL-00055B24LS", "AAM-PR-00080D23L", "EXD-ML-75D23L"],
         },
         "Toyota": {
-          "Innova (P) / Innova Crysta (P) / Glanza / Etios (P) / Yaris (P) / Corolla (P)": ["AAM-PR-00050B20L", "AAM-FL-00042B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"],
-          "Innova Crysta (D) / Fortuner (D 2017+)": ["AAM-FL-565106590", "EXD-ML-DIN65"],
-          "Innova (Old D) / Qualis": ["AAM-FL-00095D26L"],
-          "Fortuner (D) / Land Cruiser / Prado": ["AAM-FL-00105D31L"],
-          "Fortuner (P 2017)": ["AAM-FL-566112060"],
-          "Etios (D) / Etios Liva (D) / Camry (P)": ["AAM-FL-00080D23L"],
-          "Corolla Altis (D)": ["AAM-FL-0BH90D23L"],
+          "Glanza / Etios / Liva / Urban Cruiser (Petrol)": ["AAM-PR-00042B20L", "AAM-FL-00042B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"],
+          "Hyryder / Corolla Altis": ["AAM-FL-00055B24LS", "AAM-GO-00045B24LS", "EXD-ML-55B24LS"],
+          "Innova / Innova Crysta (Petrol)": ["AAM-PR-00080D23L", "AAM-FL-00080D23L", "EXD-ML-75D23L"],
+          "Innova / Innova Crysta / Fortuner / Hilux (Diesel)": ["AAM-PR-00095D26L", "AAM-FL-00095D26L"],
         },
-        "Volkswagen": {
-          "Polo (P) / Ameo (P) / Vento (2017+ P)": ["AAM-FL-545106036"],
-          "Polo (D) / Vento (D & 1.6 P)": ["AAM-FL-566112060"],
-          "Jetta / Passat": ["AAM-PR-574102069"],
+        "Mahindra": {
+          "Scorpio / Bolero / XUV500 / TUV300 / Marazzo (Diesel)": ["AAM-PR-00095D26R", "AAM-FL-00095D26R", "EXD-ML-95D26R"],
+          "XUV300 / XUV 3XO (Petrol/Diesel)": ["AAM-FL-0000DIN55", "AAM-PR-0000DIN60"],
+          "XUV700 / Scorpio-N / Thar (Petrol/Diesel)": ["AAM-PR-0000DIN66", "EXD-ML-DIN66", "AAM-FL-0000DIN65"],
         },
-        "Volvo": {
-          "S60 (P & D)": ["AAM-PR-574102069"],
-          "XC60 (D)": ["AAM-FL-580112073"],
-          "XC60 D5 (2013)": ["AAM-PR-600109087"],
+        "Kia": {
+          "Sonet / Seltos / Carens (Petrol)": ["AAM-PR-0000DIN45", "AAM-FL-0000DIN45", "AAM-PR-0000DIN50"],
+          "Sonet / Seltos / Carens (Diesel)": ["AAM-PR-0000DIN60", "AAM-FL-0000DIN55", "AAM-FL-0000DIN65"],
+        },
+        "Volkswagen / Skoda": {
+          "Polo / Vento / Rapid / Taigun / Virtus / Kushaq / Slavia (Petrol)": ["AAM-PR-0000DIN50", "EXD-ML-DIN50", "AAM-FL-0000DIN55"],
+          "Polo / Vento / Rapid / Octavia / Superb (Diesel)": ["AAM-FL-0000DIN65", "AAM-PR-0000DIN66", "EXD-ML-DIN66"],
+        },
+        "Renault / Nissan": {
+          "Kwid / Triber / Kiger / Magnite / Micra": ["AAM-PR-0000DIN45", "AAM-FL-0000DIN45", "AAM-PR-0000DIN50"],
+          "Duster / Terrano (Diesel)": ["AAM-PR-0000DIN60", "AAM-FL-0000DIN65", "AAM-PR-0000DIN66"],
+        },
+        "Ford / MG / Jeep": {
+          "EcoSport / Figo / Aspire (Petrol)": ["AAM-PR-0000DIN50", "EXD-ML-DIN50"],
+          "EcoSport / Endeavour / MG Hector / Jeep Compass": ["AAM-FL-0000DIN65", "AAM-PR-0000DIN66", "EXD-ML-DIN66"],
+        },
+        "Mercedes / BMW / Audi / Volvo": {
+          "Compact Luxury (A-Class, CLA, GLA, X1, Audi A3/Q3, XC40)": ["AAM-PR-0000DIN74", "AAM-PR-0000DIN80"],
+          "Mid-Size Luxury (C-Class, E-Class, GLC, 3/5 Series, X3, A4/A6/Q5)": ["AAM-PR-0000DIN80", "AAM-PR-00DIN100"],
+          "Flagship Luxury (S-Class, GLE, GLS, 7 Series, X5, Q7, Range Rover)": ["AAM-PR-00DIN100", "AAM-PR-0000DIN80"],
         },
       },
       "2-Wheeler": {
-        "Bajaj": {
-          "Pulsar 125 / 150 / NS160 / Avenger 150 / 160 / Platina ES / CT100 ES / Discover ES": ["AAM-2W-APBTZ5L", "EXD-2W-XLTZ5"],
-          "Pulsar 220F / NS200 / RS200 / 180F / Dominar 250 / 400 / Avenger 220": ["AAM-2W-APBTZ9R", "EXD-2W-XLTZ9"],
-          "Boxer / Platina / CT100 / Caliber (Kick-Start)": ["AAM-2W-APBTX25"],
-        },
-        "Benelli": { "Imperiale 400 / TNT 300 / 302R / TRK 502": ["AAM-2W-APBTZ9R", "EXD-2W-XLTZ9"] },
-        "Hero": {
-          "Splendor+ / HF Deluxe / Passion Pro / Glamour / Super Splendor (ES)": ["AAM-2W-APBTZ4L", "EXD-2W-XLTZ4"],
-          "Destini 125 / Pleasure+ / Maestro Edge / Glamour BS6 / Xtreme": ["AAM-2W-APBTZ5L", "EXD-2W-XLTZ5"],
-          "Xpulse 200 / Karizma ZMR / CBZ Xtreme (ES)": ["AAM-2W-APBTZ7L"],
-          "Splendor / CD Dawn / Passion (Kick-Start)": ["AAM-2W-APBTX25"],
-        },
         "Honda": {
-          "Activa 3G / 4G / 5G / 6G / Dio / Aviator / Grazia / Shine / Livo / SP125 (ES)": ["AAM-2W-APBTZ4L", "EXD-2W-XLTZ4"],
-          "Activa 125 BS6 / Grazia BS6": ["AAM-2W-APBTZ5L", "EXD-2W-XLTZ5"],
-          "Activa / Dio (pre-2012)": ["AAM-2W-APBTX50"],
-          "Hornet 160 / Unicorn BS6 / X-Blade / CBR 250R / CB300R": ["AAM-2W-APBTZ7L"],
-        },
-        "Jawa": { "Jawa / Forty Two / Perak": ["AAM-2W-APBTZ9R", "EXD-2W-XLTZ9"] },
-        "Kinetic": { "Kinetic Honda / Blaze / Nova": ["AAM-2W-APBTX50"] },
-        "KTM": { "Duke 125 / 200 / 250 / 390 / RC Series": ["AAM-2W-APBTZ9R", "EXD-2W-XLTZ9"] },
-        "LML": { "Freedom / Adreno (KS)": ["AAM-2W-APBTX25"], "Supremo (ES)": ["AAM-2W-APBTX50"] },
-        "Mahindra": { "Gusto 110 / Centuro": ["AAM-2W-APBTZ5L"], "Gusto 125 / Centuro NXT": ["AAM-2W-APBTZ7L"] },
-        "Piaggio / Vespa / Aprilia": {
-          "Vespa (ES)": ["AAM-2W-APBTX50"],
-          "Aprilia SR 125 / SR 150 (ES)": ["AAM-2W-APBTZ5L"],
-        },
-        "Royal Enfield": {
-          "Classic 350 / Bullet 350 ES / Electra ES / Thunderbird / Himalayan 410": ["AAM-2W-APBTZ9R", "EXD-2W-XLTZ9"],
-          "Bullet 350 / 500 (Kick-Start)": ["AAM-2W-APBTX50"],
-        },
-        "Suzuki": {
-          "Access 125 BS6 / Burgman Street 125 / Gixxer 150 BS6": ["AAM-2W-APBTZ4L", "EXD-2W-XLTZ4"],
-          "Access 125 (Old) / Swish 125 / Hayate": ["AAM-2W-APBTX50"],
-          "Gixxer 250 / SF 250 BS6": ["AAM-2W-APBTZ7L"],
+          "Activa 3G / 4G / 5G / 6G / Dio / Aviator / Shine ES": ["AAM-2W-APBTZ4L", "EXD-2W-XLTZ4"],
+          "Activa 125 BS6 / Grazia / SP 125 / Livo": ["AAM-2W-APBTZ5L", "EXD-2W-XLTZ5", "AAM-2W-APBTZ4L"],
+          "Unicorn BS6 / Hornet 160 / Hornet 2.0 / CB200X": ["AAM-2W-APBTZ7L", "AAM-2W-APBTZ5L"],
+          "Shine Kick-Start (KS)": ["AAM-2W-APBTX25"],
         },
         "TVS": {
-          "Jupiter BS6 / Ntorq 125 BS6 / Radeon BS6 / Star City+ BS6": ["AAM-2W-APBTZ5L", "EXD-2W-XLTZ5"],
-          "Jupiter BS4 / Ntorq BS4 / Scooty Pep+ / Zest 110": ["AAM-2W-APBTX50"],
-          "XL100 i-Touch Start / Radeon BS4": ["AAM-2W-APBTZ4L", "EXD-2W-XLTZ4"],
-          "Apache RTR 160 / 180 / 200 4V": ["AAM-2W-APBTZ7L"],
-          "Apache RTR BS6 / RR 310": ["AAM-2W-APBTZ9R", "EXD-2W-XLTZ9"],
+          "Jupiter / Ntorq 125 / Scooty Pep+ / Zest / Raider 125": ["AAM-2W-APBTZ5L", "EXD-2W-XLTZ5", "AAM-2W-APBTZ4L"],
+          "Apache RTR 160 / 180 / 200 4V / Ronin": ["AAM-2W-APBTZ7L", "AAM-2W-APBTZ9R", "EXD-2W-XLTZ9"],
+          "Star City / Sport / Radeon (Kick-Start)": ["AAM-2W-APBTX25", "AAM-2W-APBTZ4L"],
+        },
+        "Bajaj": {
+          "Pulsar 125 / 150 / NS160 / Platina ES / Avenger 160": ["AAM-2W-APBTZ5L", "EXD-2W-XLTZ5", "AAM-2W-APBTZ7L"],
+          "Pulsar 220F / NS200 / RS200 / Dominar 250 / 400": ["AAM-2W-APBTZ9R", "EXD-2W-XLTZ9"],
+          "CT100 / Platina (Kick-Start)": ["AAM-2W-APBTX25"],
+        },
+        "Hero": {
+          "Splendor+ ES / HF Deluxe ES / Passion Pro / Glamour": ["AAM-2W-APBTZ4L", "EXD-2W-XLTZ4"],
+          "Destini 125 / Pleasure+ / Maestro Edge": ["AAM-2W-APBTZ5L", "EXD-2W-XLTZ5"],
+          "Xpulse 200 / Xtreme 160R / Karizma": ["AAM-2W-APBTZ7L", "AAM-2W-APBTZ5L"],
+          "Splendor / Passion (Kick-Start)": ["AAM-2W-APBTX25"],
+        },
+        "Suzuki": {
+          "Access 125 BS6 / Burgman Street / Avenis": ["AAM-2W-APBTZ4L", "EXD-2W-XLTZ4", "AAM-2W-APBTZ5L"],
+          "Access 125 (Old Model)": ["AAM-2W-APBTX50", "AAM-2W-APBTZ5L"],
+          "Gixxer 155 / Gixxer SF 250 / V-Strom SX": ["AAM-2W-APBTZ7L", "AAM-2W-APBTZ5L"],
         },
         "Yamaha": {
-          "FZ V3 BS6 / FZS V3 / MT-15 / R15 V3 BS6": ["AAM-2W-APBTZ5L", "EXD-2W-XLTZ5"],
-          "Fascino 125 / RayZR 125 / FZ16 / FZS": ["AAM-2W-APBTX50"],
-          "FZ 25 / FZS 25 (250cc)": ["AAM-2W-APBTZ7L"],
-          "RX100 / RX135 / Crux": ["AAM-2W-APBTX25"],
+          "FZ V3 / R15 V3 / R15 V4 / MT-15 / Fascino / RayZR": ["AAM-2W-APBTZ5L", "EXD-2W-XLTZ5"],
+          "FZ25 / Aerox 155": ["AAM-2W-APBTZ7L"],
+        },
+        "Royal Enfield": {
+          "Classic 350 / Bullet 350 ES / Meteor 350 / Hunter 350 / Himalayan": ["AAM-2W-APBTZ9R", "EXD-2W-XLTZ9"],
+        },
+        "KTM / Jawa / Vespa / Aprilia": {
+          "KTM Duke / RC 200 / 250 / 390 / Jawa / Yezdi": ["AAM-2W-APBTZ9R", "EXD-2W-XLTZ9"],
+          "Vespa 125/150 / Aprilia SR125/160": ["AAM-2W-APBTX50", "AAM-2W-APBTZ5L"],
         },
       },
       "Commercial": {
-        "3-Wheelers (Bajaj / Piaggio / TVS / Atul / Mahindra)": {
-          "Bajaj RE / Maxima / Piaggio Ape CNG / TVS King / Atul Shakti CNG": ["AAM-FR-0FR300RMF"],
-          "Piaggio Ape Diesel / Mahindra Alfa / Champion / Atul Diesel 3W": ["AAM-BL-00BL600RMF"],
+        "3-Wheelers (Auto Rickshaw)": {
+          "Bajaj RE Compact (Petrol / CNG / LPG) / TVS King": ["AAM-FR-0FR300RMF", "AAM-GO-00038B20R"],
+          "Piaggio Ape City / Xtra (Diesel) / Bajaj Maxima Diesel / Mahindra Alfa / Atul Gem": ["AAM-BL-00BL600RMF", "AAM-BL-00BL700LMF"],
         },
-        "Ashok Leyland": {
-          "Dost / Dost+ / CNG": ["AAM-BL-00BL600RMF"],
-          "Partner / Mitr Non-AC": ["AAM-HW-HC620D31R"],
-          "Boss / Ecomet / 1618 (100Ah)": ["AAM-HW-NT700E41R"],
-          "2518 / 3518 / 4923 Trucks (120Ah)": ["AAM-HW-NT800F51R"],
-          "Viking / Lynx / Captain / Buses (150Ah)": ["AAM-HW-NTX00D04R"],
+        "LCV / Pickup / Mini Truck": {
+          "Tata Ace Gold / Magic / Intra / Mahindra Bolero Pickup / Supro / Ashok Leyland Dost": ["AAM-BL-00BL700LMF", "AAM-BL-00BL600RMF", "AAM-PR-00095D26R"],
+          "Tata 407 / 709 / Eicher Pro / Force Traveller / Bada Dost": ["AAM-HW-0HW1000RMF", "AAM-FL-00105D31R"],
         },
-        "BharatBenz": {
-          "914R / 1214R / 1617R": ["AAM-HW-HC620D31R"],
-          "2523R / 3128C / 4023TT (120Ah)": ["AAM-HW-NT800F51R"],
-          "Heavy Haulage / Tippers / Buses (150Ah)": ["AAM-HW-NTX00D04R"],
+        "Tractors": {
+          "Mahindra / Swaraj / Sonalika / John Deere / Massey Ferguson / Eicher": ["AAM-HR-00HR800RMF", "AAM-HW-0HW1000RMF"],
         },
-        "Commercial LCV (Tata / Mahindra / Maruti)": {
-          "Tata Ace / Ace HT / Magic": ["AAM-BL-00BL400LMF"],
-          "Maruti Super Carry (P/CNG/D)": ["AAM-GO-00038B20R"],
-          "Tata Super Ace / Mahindra Loadking / Bolero Pickup": ["AAM-BL-00BL700RMF"],
-          "Tata 407 / 207 / Force Traveller": ["AAM-HW-HC620D31R"],
-          "Tata 709 / 909 / 1613 / LPT (100Ah–120Ah)": ["AAM-HW-NT700E41R", "AAM-HW-NT800F51R"],
-          "Tata Heavy LPT / LPK / CNG Bus (150Ah)": ["AAM-HW-NTX00D04R"],
-        },
-        "Earthmovers & Cranes (JCB / CAT / BEML / ACE)": {
-          "JCB 2DX / 3DXL / ACE Cranes (80–100Ah)": ["AAM-HW-HC620D31R", "AAM-HW-NT700E41R"],
-          "JCB 3DX / 4DX / CAT 424B (120Ah)": ["AAM-HW-NT800F51R"],
-          "Kobelco / Komatsu / BEML Heavy (150–180Ah)": ["AAM-HW-NTX00D04R", "AAM-HW-HC180D04R"],
-        },
-        "Gensets (Kirloskar / Cummins / Mahindra / Greaves)": {
-          "5 KVA Gensets": ["AAM-BL-00BL700RMF"],
-          "10 KVA – 63 KVA Gensets": ["AAM-HW-NT700E41R"],
-          "75 KVA – 140 KVA Gensets": ["AAM-HW-NT800F51R"],
-          "160 KVA – 400 KVA Gensets": ["AAM-HW-NTX00D04R"],
-          "Above 400 KVA Gensets": ["AAM-HW-HC180D04R"],
-        },
-        "Tractors (Mahindra / Sonalika / Escorts / Eicher / John Deere / TAFE)": {
-          "25 HP – 50 HP Tractors (75Ah)": ["AAM-HR-TR500D31R"],
-          "55 HP – 90 HP Heavy Tractors (100Ah)": ["AAM-HW-NT700E41R"],
-        },
-        "VE-Eicher & Volvo Trucks": {
-          "Eicher 10.50 – 11.12 / Starline Bus": ["AAM-HW-HC620D31R"],
-          "Eicher 20.16 / 30.25 / Terra": ["AAM-HW-NT800F51R"],
-          "Volvo B9R / B11R / FMX": ["AAM-HW-HC180D04R"],
+        "Heavy Trucks, Buses, JCB & Gensets": {
+          "Tata LPT / Ashok Leyland Trucks / JCB 3DX": ["AAM-HW-0HW1300RMF", "AAM-HW-0HW1500RMF"],
+          "Multi-Axle Trucks / AC Buses / Industrial DG Gensets": ["AAM-HW-0HW1500RMF", "AAM-HW-0HW1800RMF"],
         },
       },
     };
@@ -1289,39 +1259,77 @@
       return div;
     }
 
+    function handleImgFallback(imgEl, title, sub) {
+      const list = (imgEl.dataset.fallbacks || "").split(",").map((s) => s.trim()).filter(Boolean);
+      const idx = Number(imgEl.dataset.fbIdx || 0);
+      if (idx < list.length) {
+        imgEl.dataset.fbIdx = String(idx + 1);
+        const nextSrc = list[idx];
+        if (imgEl.parentElement && imgEl.parentElement.classList.contains("bg-black") && !nextSrc.includes("pro-bike") && !nextSrc.includes("pro-rider")) {
+          imgEl.parentElement.classList.remove("bg-black");
+          imgEl.parentElement.classList.add("bg-white");
+        }
+        imgEl.src = nextSrc;
+      } else {
+        imgEl.onerror = null;
+        imgEl.replaceWith(createImgFallback(title, sub));
+      }
+    }
+
     function getProductImageConfig(item) {
       if (item.imageUrl && String(item.imageUrl).trim()) {
-        return { src: String(item.imageUrl).trim(), fit: "contain", bg: "bg-white" };
+        return { src: String(item.imageUrl).trim(), fallbacks: ["images/amaron-go.jpg", "images/exide-mileage.jpg"], fit: "contain", bg: "bg-white" };
       }
-      if (item.isService || item.category === "Services") {
-        return item.id.includes("JUMP") ? SERIES_IMAGES["SERVICE:JUMP"] : SERIES_IMAGES["SERVICE:INVERTER"];
-      }
-      const key = `${String(item.brand || "").toUpperCase()}:${String(item.series || "").toUpperCase()}`;
-      if (SERIES_IMAGES[key]) return SERIES_IMAGES[key];
+      const brand = String(item.brand || "").toUpperCase();
+      const series = String(item.series || "").toUpperCase();
+      const model = String(item.model || "").toUpperCase();
+      const cat = String(item.category || "");
 
-      if (String(item.brand).toLowerCase() === "exide") {
-        if (item.category === "2-Wheeler") return SERIES_IMAGES["EXIDE:XPLORE"];
-        if (item.category === "Home Inverter") return SERIES_IMAGES["EXIDE:INVATUBULAR"];
+      if (item.isService || cat === "Services") {
+        return (String(item.id || "").toUpperCase().includes("JUMP") || model.includes("JUMP"))
+          ? SERIES_IMAGES["SERVICE:JUMP"]
+          : SERIES_IMAGES["SERVICE:INVERTER"];
+      }
+
+      const exactKey = `${brand}:${series}`;
+      if (SERIES_IMAGES[exactKey]) return SERIES_IMAGES[exactKey];
+
+      if (brand.includes("EXIDE")) {
+        if (cat === "2-Wheeler" || series.includes("XPLORE") || model.includes("XPLORE")) return SERIES_IMAGES["EXIDE:XPLORE"];
+        if (cat === "Home Inverter" || series.includes("INVA") || series.includes("TUBULAR") || model.includes("INVA")) return SERIES_IMAGES["EXIDE:INVATUBULAR"];
         return SERIES_IMAGES["EXIDE:MILEAGE"];
       }
-      if (item.category === "2-Wheeler") return SERIES_IMAGES["AMARON:PRO RIDER"];
-      if (item.category === "Home Inverter") return SERIES_IMAGES["AMARON:CURRENT"];
+
+      if (cat === "2-Wheeler" || series.includes("RIDER") || model.includes("RIDER")) return SERIES_IMAGES["AMARON:PRO RIDER"];
+      if (cat === "Home Inverter" || series.includes("CURRENT") || model.includes("CURRENT")) return SERIES_IMAGES["AMARON:CURRENT"];
+      if (series.includes("HIWAY") || series.includes("HI-WAY") || model.includes("HIWAY")) return SERIES_IMAGES["AMARON:HIWAY"];
+      if (series.includes("HARVEST") || model.includes("HARVEST")) return SERIES_IMAGES["AMARON:HARVEST"];
+      if (series.includes("BLACK") || series.includes("FRESH") || model.includes("BLACK")) return SERIES_IMAGES["AMARON:BLACK"];
+      if (series.includes("FLO") || model.includes("FLO")) return SERIES_IMAGES["AMARON:FLO"];
+      if (series.includes("GO") || model.includes(" GO ")) return SERIES_IMAGES["AMARON:GO"];
       return SERIES_IMAGES["AMARON:PRO"];
     }
 
     function getCardImageHTML(item) {
       const cfg = getProductImageConfig(item);
       const isCover = cfg.fit === "cover";
+      const isService = Boolean(item.isService || item.category === "Services");
       const padClass = isCover ? "" : "p-2.5";
       const imgClass = isCover ? "w-full h-full object-cover" : "max-h-full max-w-full object-contain";
       const safeTitle = `${item.brand} ${item.series}`.replace(/'/g, "");
       const safeSub = `${item.ah}`.replace(/'/g, "");
+      const fallbackAttr = (cfg.fallbacks || []).join(",");
+      const repBadge = isService
+        ? ""
+        : `<span class="absolute bottom-1.5 right-2 text-[9px] font-semibold px-1.5 py-0.5 rounded bg-white/85 text-slate-500 border border-slate-200/70 backdrop-blur-xs">*Representative image</span>`;
 
       return `
-        <div class="h-36 sm:h-40 rounded-xl ${cfg.bg} border border-slate-100 flex items-center justify-center ${padClass} overflow-hidden">
+        <div class="relative h-36 sm:h-40 rounded-xl ${cfg.bg} border border-slate-100 flex items-center justify-center ${padClass} overflow-hidden">
           <img src="${cfg.src}" alt="${item.model}" loading="lazy"
+               data-fallbacks="${fallbackAttr}"
                class="${imgClass}"
-               onerror="this.replaceWith(createImgFallback('${safeTitle}', '${safeSub}'))" />
+               onerror="handleImgFallback(this, '${safeTitle}', '${safeSub}')" />
+          ${repBadge}
         </div>`;
     }
 
@@ -1388,8 +1396,6 @@
           bannerEl.classList.remove("hidden");
         }
 
-        // Smart merge: update prices/warranties for matching items & append new sheet items,
-        // without wiping out built-in 2W/3W/Commercial models if the Sheet is older.
         if (Array.isArray(data.catalogue) && data.catalogue.length > 0) {
           const merged = [...CATALOGUE];
           data.catalogue.forEach((sheetItem) => {
@@ -1398,7 +1404,7 @@
               merged[idx] = {
                 ...merged[idx],
                 ...sheetItem,
-                id: merged[idx].id, // keep canonical ID for VEHICLE_DB matching
+                id: merged[idx].id,
                 fits: sheetItem.fits || merged[idx].fits,
               };
             } else {
@@ -1873,14 +1879,12 @@
     }
 
     function getFilteredCatalogue() {
-      // 1. Exact vehicle dropdown match (uses smart part-code matching so Sheet IDs always match)
       if (state.finderAllowedIds && state.finderAllowedIds.length > 0) {
         return CATALOGUE.filter((item) =>
           state.finderAllowedIds.some((allowedId) => partCodesMatch(item.id, allowedId))
         );
       }
 
-      // 2. Category + brand + series + smart multi-word search
       const inCategory = CATALOGUE.filter((item) => {
         if (item.category !== state.category) return false;
         if (state.currentPage === "commercial" && !["HIWAY", "HARVEST", "BLACK", "FRESH"].includes(item.series) && !state.searchQuery) {
@@ -1892,7 +1896,6 @@
         return true;
       });
 
-      // 3. Cross-category fallback: if user typed a bike/3W/inverter model while on another tab
       if (inCategory.length === 0 && state.searchQuery && state.searchQuery.length >= 2) {
         return CATALOGUE.filter((item) => {
           if (state.brandFilter !== "All" && item.brand !== state.brandFilter) return false;
