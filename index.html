@@ -180,7 +180,7 @@
         </div>
       </div>
 
-      <!-- Real AARS Enterprise Storefront Photo (Top-Cropped to Highlight GST Signage & Amaron Display) -->
+      <!-- Real AARS Enterprise Storefront Photo -->
       <div class="lg:col-span-5">
         <div class="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/25 bg-slate-900">
           <div class="relative h-64 sm:h-72 lg:h-80 w-full overflow-hidden">
@@ -193,7 +193,6 @@
               <div class="text-xs text-slate-300 mt-1">153A, APC Road, Kolkata – 700006</div>
               <div class="text-[11px] text-slate-400 mt-2">Upload <code class="text-emerald-300">images/storefront.png</code> to GitHub to display your real shopfront photo.</div>
             </div>
-            <!-- Bottom Gradient Overlay with Verified Store Badge -->
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent p-3.5 sm:p-4">
               <div class="flex items-center justify-between gap-2">
                 <div>
@@ -250,7 +249,7 @@
           <h2 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
             <span>🎯</span><span>Find Your Exact Battery in 10 Seconds</span>
           </h2>
-          <p class="text-xs text-slate-500">Official Amaron Application Chart database — 30 Car brands, 14 Two-Wheeler brands &amp; Commercial vehicles.</p>
+          <p class="text-xs text-slate-500">Official Amaron Application Chart database — 30 Car brands, 14 Two-Wheeler brands &amp; Commercial/3W vehicles.</p>
         </div>
         <button type="button" onclick="finderReset()"
                 class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition cursor-pointer">
@@ -285,15 +284,15 @@
         </div>
       </div>
 
-      <!-- Unlisted Vehicle Safe Fallback Bar (Old Code Search + Real Photo Guide) -->
+      <!-- Unlisted Vehicle Safe Fallback Bar -->
       <div id="unlistedFallbackBar" class="bg-amber-50/80 border border-amber-200 rounded-xl p-3 flex flex-col md:flex-row md:items-center justify-between gap-2.5">
         <div class="text-[11px] sm:text-xs text-amber-950 font-semibold">
-          <span class="font-black">Don't see your vehicle?</span> Type the code printed on your current battery (e.g., <span class="font-mono font-bold">38B20L</span>, <span class="font-mono font-bold">DIN55</span>, <span class="font-mono font-bold">TZ4L</span>) OR send us a quick photo for a 100% accurate match:
+          <span class="font-black">Don't see your vehicle?</span> Type your vehicle name or old battery code (e.g., <span class="font-mono font-bold">Activa</span>, <span class="font-mono font-bold">Bajaj RE</span>, <span class="font-mono font-bold">38B20L</span>, <span class="font-mono font-bold">TZ4L</span>) OR send a photo:
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <input id="finderCodeInput" type="text" oninput="finderSearchByCode(this.value)"
-                 placeholder="Old battery code..."
-                 class="w-36 sm:w-44 px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-mono uppercase focus:border-[#0F3D99] outline-none" />
+                 placeholder="Model or battery code..."
+                 class="w-40 sm:w-48 px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-semibold focus:border-[#0F3D99] outline-none" />
           <button type="button" onclick="openPhotoGuideModal()"
                   class="px-3.5 py-2 rounded-xl bg-[#009944] hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer whitespace-nowrap shadow-xs">
             📸 Send Photo
@@ -302,7 +301,7 @@
       </div>
     </section>
 
-    <!-- ==================== HOME PAGE: DEDICATED CATEGORY SHORTCUT CARDS (REAL PHOTOS) ==================== -->
+    <!-- ==================== HOME PAGE: DEDICATED CATEGORY SHORTCUT CARDS ==================== -->
     <section id="homeCategoryCards" class="space-y-3">
       <div class="flex items-center justify-between px-1">
         <h3 class="text-sm sm:text-base lg:text-lg font-black text-slate-900">Browse by Dedicated Category</h3>
@@ -402,7 +401,7 @@
       </div>
     </section>
 
-    <!-- ==================== DEDICATED CATALOGUE VIEW (CAR / 2W / COMMERCIAL / INVERTER / SERVICES) ==================== -->
+    <!-- ==================== DEDICATED CATALOGUE VIEW ==================== -->
     <div id="cataloguePageWrapper" class="hidden space-y-4">
 
       <!-- Active Vehicle Match Banner -->
@@ -422,7 +421,7 @@
         </button>
       </div>
 
-      <!-- Full Browse Controls (Auto-Collapsed When Exact Vehicle Match Is Active) -->
+      <!-- Full Browse Controls -->
       <div id="catalogueBrowseControls" class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-xs space-y-3">
         <!-- Category Tabs -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl">
@@ -437,7 +436,7 @@
           <div class="relative flex-1">
             <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔎</span>
             <input id="searchInput" type="text" oninput="handleSearchInput(this.value)"
-                   placeholder="Search car, bike, part code (e.g. Swift, Activa, 40B20L, DIN55, 150Ah)..."
+                   placeholder="Search car, bike, 3W or part code (e.g. Swift, Activa 6G, Bajaj RE, TZ4L, DIN55)..."
                    class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#0F3D99] text-xs sm:text-sm font-medium outline-none" />
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -484,7 +483,6 @@
     <!-- ==================== DEDICATED POLICIES & TERMS PAGE ==================== -->
     <section id="policiesPageView" class="hidden space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- 1. Delivery Time & Distance Charges -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2.5">
           <div class="flex items-center gap-2">
             <span class="text-xl">⏱️</span>
@@ -506,7 +504,6 @@
           </ul>
         </div>
 
-        <!-- 2. Cancellation & Refund Policy -->
         <div class="bg-white rounded-2xl border border-red-200 p-5 shadow-xs space-y-2.5">
           <div class="flex items-center gap-2">
             <span class="text-xl">🚫</span>
@@ -519,7 +516,6 @@
           </ul>
         </div>
 
-        <!-- 3. Wrong Battery / Vehicle Model Re-Visit Policy -->
         <div class="bg-white rounded-2xl border border-amber-200 p-5 shadow-xs space-y-2.5">
           <div class="flex items-center gap-2">
             <span class="text-xl">🔁</span>
@@ -535,7 +531,6 @@
           </ul>
         </div>
 
-        <!-- 4. Pricing, Warranty & Privacy Policy -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2.5">
           <div class="flex items-center gap-2">
             <span class="text-xl">🛡️</span>
@@ -658,7 +653,6 @@
       </div>
       <div class="p-5 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <!-- Real Good Top-View Photo -->
           <div class="rounded-2xl border-2 border-emerald-400 bg-emerald-50/60 p-3 space-y-2">
             <div class="text-xs font-black text-emerald-800">✅ PERFECT TOP-VIEW PHOTO</div>
             <div class="h-36 rounded-xl overflow-hidden bg-slate-900 border border-emerald-300">
@@ -674,7 +668,6 @@
             </ul>
           </div>
 
-          <!-- What to Avoid Checklist -->
           <div class="rounded-2xl border-2 border-rose-200 bg-rose-50/60 p-3 flex flex-col justify-between space-y-2">
             <div class="text-xs font-black text-rose-800">❌ PLEASE AVOID</div>
             <div class="space-y-2 text-[11px] text-rose-950 font-semibold">
@@ -756,10 +749,8 @@
       </div>
 
       <div class="p-5 overflow-y-auto space-y-4">
-        <!-- Bill Summary Box -->
         <div id="checkoutBillBox" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2 text-xs"></div>
 
-        <!-- Customer Form -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Customer Name *</label>
@@ -797,7 +788,6 @@
           <textarea id="coAddress" rows="2" placeholder="Flat / House No., Street, Landmark..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold outline-none focus:border-[#0F3D99]"></textarea>
         </div>
 
-        <!-- GPS Distance Pin Button -->
         <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div class="text-[11px] text-slate-700 font-semibold">
             <span id="coGpsStatus">📍 Share live GPS pin to calculate exact distance from 153A APC Road.</span>
@@ -808,7 +798,6 @@
           </button>
         </div>
 
-        <!-- Mandatory Cancellation & Re-Visit Policy Checkbox -->
         <label class="flex items-start gap-2.5 bg-red-50/80 border border-red-200 rounded-xl p-3 cursor-pointer">
           <input id="coPolicyAgree" type="checkbox" onchange="updateCheckoutPayBtnState()" class="mt-0.5 w-4 h-4 accent-red-600 shrink-0 cursor-pointer" />
           <span class="text-[11px] leading-relaxed text-red-950 font-semibold">
@@ -816,7 +805,6 @@
           </span>
         </label>
 
-        <!-- Action Buttons -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
           <button id="coRazorpayBtn" type="button" disabled onclick="startRazorpayPayment()"
                   class="py-3.5 px-4 rounded-xl bg-[#0F3D99] hover:bg-[#0B2A6F] disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-black shadow-md transition cursor-pointer">
@@ -885,7 +873,6 @@
       km20plus: 250,
     };
 
-    // Real Product Photo Mapping (Upload these files to /images/ in your GitHub repo)
     const SERIES_IMAGES = {
       "AMARON:PRO": { src: "images/amaron-pro.jpg", fit: "contain", bg: "bg-white" },
       "AMARON:FLO": { src: "images/amaron-flo.jpg", fit: "contain", bg: "bg-white" },
@@ -921,7 +908,7 @@
       { id: "AAM-PR-0055B24LS", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 55B24LS (45Ah)", ah: "45Ah", mrp: 6950, rebate: 1150, warranty: "66 Months (36F+30P)", fits: "Honda City (D), Amaze (D), Civic, Accord, CR-V, WR-V (D), Corolla Altis, Accent" },
       { id: "AAM-FL-00050B24L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 50B24L (45Ah)", ah: "45Ah", mrp: 6350, rebate: 1100, warranty: "60 Months (30F+30P)", fits: "Celerio (D), Baleno RS, Magnite, Triber RXZ, Versa" },
 
-      // --- DIN SERIES (EUROPEAN, DIESEL & LUXURY CARS) ---
+      // --- DIN SERIES ---
       { id: "AAM-FL-545106036", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN45 (45Ah)", ah: "45Ah", mrp: 6800, rebate: 1150, warranty: "60 Months (30F+30P)", fits: "VW Polo (P), Ameo (P), Ford Figo/EcoSport (pre-2016), Fiat Punto/Linea (P)" },
       { id: "AAM-FL-550114042", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN50 (50Ah)", ah: "50Ah", mrp: 7450, rebate: 1300, warranty: "60 Months (30F+30P)", fits: "Swift/Dzire/Baleno/Brezza/Ertiga/Ciaz (D), Seltos (P), Sonet, Tiago/Tigor (P), Duster (P)" },
       { id: "AAM-FL-555112054", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN55 (55Ah)", ah: "55Ah", mrp: 7950, rebate: 1400, warranty: "60 Months (30F+30P)", fits: "Tata Nexon (D), Tiago/Tigor (D), Ford EcoSport (D), Freestyle (D), Aveo, Platinum Etios (D)" },
@@ -931,7 +918,7 @@
       { id: "AAM-FL-580112073", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN80 (80Ah)", ah: "80Ah", mrp: 12400, rebate: 2150, warranty: "60 Months (30F+30P)", fits: "BMW X1/X4, Mercedes A-Class, Volvo XC60, Chevrolet Cruze/Captiva, Fortuner AT (P)" },
       { id: "AAM-PR-600109087", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN100 (100Ah)", ah: "100Ah", mrp: 15950, rebate: 2650, warranty: "66 Months (36F+30P)", fits: "Mercedes C/E/S/GL Class, BMW 3/5/7 Series & X5/X7, Audi A4/A6/Q5/Q7, Jaguar XF/XE/F-Pace, Porsche" },
 
-      // --- HEAVY SUV / MUV / COMMERCIAL ---
+      // --- HEAVY SUV / MUV ---
       { id: "AAM-FL-00080D23L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 80D23L (55Ah)", ah: "55Ah", mrp: 7650, rebate: 1350, warranty: "60 Months (30F+30P)", fits: "MG Hector, Toyota Etios (D), Etios Liva (D), Camry (P)" },
       { id: "AAM-FL-0BH90D23L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO BH90D23L (70Ah)", ah: "70Ah", mrp: 8850, rebate: 1650, warranty: "60 Months (30F+30P)", fits: "Hyundai Creta (D), Elite i20 (D), Verna (D), Elantra (D), Corolla Altis (D), Outlander" },
       { id: "AAM-FL-00095D26R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 95D26R (65Ah)", ah: "65Ah", mrp: 8650, rebate: 1650, warranty: "60 Months (30F+30P)", fits: "Mahindra Scorpio, Bolero, Thar, Xylo, Tavera, Ambassador (P), Tata Indica/Manza (D)" },
@@ -942,8 +929,8 @@
       { id: "AAM-FL-00135D31R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 135D31R (90Ah)", ah: "90Ah", mrp: 11450, rebate: 2250, warranty: "60 Months (30F+30P)", fits: "Mahindra XUV500 (D), TUV300 AT, Rexton, Mercedes 100/140" },
 
       // --- COMMERCIAL / TRACTOR / 3W / GENSET ---
-      { id: "AAM-FR-0FR300RMF", brand: "Amaron", series: "FRESH", category: "4-Wheeler", model: "Amaron FRESH FR300RMF (32Ah)", ah: "32Ah", mrp: 3850, rebate: 750, warranty: "12 Months Free", fits: "Bajaj RE / Maxima 3-Wheeler, TVS King, Atul Shakti CNG" },
-      { id: "AAM-BL-00BL600RMF", brand: "Amaron", series: "BLACK", category: "4-Wheeler", model: "Amaron BLACK BL600RMF (60Ah)", ah: "60Ah", mrp: 6450, rebate: 1450, warranty: "18 Months Free", fits: "Ashok Leyland Dost, Mahindra Alfa/Champion/Gio/Maxximo, Atul Diesel 3W" },
+      { id: "AAM-FR-0FR300RMF", brand: "Amaron", series: "FRESH", category: "4-Wheeler", model: "Amaron FRESH FR300RMF (32Ah)", ah: "32Ah", mrp: 3850, rebate: 750, warranty: "12 Months Free", fits: "Bajaj RE / Maxima 3-Wheeler, Piaggio Ape CNG, TVS King, Atul Shakti CNG, Auto Rickshaw" },
+      { id: "AAM-BL-00BL600RMF", brand: "Amaron", series: "BLACK", category: "4-Wheeler", model: "Amaron BLACK BL600RMF (60Ah)", ah: "60Ah", mrp: 6450, rebate: 1450, warranty: "18 Months Free", fits: "Ashok Leyland Dost, Piaggio Ape Diesel 3W, Mahindra Alfa/Champion/Gio/Maxximo, Atul Diesel 3W" },
       { id: "AAM-BL-00BL700RMF", brand: "Amaron", series: "BLACK", category: "4-Wheeler", model: "Amaron BLACK BL700RMF (65Ah)", ah: "65Ah", mrp: 6950, rebate: 1600, warranty: "18 Months Free", fits: "Tata Super Ace, Mahindra Bolero Pickup / Loadking, 5 KVA Gensets" },
       { id: "AAM-HR-TR500D31R", brand: "Amaron", series: "HARVEST", category: "4-Wheeler", model: "Amaron HARVEST 75Ah Tractor", ah: "75Ah", mrp: 8250, rebate: 1950, warranty: "36 Months (18F+18P)", fits: "Eicher, Escorts Farmtrac, Sonalika, Mahindra Yuvo, Massey Ferguson, New Holland Tractors" },
       { id: "AAM-HW-HC620D31R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY 80Ah Commercial", ah: "80Ah", mrp: 8650, rebate: 2000, warranty: "24 Months (18F+6P)", fits: "Tata 407/207, Ashok Leyland Partner, Eicher 10.50–11.12, SML Isuzu, Force Traveller" },
@@ -952,7 +939,7 @@
       { id: "AAM-HW-NTX00D04R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY 150Ah Heavy Truck", ah: "150Ah", mrp: 14650, rebate: 3650, warranty: "24 Months (18F+6P)", fits: "BharatBenz Trucks, Ashok Leyland Buses, Tata LPT 2518/3118, Kobelco/CAT, 160–400 KVA Gensets" },
       { id: "AAM-HW-HC180D04R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", model: "Amaron HIWAY 180Ah Volvo/Genset", ah: "180Ah", mrp: 17450, rebate: 4400, warranty: "24 Months (18F+6P)", fits: "Volvo B9R/B11R/FMX, Komatsu Dumpers, 250–625 KVA Heavy Gensets" },
 
-      // --- 4-WHEELER EXIDE (MILEAGE) ---
+      // --- 4-WHEELER EXIDE ---
       { id: "EXD-ML-38B20L", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MRED38B20L (35Ah)", ah: "35Ah", mrp: 5450, rebate: 950, warranty: "60 Months (30F+30P)", fits: "Swift, Baleno, WagonR, Alto, Dzire, City (P), Amaze (P), Innova (P)" },
       { id: "EXD-ML-38B20R", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MRED38B20R (35Ah)", ah: "35Ah", mrp: 5450, rebate: 950, warranty: "60 Months (30F+30P)", fits: "Santro Xing, Omni, Gypsy, Altroz (P), Indica (P), Nano" },
       { id: "EXD-ML-DIN50", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MREDDIN50 (50Ah)", ah: "50Ah", mrp: 7550, rebate: 1300, warranty: "60 Months (30F+30P)", fits: "Swift/Dzire/Baleno/Brezza/Ertiga (D), Seltos (P), Sonet, Tiago (P)" },
@@ -960,16 +947,16 @@
 
       // --- 2-WHEELER AMARON PRO RIDER & EXIDE XPLORE ---
       { id: "AAM-2W-APBTX25", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider AP-BTX25 (2.5Ah)", ah: "2.5Ah", mrp: 1090, rebate: 100, warranty: "48 Months (24F+24P)", fits: "Kick-start Bikes: Splendor (KS), Platina (KS), CT100 (KS), RX100, Max100" },
-      { id: "AAM-2W-APBTZ4L", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider AP-BTZ4L (3Ah)", ah: "3Ah", mrp: 1450, rebate: 150, warranty: "48 Months (24F+24P)", fits: "Honda Activa (3G/4G/5G/6G), Dio, Shine, Splendor ES, Passion Pro, Access 125 BS6, Burgman" },
-      { id: "AAM-2W-APBTZ5L", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider AP-BTZ5L (4Ah)", ah: "4Ah", mrp: 1690, rebate: 200, warranty: "48 Months (24F+24P)", fits: "Pulsar 125/150/NS160, Activa 125 BS6, Destini 125, Maestro, Jupiter BS6, Ntorq, FZ V3, R15 V3, MT-15" },
+      { id: "AAM-2W-APBTZ4L", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider AP-BTZ4L (3Ah)", ah: "3Ah", mrp: 1450, rebate: 150, warranty: "48 Months (24F+24P)", fits: "Honda Activa 3G 4G 5G 6G, Dio, Shine, Splendor ES, Passion Pro, Access 125 BS6, Burgman" },
+      { id: "AAM-2W-APBTZ5L", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider AP-BTZ5L (4Ah)", ah: "4Ah", mrp: 1690, rebate: 200, warranty: "48 Months (24F+24P)", fits: "Pulsar 125 150 NS160, Activa 125 BS6, Destini 125, Maestro, Jupiter BS6, Ntorq, FZ V3, R15 V3, MT-15" },
       { id: "AAM-2W-APBTX50", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider AP-BTX50 (5Ah)", ah: "5Ah", mrp: 1790, rebate: 200, warranty: "48 Months (24F+24P)", fits: "Activa (pre-2012), Jupiter BS4, Access 125 (Old), Fascino, RayZR, Vespa, Bullet (KS), Apache (Old)" },
-      { id: "AAM-2W-APBTZ7L", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider AP-BTZ7L (6Ah)", ah: "6Ah", mrp: 2290, rebate: 250, warranty: "48 Months (24F+24P)", fits: "Honda Hornet 160, Unicorn BS6, CBR 250R, Apache RTR 160/180/200, Gixxer 250, FZ25, Xpulse 200" },
-      { id: "AAM-2W-APBTZ9R", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider AP-BTZ9R (8Ah)", ah: "8Ah", mrp: 2690, rebate: 300, warranty: "48 Months (24F+24P)", fits: "Royal Enfield Classic 350/Bullet ES/Himalayan, Pulsar 220F/NS200/RS200, Dominar, KTM Duke, Jawa, Benelli" },
-      { id: "EXD-2W-XLTZ4", brand: "Exide", series: "XPLORE", category: "2-Wheeler", model: "Exide Xplore 12XL4L-B / TZ4 (3Ah)", ah: "3Ah", mrp: 1420, rebate: 150, warranty: "48 Months (24F+24P)", fits: "Honda Activa 3G–6G, Dio, Shine, Splendor ES, Access 125 BS6" },
-      { id: "EXD-2W-XLTZ5", brand: "Exide", series: "XPLORE", category: "2-Wheeler", model: "Exide Xplore 12XL5L-B / TZ5 (4Ah)", ah: "4Ah", mrp: 1650, rebate: 200, warranty: "48 Months (24F+24P)", fits: "Pulsar 125/150, Jupiter BS6, Ntorq, FZ V3, R15 V3, Activa 125 BS6" },
+      { id: "AAM-2W-APBTZ7L", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider AP-BTZ7L (6Ah)", ah: "6Ah", mrp: 2290, rebate: 250, warranty: "48 Months (24F+24P)", fits: "Honda Hornet 160, Unicorn BS6, CBR 250R, Apache RTR 160 180 200, Gixxer 250, FZ25, Xpulse 200" },
+      { id: "AAM-2W-APBTZ9R", brand: "Amaron", series: "PRO RIDER", category: "2-Wheeler", model: "Amaron Pro Rider AP-BTZ9R (8Ah)", ah: "8Ah", mrp: 2690, rebate: 300, warranty: "48 Months (24F+24P)", fits: "Royal Enfield Classic 350 Bullet ES Himalayan, Pulsar 220F NS200 RS200, Dominar, KTM Duke, Jawa, Benelli" },
+      { id: "EXD-2W-XLTZ4", brand: "Exide", series: "XPLORE", category: "2-Wheeler", model: "Exide Xplore 12XL4L-B / TZ4 (3Ah)", ah: "3Ah", mrp: 1420, rebate: 150, warranty: "48 Months (24F+24P)", fits: "Honda Activa 3G 4G 5G 6G, Dio, Shine, Splendor ES, Access 125 BS6" },
+      { id: "EXD-2W-XLTZ5", brand: "Exide", series: "XPLORE", category: "2-Wheeler", model: "Exide Xplore 12XL5L-B / TZ5 (4Ah)", ah: "4Ah", mrp: 1650, rebate: 200, warranty: "48 Months (24F+24P)", fits: "Pulsar 125 150, Jupiter BS6, Ntorq, FZ V3, R15 V3, Activa 125 BS6" },
       { id: "EXD-2W-XLTZ9", brand: "Exide", series: "XPLORE", category: "2-Wheeler", model: "Exide Xplore 12XL9-B / TZ9 (8Ah)", ah: "8Ah", mrp: 2650, rebate: 300, warranty: "48 Months (24F+24P)", fits: "Royal Enfield Classic 350, Bullet ES, Pulsar 220F, Dominar 400, KTM Duke" },
 
-      // --- HOME INVERTER BATTERIES (AMARON CURRENT & EXIDE INVATUBULAR) ---
+      // --- HOME INVERTER BATTERIES ---
       { id: "AAM-INV-CRTT150", brand: "Amaron", series: "CURRENT", category: "Home Inverter", model: "Amaron Current 150Ah Tall Tubular", ah: "150Ah", mrp: 17900, rebate: 3800, warranty: "60 Months (36F+24P)", fits: "Home & Office Single/Double Battery Inverters (3–5 hrs backup)", requiresVehicleNumber: false },
       { id: "AAM-INV-CRTT180", brand: "Amaron", series: "CURRENT", category: "Home Inverter", model: "Amaron Current 180Ah Tall Tubular", ah: "180Ah", mrp: 20400, rebate: 4300, warranty: "60 Months (36F+24P)", fits: "Heavy-Duty Home & Shop Inverters (4–6 hrs backup)", requiresVehicleNumber: false },
       { id: "AAM-INV-CRTT200", brand: "Amaron", series: "CURRENT", category: "Home Inverter", model: "Amaron Current 200Ah Tall Tubular", ah: "200Ah", mrp: 22900, rebate: 4700, warranty: "60 Months (36F+24P)", fits: "Max Backup Tall Tubular for Large Homes & Offices", requiresVehicleNumber: false },
@@ -1013,9 +1000,7 @@
           "Punto / Linea / Avventura (D)": ["AAM-FL-550114042"],
           "Adventure (D)": ["AAM-FL-566112060"],
         },
-        "Force": {
-          "Force One / Gurkha / Traveller / Trax": ["AAM-FL-00105D31R"],
-        },
+        "Force": { "Force One / Gurkha / Traveller / Trax": ["AAM-FL-00105D31R"] },
         "Ford": {
           "Figo / Fiesta / Classic / EcoSport (pre-2016)": ["AAM-FL-545106036"],
           "Aspire / Freestyle (P)": ["AAM-FL-550114042"],
@@ -1172,8 +1157,8 @@
       },
       "Commercial": {
         "3-Wheelers (Bajaj / Piaggio / TVS / Atul / Mahindra)": {
-          "Bajaj RE / Maxima / TVS King / Atul Shakti CNG": ["AAM-FR-0FR300RMF"],
-          "Mahindra Alfa / Champion / Atul Diesel 3W": ["AAM-BL-00BL600RMF"],
+          "Bajaj RE / Maxima / Piaggio Ape CNG / TVS King / Atul Shakti CNG": ["AAM-FR-0FR300RMF"],
+          "Piaggio Ape Diesel / Mahindra Alfa / Champion / Atul Diesel 3W": ["AAM-BL-00BL600RMF"],
         },
         "Ashok Leyland": {
           "Dost / Dost+ / CNG": ["AAM-BL-00BL600RMF"],
@@ -1220,7 +1205,44 @@
     };
 
     // =========================================================================
-    // 4. APPLICATION STATE
+    // 4. SMART PART-CODE NORMALIZER & REVERSE VEHICLE INDEX
+    // =========================================================================
+    function normalizePartCode(raw) {
+      return String(raw || "")
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, "")
+        .replace(/^(AAM|EXD)(PR|FL|GO|BL|FR|HR|HW|2W|ML|INV)/, "")
+        .replace(/^0+/, "");
+    }
+
+    function partCodesMatch(a, b) {
+      if (!a || !b) return false;
+      const ua = String(a).trim().toUpperCase();
+      const ub = String(b).trim().toUpperCase();
+      if (ua === ub) return true;
+      const na = normalizePartCode(ua);
+      const nb = normalizePartCode(ub);
+      return Boolean(na && nb && (na === nb || na.endsWith(nb) || nb.endsWith(na)));
+    }
+
+    // Build reverse lookup: battery core code -> all compatible vehicle names from VEHICLE_DB
+    const BATTERY_VEHICLE_TEXT = {};
+    (function buildVehicleReverseIndex() {
+      Object.values(VEHICLE_DB).forEach((brandsObj) => {
+        Object.entries(brandsObj).forEach(([brandName, modelsObj]) => {
+          Object.entries(modelsObj).forEach(([modelName, idList]) => {
+            const label = `${brandName} ${modelName}`.toLowerCase();
+            (idList || []).forEach((id) => {
+              const key = normalizePartCode(id);
+              BATTERY_VEHICLE_TEXT[key] = (BATTERY_VEHICLE_TEXT[key] || "") + " " + label;
+            });
+          });
+        });
+      });
+    })();
+
+    // =========================================================================
+    // 5. APPLICATION STATE
     // =========================================================================
     const ITEMS_PER_PAGE = 12;
     const state = {
@@ -1244,7 +1266,7 @@
     };
 
     // =========================================================================
-    // 5. TOAST, IMAGE & PRICING HELPERS
+    // 6. TOAST, IMAGE & PRICING HELPERS
     // =========================================================================
     let toastTimer = null;
     function showToast(msg, duration = 4000) {
@@ -1277,7 +1299,6 @@
       const key = `${String(item.brand || "").toUpperCase()}:${String(item.series || "").toUpperCase()}`;
       if (SERIES_IMAGES[key]) return SERIES_IMAGES[key];
 
-      // Smart fallbacks by brand & category
       if (String(item.brand).toLowerCase() === "exide") {
         if (item.category === "2-Wheeler") return SERIES_IMAGES["EXIDE:XPLORE"];
         if (item.category === "Home Inverter") return SERIES_IMAGES["EXIDE:INVATUBULAR"];
@@ -1338,7 +1359,7 @@
     }
 
     // =========================================================================
-    // 6. GOOGLE SHEETS LIVE CMS FETCH & SYNC
+    // 7. GOOGLE SHEETS LIVE CMS FETCH (SMART MERGE — NEVER DROPS 2W/3W MODELS)
     // =========================================================================
     async function fetchLiveStoreFromSheet() {
       if (!GOOGLE_SHEET_WEBHOOK_URL) return;
@@ -1367,11 +1388,28 @@
           bannerEl.classList.remove("hidden");
         }
 
+        // Smart merge: update prices/warranties for matching items & append new sheet items,
+        // without wiping out built-in 2W/3W/Commercial models if the Sheet is older.
         if (Array.isArray(data.catalogue) && data.catalogue.length > 0) {
-          CATALOGUE = data.catalogue;
+          const merged = [...CATALOGUE];
+          data.catalogue.forEach((sheetItem) => {
+            const idx = merged.findIndex((base) => partCodesMatch(base.id, sheetItem.id));
+            if (idx >= 0) {
+              merged[idx] = {
+                ...merged[idx],
+                ...sheetItem,
+                id: merged[idx].id, // keep canonical ID for VEHICLE_DB matching
+                fits: sheetItem.fits || merged[idx].fits,
+              };
+            } else {
+              merged.push(sheetItem);
+            }
+          });
+          CATALOGUE = merged;
         }
 
         updateCategoryPolicyBadge(state.category);
+        renderSeriesBar();
         renderCatalogue();
       } catch (err) {
         console.warn("Live Sheet fetch skipped (using built-in catalogue):", err);
@@ -1429,7 +1467,7 @@
     }
 
     // =========================================================================
-    // 7. MULTI-PAGE ROUTER (HOME / CAR / 2W / COMMERCIAL / INVERTER / SERVICES / POLICIES)
+    // 8. MULTI-PAGE ROUTER
     // =========================================================================
     const PAGE_META = {
       home: {
@@ -1456,7 +1494,7 @@
         hash: "#commercial-batteries",
         docTitle: "Commercial, Tractor, 3W & Genset Batteries Kolkata | AARS Enterprise",
         title: "🚛 Commercial, Tractor, 3W & Genset Batteries",
-        subtitle: "Heavy-Duty Amaron HIWAY, HARVEST & BLACK Range (32Ah – 200Ah) with Official GST Invoice.",
+        subtitle: "Heavy-Duty Amaron HIWAY, HARVEST, FRESH & BLACK Range (32Ah – 180Ah) with Official GST Invoice.",
         category: "4-Wheeler",
         finderMode: "Commercial",
       },
@@ -1512,7 +1550,7 @@
       document.title = meta.docTitle;
 
       if (!opts.fromHash && window.location.hash !== meta.hash) {
-        try { window.history.pushState(null, "", meta.hash); } catch { window.location.hash = meta.hash; }
+        try { window.history.pushState(null, "", meta.hash); } catch {}
       }
 
       updateNavHighlights(state.currentPage);
@@ -1551,6 +1589,7 @@
         } else {
           state.category = meta.category;
           updateCategoryPolicyBadge(meta.category);
+          updateFinderTypeButtons(state.finderMode);
           renderCatalogue();
         }
       }
@@ -1574,7 +1613,7 @@
     }
 
     // =========================================================================
-    // 8. GUIDED VEHICLE FINDER & COMPACT MATCH SCROLL
+    // 9. GUIDED VEHICLE FINDER & COMPACT MATCH SCROLL
     // =========================================================================
     function setCompactMatchMode(compact) {
       document.getElementById("catalogueBrowseControls")?.classList.toggle("hidden", compact);
@@ -1729,7 +1768,7 @@
     }
 
     // =========================================================================
-    // 9. CATALOGUE FILTERING & RENDERING (REAL PHOTOS + LARGE BOLD PRICING)
+    // 10. CATALOGUE FILTERING & RENDERING (SMART MULTI-WORD + VEHICLE_DB SEARCH)
     // =========================================================================
     function updateCategoryPolicyBadge(cat) {
       const rules = CATEGORY_RULES[cat];
@@ -1825,23 +1864,43 @@
       `).join("");
     }
 
+    function matchesSearchTokens(item, query) {
+      const tokens = query.split(/\s+/).filter(Boolean);
+      if (tokens.length === 0) return true;
+      const vehExtra = BATTERY_VEHICLE_TEXT[normalizePartCode(item.id)] || "";
+      const hay = `${item.id} ${item.brand} ${item.series} ${item.model} ${item.ah} ${item.fits} ${vehExtra}`.toLowerCase();
+      return tokens.every((t) => hay.includes(t));
+    }
+
     function getFilteredCatalogue() {
-      return CATALOGUE.filter((item) => {
-        if (state.finderAllowedIds && state.finderAllowedIds.length > 0) {
-          return state.finderAllowedIds.includes(item.id);
-        }
+      // 1. Exact vehicle dropdown match (uses smart part-code matching so Sheet IDs always match)
+      if (state.finderAllowedIds && state.finderAllowedIds.length > 0) {
+        return CATALOGUE.filter((item) =>
+          state.finderAllowedIds.some((allowedId) => partCodesMatch(item.id, allowedId))
+        );
+      }
+
+      // 2. Category + brand + series + smart multi-word search
+      const inCategory = CATALOGUE.filter((item) => {
         if (item.category !== state.category) return false;
         if (state.currentPage === "commercial" && !["HIWAY", "HARVEST", "BLACK", "FRESH"].includes(item.series) && !state.searchQuery) {
           return false;
         }
         if (state.brandFilter !== "All" && item.brand !== state.brandFilter) return false;
         if (state.seriesFilter !== "All" && item.series !== state.seriesFilter) return false;
-        if (state.searchQuery) {
-          const hay = `${item.id} ${item.brand} ${item.series} ${item.model} ${item.ah} ${item.fits}`.toLowerCase();
-          if (!hay.includes(state.searchQuery)) return false;
-        }
+        if (state.searchQuery && !matchesSearchTokens(item, state.searchQuery)) return false;
         return true;
       });
+
+      // 3. Cross-category fallback: if user typed a bike/3W/inverter model while on another tab
+      if (inCategory.length === 0 && state.searchQuery && state.searchQuery.length >= 2) {
+        return CATALOGUE.filter((item) => {
+          if (state.brandFilter !== "All" && item.brand !== state.brandFilter) return false;
+          return matchesSearchTokens(item, state.searchQuery);
+        });
+      }
+
+      return inCategory;
     }
 
     function renderCatalogue() {
@@ -1975,7 +2034,7 @@
     }
 
     // =========================================================================
-    // 10. MEMBER UNLOCK, PHOTO GUIDE, ADMIN & CHECKOUT FLOW
+    // 11. MEMBER UNLOCK, PHOTO GUIDE, ADMIN & CHECKOUT FLOW
     // =========================================================================
     function openPhotoGuideModal() {
       const waBtn = document.getElementById("photoGuideWhatsappBtn");
@@ -2251,7 +2310,7 @@
     function closeAdminModal() { document.getElementById("adminModal")?.classList.add("hidden"); }
 
     // =========================================================================
-    // 11. INITIALIZE ON LOAD
+    // 12. INITIALIZE ON LOAD
     // =========================================================================
     window.addEventListener("hashchange", syncPageFromHash);
 
