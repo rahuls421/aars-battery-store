@@ -1049,7 +1049,7 @@
 
       // --- DOORSTEP SERVICES ---
       { id: "SRV-JUMP-START", brand: "AARS", series: "SERVICE", category: "Services", model: "Emergency Car Jump-Start (12V)", ah: "35Ah–100Ah", mrp: 500, rebate: 0, warranty: "ECU-Safe Booster + Alternator Check", fits: "All Petrol, Diesel, Automatic & Luxury Cars across Kolkata (11 AM – 9 PM). ₹200 Advance.", isService: true, requiresVehicleNumber: true },
-      { id: "SRV-INV-CHECK", brand: "AARS", series: "SERVICE", category: "Services", model: "Inverter Health Check & Water Top-Up", ah: "100Ah–220Ah", mrp: 750, rebate: 0, warranty: "DM Distilled Water + Gravity Test", fits: "Home & Office Tubular Inverter Batteries — Distilled Water Top-Up, Hydrometer Test & Terminal Cleaning.", isService: true, requiresVehicleNumber: false },
+      { id: "SRV-INV-HEALTH", brand: "AARS Service", series: "Maintenance", category: "Services", model: "Inverter Health Check & Distilled Water Top-Up", ah: "Full Servicing", mrp: 750, rebate: 0, warranty: "Gravity, Load & Terminal Servicing", fits: "All Home Tubular & Flat-Plate Inverter Batteries • Distilled water top-up, terminal cleaning & backup health check.", isService: true, requiresVehicleNumber: false },
     ];
 
     // =========================================================================
@@ -1402,7 +1402,13 @@
         if (Array.isArray(data.catalogue) && data.catalogue.length > 0) {
           const merged = [...CATALOGUE];
           data.catalogue.forEach((sheetItem) => {
-            const idx = merged.findIndex((base) => partCodesMatch(base.id, sheetItem.id));
+            const sheetIdUpper = String(sheetItem.id || "").toUpperCase();
+            const isSheetInvService = (sheetItem.isService || sheetItem.category === "Services") && (sheetIdUpper.includes("SRV-INV") || String(sheetItem.model || "").toLowerCase().includes("inverter"));
+            const idx = merged.findIndex((base) => {
+              if (partCodesMatch(base.id, sheetItem.id)) return true;
+              if (isSheetInvService && (base.isService || base.category === "Services") && String(base.id || "").toUpperCase().includes("SRV-INV")) return true;
+              return false;
+            });
             if (idx >= 0) {
               merged[idx] = {
                 ...merged[idx],
