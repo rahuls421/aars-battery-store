@@ -93,7 +93,7 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
     <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2">
       <!-- Brand Logo -->
-      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left cursor-pointer shrink-0">
+      <a href="./" onclick="return handleNavLinkClick(event, 'home')" class="flex items-center gap-2.5 text-left cursor-pointer shrink-0">
         <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#0F3D99] to-[#1347B8] flex items-center justify-center shadow-sm">
           <svg viewBox="0 0 64 64" class="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true">
             <path d="M32 8 L52 54 L41 54 L36.8 43 L27.2 43 L23 54 L12 54 Z M29.5 34 L34.5 34 L32 25.5 Z" fill="#FFFFFF"/>
@@ -104,16 +104,16 @@
           <div class="text-sm sm:text-base font-black tracking-tight text-slate-900 leading-tight">AARS ENTERPRISE</div>
           <div class="text-[10px] sm:text-[11px] font-bold text-[#009944] leading-tight">Kolkata Doorstep Batteries</div>
         </div>
-      </button>
+      </a>
 
       <!-- Desktop Multi-Page Navigation -->
       <nav class="hidden lg:flex items-center gap-1 text-xs font-bold text-slate-600">
-        <button id="navLinkHome" type="button" onclick="navigateTo('home')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-[#0F3D99] font-extrabold transition cursor-pointer">Home</button>
-        <button id="navLinkCar" type="button" onclick="navigateTo('car')" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-[#0F3D99] transition cursor-pointer">Car &amp; SUV</button>
-        <button id="navLinkBike" type="button" onclick="navigateTo('bike')" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-[#0F3D99] transition cursor-pointer">2-Wheeler</button>
-        <button id="navLinkInverter" type="button" onclick="navigateTo('inverter')" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-[#0F3D99] transition cursor-pointer">Inverter</button>
-        <button id="navLinkServices" type="button" onclick="navigateTo('services')" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-[#0F3D99] transition cursor-pointer">Services</button>
-        <button id="navLinkPolicies" type="button" onclick="navigateTo('policies')" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-[#0F3D99] transition cursor-pointer">Policies</button>
+        <a id="navLinkHome" href="./" onclick="return handleNavLinkClick(event, 'home')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-[#0F3D99] font-extrabold transition cursor-pointer">Home</a>
+        <a id="navLinkCar" href="#car-batteries" onclick="return handleNavLinkClick(event, 'car')" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-[#0F3D99] transition cursor-pointer">Car &amp; SUV</a>
+        <a id="navLinkBike" href="#bike-batteries" onclick="return handleNavLinkClick(event, 'bike')" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-[#0F3D99] transition cursor-pointer">2-Wheeler</a>
+        <a id="navLinkInverter" href="#inverter-batteries" onclick="return handleNavLinkClick(event, 'inverter')" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-[#0F3D99] transition cursor-pointer">Inverter</a>
+        <a id="navLinkServices" href="#services" onclick="return handleNavLinkClick(event, 'services')" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-[#0F3D99] transition cursor-pointer">Services</a>
+        <a id="navLinkPolicies" href="#policies" onclick="return handleNavLinkClick(event, 'policies')" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-[#0F3D99] transition cursor-pointer">Policies</a>
       </nav>
 
       <!-- Account / Admin + Call / WhatsApp Buttons -->
@@ -140,12 +140,12 @@
     <!-- Mobile / Tablet Multi-Page Quick Navigation Bar -->
     <div class="lg:hidden border-t border-slate-100 bg-slate-50/90 px-3 py-1.5 overflow-x-auto no-scrollbar">
       <div class="flex items-center gap-1.5 min-w-max text-[11px] font-extrabold">
-        <button id="mobLinkHome" type="button" onclick="navigateTo('home')" class="px-3 py-1.5 rounded-lg bg-[#0F3D99] text-white cursor-pointer">🏠 Home</button>
-        <button id="mobLinkCar" type="button" onclick="navigateTo('car')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 cursor-pointer">🚗 Car</button>
-        <button id="mobLinkBike" type="button" onclick="navigateTo('bike')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 cursor-pointer">🛵 2-Wheeler</button>
-        <button id="mobLinkInverter" type="button" onclick="navigateTo('inverter')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 cursor-pointer">🏠 Inverter</button>
-        <button id="mobLinkServices" type="button" onclick="navigateTo('services')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 cursor-pointer">🛠️ Services</button>
-        <button id="mobLinkPolicies" type="button" onclick="navigateTo('policies')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 cursor-pointer">📜 Policies</button>
+        <a id="mobLinkHome" href="./" onclick="return handleNavLinkClick(event, 'home')" class="px-3 py-1.5 rounded-lg bg-[#0F3D99] text-white cursor-pointer">🏠 Home</a>
+        <a id="mobLinkCar" href="#car-batteries" onclick="return handleNavLinkClick(event, 'car')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 cursor-pointer">🚗 Car</a>
+        <a id="mobLinkBike" href="#bike-batteries" onclick="return handleNavLinkClick(event, 'bike')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 cursor-pointer">🛵 2-Wheeler</a>
+        <a id="mobLinkInverter" href="#inverter-batteries" onclick="return handleNavLinkClick(event, 'inverter')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 cursor-pointer">🏠 Inverter</a>
+        <a id="mobLinkServices" href="#services" onclick="return handleNavLinkClick(event, 'services')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 cursor-pointer">🛠️ Services</a>
+        <a id="mobLinkPolicies" href="#policies" onclick="return handleNavLinkClick(event, 'policies')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 cursor-pointer">📜 Policies</a>
       </div>
     </div>
   </header>
@@ -175,10 +175,10 @@
                   class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-black shadow-md transition cursor-pointer">
             🎯 Find My Exact Battery ↓
           </button>
-          <button type="button" onclick="navigateTo('services')"
-                  class="px-4 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer">
+          <a href="#services" onclick="return handleNavLinkClick(event, 'services')"
+             class="px-4 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-extrabold transition cursor-pointer">
             🛠️ Book ₹500 Jump-Start
-          </button>
+          </a>
         </div>
 
         <div class="grid grid-cols-3 gap-2 pt-1 max-w-md text-center text-[11px] font-bold text-blue-100">
@@ -225,10 +225,10 @@
     <!-- Dedicated Sub-Page Header Banner (Hidden on Home) -->
     <div id="pageHeaderBanner" class="hidden bg-gradient-to-r from-[#0B2A6F] to-[#1347B8] text-white rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="space-y-1">
-        <button type="button" onclick="navigateTo('home')"
-                class="inline-flex items-center gap-1 text-[11px] font-extrabold text-blue-200 hover:text-white transition cursor-pointer">
+        <a href="./" onclick="return handleNavLinkClick(event, 'home')"
+           class="inline-flex items-center gap-1 text-[11px] font-extrabold text-blue-200 hover:text-white transition cursor-pointer">
           <span>←</span><span>Back to Home</span>
-        </button>
+        </a>
         <h2 id="pageHeaderTitle" class="text-lg sm:text-2xl font-black tracking-tight">Car &amp; SUV Batteries in Kolkata</h2>
         <p id="pageHeaderSubtitle" class="text-xs sm:text-sm text-blue-100">100% Genuine Amaron &amp; Exide batteries with GST bill &amp; doorstep fitment.</p>
       </div>
@@ -317,8 +317,8 @@
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <!-- Car & SUV Card -->
-        <button type="button" onclick="navigateTo('car')"
-                class="group text-left bg-white hover:border-[#0F3D99] border-2 border-slate-200 rounded-2xl p-4 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3">
+        <a href="#car-batteries" onclick="return handleNavLinkClick(event, 'car')"
+           class="group text-left bg-white hover:border-[#0F3D99] border-2 border-slate-200 rounded-2xl p-4 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3">
           <div class="space-y-2.5">
             <div class="h-32 rounded-xl bg-white border border-slate-100 flex items-center justify-center p-2 overflow-hidden">
               <img src="images/amaron-pro.jpg" alt="Amaron & Exide Car Batteries"
@@ -334,11 +334,11 @@
             <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">10% OFF + Exchange</span>
             <span class="text-xs font-black text-[#0F3D99]">Open →</span>
           </div>
-        </button>
+        </a>
 
         <!-- 2-Wheeler Card (Strict Brand-Split Visual: Amaron Pro Rider + Exide Xplore) -->
-        <button type="button" onclick="navigateTo('bike')"
-                class="group text-left bg-white hover:border-[#009944] border-2 border-slate-200 rounded-2xl p-4 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3">
+        <a href="#bike-batteries" onclick="return handleNavLinkClick(event, 'bike')"
+           class="group text-left bg-white hover:border-[#009944] border-2 border-slate-200 rounded-2xl p-4 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3">
           <div class="space-y-2.5">
             <div class="h-32 rounded-xl grid grid-cols-2 gap-1.5 overflow-hidden">
               <div class="bg-black rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
@@ -363,11 +363,11 @@
             <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">15% OFF + Exchange</span>
             <span class="text-xs font-black text-[#009944]">Open →</span>
           </div>
-        </button>
+        </a>
 
         <!-- Home Inverter Card -->
-        <button type="button" onclick="navigateTo('inverter')"
-                class="group text-left bg-white hover:border-[#0F3D99] border-2 border-slate-200 rounded-2xl p-4 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3">
+        <a href="#inverter-batteries" onclick="return handleNavLinkClick(event, 'inverter')"
+           class="group text-left bg-white hover:border-[#0F3D99] border-2 border-slate-200 rounded-2xl p-4 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3">
           <div class="space-y-2.5">
             <div class="h-32 rounded-xl bg-white border border-slate-100 flex items-center justify-center p-2 overflow-hidden">
               <img src="images/amaron-current.jpg" alt="Amaron Current & Exide InvaTubular Home Inverter Batteries"
@@ -383,11 +383,11 @@
             <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md">10% OFF + High Rebate</span>
             <span class="text-xs font-black text-[#0F3D99]">Open →</span>
           </div>
-        </button>
+        </a>
 
         <!-- Emergency Services Card -->
-        <button type="button" onclick="navigateTo('services')"
-                class="group text-left bg-white hover:border-amber-500 border-2 border-slate-200 rounded-2xl p-4 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3">
+        <a href="#services" onclick="return handleNavLinkClick(event, 'services')"
+           class="group text-left bg-white hover:border-amber-500 border-2 border-slate-200 rounded-2xl p-4 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3">
           <div class="space-y-2.5">
             <div class="h-32 rounded-xl bg-slate-900 border border-slate-100 overflow-hidden">
               <img src="images/jump-start-car-battery.jpeg" alt="Emergency Car Jump-Start & Inverter Servicing in Kolkata"
@@ -403,7 +403,7 @@
             <span class="text-[11px] font-extrabold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md">₹200 Advance • Express</span>
             <span class="text-xs font-black text-amber-700">Book →</span>
           </div>
-        </button>
+        </a>
       </div>
 
       <!-- Commercial / Tractor / 3W Strip -->
@@ -419,10 +419,10 @@
             <p class="text-xs text-slate-300">Amaron HIWAY, HARVEST &amp; BLACK heavy-duty commercial range (32Ah – 150Ah).</p>
           </div>
         </div>
-        <button type="button" onclick="navigateTo('commercial')"
-                class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition cursor-pointer shrink-0">
+        <a href="#commercial-batteries" onclick="return handleNavLinkClick(event, 'commercial')"
+           class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition cursor-pointer shrink-0">
           Open Commercial Batteries →
-        </button>
+        </a>
       </div>
     </section>
 
@@ -582,7 +582,7 @@
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" onclick="openPhotoGuideModal()" class="px-4 py-2 rounded-xl bg-[#009944] hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">📸 Photo Guide</button>
-          <button type="button" onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-[#0F3D99] hover:bg-[#0B2A6F] text-white text-xs font-extrabold cursor-pointer">🏠 Back to Home</button>
+          <a href="./" onclick="return handleNavLinkClick(event, 'home')" class="px-4 py-2 rounded-xl bg-[#0F3D99] hover:bg-[#0B2A6F] text-white text-xs font-extrabold cursor-pointer">🏠 Back to Home</a>
         </div>
       </div>
     </section>
@@ -2222,17 +2222,124 @@
     }
 
     // =========================================================================
-    // 9. NAVIGATION & DEDICATED CATEGORY VIEWS
+    // 9. NAVIGATION, CLEAN URL ROUTING & DEDICATED CATEGORY VIEWS
     // =========================================================================
     const PAGE_META = {
-      home: { title: "", subtitle: "", category: "4-Wheeler" },
-      car: { title: "🚗 Car & SUV Batteries in Kolkata", subtitle: "10% OFF MRP • FREE Doorstep Fitment (<7 KM) • Official GST Bill", category: "4-Wheeler" },
-      bike: { title: "🛵 2-Wheeler & Scooter Batteries in Kolkata", subtitle: "15% OFF MRP • Factory-Charged Amaron Pro Rider & Exide Xplore", category: "2-Wheeler" },
-      commercial: { title: "🚛 Commercial, 3-Wheeler & Tractor Batteries", subtitle: "Amaron HIWAY, HARVEST, BLACK & FRESH Heavy-Duty Range", category: "4-Wheeler" },
-      inverter: { title: "🏠 Home Inverter & Tall Tubular Batteries", subtitle: "10% OFF MRP • Up to ₹4,700 Old Battery Exchange Rebate", category: "Home Inverter" },
-      services: { title: "🛠️ Emergency Car Jump-Start & Inverter Servicing", subtitle: "₹500 Car Jump-Start & ₹750 Inverter Distilled Water Top-Up • 11 AM – 9 PM", category: "Services" },
-      policies: { title: "📜 Delivery, Cancellation, Re-Visit & Privacy Policies", subtitle: "Transparent Kolkata doorstep terms • GSTIN: 19AJRPS0835P1Z8", category: "4-Wheeler" },
+      home: {
+        hash: "",
+        docTitle: "Car & Bike Battery Home Delivery in Kolkata (Amaron & Exide) | AARS Enterprise",
+        title: "",
+        subtitle: "",
+        category: "4-Wheeler",
+      },
+      car: {
+        hash: "#car-batteries",
+        docTitle: "Car & SUV Batteries in Kolkata | AARS Enterprise",
+        title: "🚗 Car & SUV Batteries in Kolkata",
+        subtitle: "10% OFF MRP • FREE Doorstep Fitment (<7 KM) • Official GST Bill",
+        category: "4-Wheeler",
+        guideUrl: "car-batteries.html",
+        guideLabel: "📄 Car Battery Guide",
+      },
+      bike: {
+        hash: "#bike-batteries",
+        docTitle: "2-Wheeler & Scooter Batteries in Kolkata | AARS Enterprise",
+        title: "🛵 2-Wheeler & Scooter Batteries in Kolkata",
+        subtitle: "15% OFF MRP • Factory-Charged Amaron Pro Rider & Exide Xplore",
+        category: "2-Wheeler",
+        guideUrl: "bike-batteries.html",
+        guideLabel: "📄 2W Fitment Guide",
+      },
+      commercial: {
+        hash: "#commercial-batteries",
+        docTitle: "Commercial, 3-Wheeler & Tractor Batteries in Kolkata | AARS Enterprise",
+        title: "🚛 Commercial, 3-Wheeler & Tractor Batteries",
+        subtitle: "Amaron HIWAY, HARVEST, BLACK & FRESH Heavy-Duty Range",
+        category: "4-Wheeler",
+        guideUrl: "car-batteries.html",
+        guideLabel: "📄 4W & Fleet Guide",
+      },
+      inverter: {
+        hash: "#inverter-batteries",
+        docTitle: "Home Inverter Batteries in Kolkata | AARS Enterprise",
+        title: "🏠 Home Inverter & Tall Tubular Batteries",
+        subtitle: "10% OFF MRP • Up to ₹4,700 Old Battery Exchange Rebate",
+        category: "Home Inverter",
+        guideUrl: "inverter-batteries.html",
+        guideLabel: "📄 Sizing Guide",
+      },
+      services: {
+        hash: "#services",
+        docTitle: "Emergency Car Jump-Start (₹500) & Inverter Servicing | AARS Enterprise",
+        title: "🛠️ Emergency Car Jump-Start & Inverter Servicing",
+        subtitle: "₹500 Car Jump-Start & ₹750 Inverter Distilled Water Top-Up • 11 AM – 9 PM",
+        category: "Services",
+        guideUrl: "jump-start.html",
+        guideLabel: "📄 Service Details",
+      },
+      policies: {
+        hash: "#policies",
+        docTitle: "Delivery, Cancellation & Privacy Policies | AARS Enterprise",
+        title: "📜 Delivery, Cancellation, Re-Visit & Privacy Policies",
+        subtitle: "Transparent Kolkata doorstep terms • GSTIN: 19AJRPS0835P1Z8",
+        category: "4-Wheeler",
+        guideUrl: "policies.html",
+        guideLabel: "📄 Standalone Policy Page",
+      },
     };
+
+    // Strip /index.html on live domains while keeping subpath hosting (e.g. GitHub Pages project URLs) intact
+    function getCleanBasePath() {
+      return window.location.pathname.replace(/index\.html?$/i, "") || "/";
+    }
+
+    function resolvePageFromHash(rawHash) {
+      const h = String(rawHash || "").toLowerCase();
+      if (h.includes("car")) return "car";
+      if (h.includes("bike") || h.includes("2w") || h.includes("two-wheeler")) return "bike";
+      if (h.includes("inverter")) return "inverter";
+      if (h.includes("service") || h.includes("jump")) return "services";
+      if (h.includes("commercial") || h.includes("3w") || h.includes("truck")) return "commercial";
+      if (h.includes("polic")) return "policies";
+      return "home";
+    }
+
+    function updateBrowserUrl(page, mode = "push") {
+      try {
+        if (!/^https?:$/.test(window.location.protocol)) return;
+        const meta = PAGE_META[page] || PAGE_META.home;
+        const nextUrl = getCleanBasePath() + window.location.search + (meta.hash || "");
+        const currentUrl = window.location.pathname + window.location.search + window.location.hash;
+        if (currentUrl === nextUrl) return;
+        if (mode === "replace") window.history.replaceState({ page }, "", nextUrl);
+        else window.history.pushState({ page }, "", nextUrl);
+      } catch (err) {
+        console.warn("URL history update skipped:", err);
+      }
+    }
+
+    function handleNavLinkClick(ev, page) {
+      // Allow Ctrl/Cmd/Shift/middle-click to open links in a new tab naturally
+      if (ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button === 1)) {
+        return true;
+      }
+      if (ev) ev.preventDefault();
+      navigateTo(page);
+      return false;
+    }
+
+    function applyPageHeader(page) {
+      const meta = PAGE_META[page];
+      if (!meta) return;
+      document.getElementById("pageHeaderTitle").textContent = meta.title;
+      document.getElementById("pageHeaderSubtitle").textContent = meta.subtitle;
+      const actionEl = document.getElementById("pageHeaderAction");
+      if (actionEl) {
+        actionEl.innerHTML = meta.guideUrl
+          ? `<a href="${escapeHtml(meta.guideUrl)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-extrabold transition whitespace-nowrap">${escapeHtml(meta.guideLabel)} →</a>`
+          : "";
+      }
+    }
 
     function updateNavHighlights(page) {
       const map = {
@@ -2260,10 +2367,16 @@
       });
     }
 
-    function navigateTo(page) {
+    function navigateTo(page, opts = {}) {
+      const updateHistory = opts.updateHistory !== false;
+      const shouldScrollTop = opts.scrollTop !== false;
       if (!PAGE_META[page]) page = "home";
       state.currentPage = page;
       updateNavHighlights(page);
+      document.title = PAGE_META[page].docTitle || PAGE_META.home.docTitle;
+      if (updateHistory) {
+        updateBrowserUrl(page, "push");
+      }
 
       const hero = document.getElementById("heroSection");
       const homeCards = document.getElementById("homeCategoryCards");
@@ -2283,7 +2396,7 @@
         } else {
           catWrap.classList.add("hidden");
         }
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (shouldScrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
@@ -2291,13 +2404,12 @@
       homeCards.classList.add("hidden");
       homeInfo.classList.add("hidden");
       pageHeader.classList.remove("hidden");
-      document.getElementById("pageHeaderTitle").textContent = PAGE_META[page].title;
-      document.getElementById("pageHeaderSubtitle").textContent = PAGE_META[page].subtitle;
+      applyPageHeader(page);
 
       if (page === "policies") {
         catWrap.classList.add("hidden");
         polWrap.classList.remove("hidden");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (shouldScrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
@@ -2305,13 +2417,13 @@
       catWrap.classList.remove("hidden");
       state.finderMatchedCodes = null;
       document.getElementById("finderMatchBanner").classList.add("hidden");
-      setCategory(PAGE_META[page].category);
+      setCategory(PAGE_META[page].category, false);
       if (page === "commercial") {
         state.commercialOnly = true;
         renderSeriesChips();
         renderCatalogue();
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (shouldScrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     // =========================================================================
@@ -2481,7 +2593,7 @@
       }
     }
 
-    function setCategory(cat) {
+    function setCategory(cat, syncRoute = true) {
       state.selectedCategory = cat;
       state.selectedBrand = "All";
       state.selectedSeries = "All";
@@ -2491,6 +2603,24 @@
       syncCategoryTabStyles();
       renderSeriesChips();
       renderCatalogue();
+
+      // Keep the page title, header banner, nav highlight & URL hash synced when switching category tabs
+      if (syncRoute && state.currentPage !== "home" && state.currentPage !== "policies") {
+        const catToPage = {
+          "4-Wheeler": "car",
+          "2-Wheeler": "bike",
+          "Home Inverter": "inverter",
+          "Services": "services",
+        };
+        const targetPage = catToPage[cat];
+        if (targetPage && targetPage !== state.currentPage) {
+          state.currentPage = targetPage;
+          updateNavHighlights(targetPage);
+          applyPageHeader(targetPage);
+          document.title = PAGE_META[targetPage].docTitle || PAGE_META.home.docTitle;
+          updateBrowserUrl(targetPage, "push");
+        }
+      }
     }
 
     function syncBrandButtonStyles() {
@@ -3261,14 +3391,26 @@
       renderCatalogue();
       loadLiveStoreDataFromSheet();
 
-      // Handle hash navigation from standalone SEO pages (e.g. index.html#bike-batteries)
-      const hash = window.location.hash.toLowerCase();
-      if (hash.includes("car")) navigateTo("car");
-      else if (hash.includes("bike")) navigateTo("bike");
-      else if (hash.includes("inverter")) navigateTo("inverter");
-      else if (hash.includes("service")) navigateTo("services");
-      else if (hash.includes("commercial")) navigateTo("commercial");
-      else if (hash.includes("polic")) navigateTo("policies");
+      // Normalize /index.html -> / and open the requested hash section cleanly
+      const initialPage = resolvePageFromHash(window.location.hash);
+      updateBrowserUrl(initialPage, "replace");
+      if (initialPage !== "home") {
+        navigateTo(initialPage, { updateHistory: false, scrollTop: false });
+      } else {
+        document.title = PAGE_META.home.docTitle;
+      }
+
+      // Sync UI when user presses Browser Back/Forward or manually changes the URL hash
+      window.addEventListener("popstate", (ev) => {
+        const target = (ev.state && ev.state.page) || resolvePageFromHash(window.location.hash);
+        navigateTo(target, { updateHistory: false, scrollTop: false });
+      });
+      window.addEventListener("hashchange", () => {
+        const target = resolvePageFromHash(window.location.hash);
+        if (target !== state.currentPage) {
+          navigateTo(target, { updateHistory: false, scrollTop: true });
+        }
+      });
     });
   </script>
 </body>
