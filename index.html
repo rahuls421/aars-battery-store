@@ -8,7 +8,8 @@
   <link rel="canonical" href="https://aarsenterprise.in/" />
 
   <!-- Custom AARS Enterprise Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3D99'/%3E%3Cpath d='M32 10 L52 54 L41 54 L36.8 43 L27.2 43 L23 54 L12 54 Z M29.5 34 L34.5 34 L32 25.5 Z' fill='%23FFFFFF'/%3E%3Cpath d='M9 36 C21 24, 39 20, 56 22 C41 25, 25 31, 14 41 Z' fill='%23E11D2E'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="[https://aarsenterprise.in/favicon.png](https://aarsenterprise.in/favicon.png)" />
+  <link rel="apple-touch-icon" href="[https://aarsenterprise.in/favicon.png](https://aarsenterprise.in/favicon.png)" />
 
   <!-- Open Graph / WhatsApp Preview -->
   <meta property="og:type" content="website" />
@@ -336,12 +337,12 @@
           </div>
         </a>
 
-        <!-- 2-Wheeler Card (Strict Brand-Split Visual: Amaron Pro Rider + Exide Xplore) -->
+        <!-- 2-Wheeler Card (Strict Brand-Split Visual: Amaron Pro Rider + Exide Xplore on clean white) -->
         <a href="#bike-batteries" onclick="return handleNavLinkClick(event, 'bike')"
            class="group text-left bg-white hover:border-[#009944] border-2 border-slate-200 rounded-2xl p-4 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3">
           <div class="space-y-2.5">
             <div class="h-32 rounded-xl grid grid-cols-2 gap-1.5 overflow-hidden">
-              <div class="bg-black rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
+              <div class="bg-white border border-slate-100 rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
                 <img src="images/amaron-pro-bike.jpg" alt="Amaron Pro Rider 2-Wheeler Battery"
                      data-fallbacks="images/amaron-pro-bike.jpeg,images/amaron-pro-bike.png,images/amaron-pro-bike.webp,images/amaron-pro-rider.jpg,images/amaron-pro-rider.jpeg,images/amaron-pro-rider.png,images/amaron-pro-rider.webp,images/amaron-bike.jpg,images/amaron-bike.jpeg,images/amaron-bike.png,images/amaron-bike.webp,images/amaron-2w.jpg,images/amaron-2w.png"
                      data-fb-title="AMARON" data-fb-sub="Pro Rider"
@@ -416,7 +417,7 @@
           </div>
           <div>
             <div class="text-sm font-black">Trucks, LCVs, 3-Wheelers, Tractors, JCB &amp; Gensets?</div>
-            <p class="text-xs text-slate-300">Amaron HIWAY, HARVEST &amp; BLACK heavy-duty commercial range (32Ah – 150Ah).</p>
+            <p class="text-xs text-slate-300">Amaron HIWAY, HARVEST &amp; BLACK heavy-duty commercial range (32Ah – 200Ah).</p>
           </div>
         </div>
         <a href="#commercial-batteries" onclick="return handleNavLinkClick(event, 'commercial')"
@@ -981,8 +982,8 @@
       </div>
     </div>
   </div>
-
-  <!-- ==================== MAIN APPLICATION SCRIPT ==================== -->
+  <!-- END OF PART 1 — PASTE PART 2 DIRECTLY BELOW THIS LINE -->
+<!-- ==================== MAIN APPLICATION SCRIPT (v3.0.1) ==================== -->
   <script>
     // =========================================================================
     // 1. BUSINESS CONFIG, FIREBASE AUTH, LIVE SHEET ENDPOINT & CATEGORY RULES
@@ -1035,10 +1036,7 @@
       "Amaron|PRO": ["images/amaron-pro.jpg", "images/amaron-pro.jpeg", "images/amaron-pro.png", "images/amaron-pro.webp", "images/amaron-go.jpg", "images/amaron-flo.jpg"],
       "Amaron|FLO": ["images/amaron-flo.jpg", "images/amaron-flo.jpeg", "images/amaron-flo.png", "images/amaron-flo.webp", "images/amaron-pro.jpg", "images/amaron-go.jpg"],
       "Amaron|GO": ["images/amaron-go.jpg", "images/amaron-go.jpeg", "images/amaron-go.png", "images/amaron-go.webp", "images/amaron-flo.jpg", "images/amaron-pro.jpg"],
-      "Amaron|FRESH": ["images/amaron-go.jpg", "images/amaron-hiway.jpg"],
-      "Amaron|BLACK": ["images/amaron-hiway.jpg", "images/amaron-go.jpg"],
       "Amaron|HIWAY": ["images/amaron-hiway.jpg", "images/amaron-hiway.jpeg", "images/amaron-hiway.png", "images/amaron-hiway.webp", "images/amaron-go.jpg"],
-      "Amaron|HARVEST": ["images/amaron-hiway.jpg", "images/amaron-go.jpg"],
       "Amaron|Pro Rider": [
         "images/amaron-pro-bike.jpg",
         "images/amaron-pro-bike.jpeg",
@@ -1049,9 +1047,7 @@
         "images/amaron-pro-rider.png",
         "images/amaron-pro-rider.webp",
         "images/amaron-bike.jpg",
-        "images/amaron-bike.jpeg",
         "images/amaron-bike.png",
-        "images/amaron-bike.webp",
         "images/amaron-2w.jpg",
         "images/amaron-2w.png",
       ],
@@ -1064,8 +1060,12 @@
     };
 
     function getSeriesImageChain(item) {
-      if (item.id === "SRV-JUMP-START") return SERIES_IMAGES["AARS Service|Emergency"];
-      if (item.id === "SRV-INV-HEALTH") return SERIES_IMAGES["AARS Service|Maintenance"];
+      const idKey = normalizeCodeKey(item.id);
+      const modelLower = String(item.model || "").toLowerCase();
+      if (item.isService || String(item.category || "").toLowerCase() === "services") {
+        if (idKey.includes("JUMP") || modelLower.includes("jump")) return SERIES_IMAGES["AARS Service|Emergency"];
+        return SERIES_IMAGES["AARS Service|Maintenance"];
+      }
 
       const brandLower = String(item.brand || "").toLowerCase();
       const seriesLower = String(item.series || "").toLowerCase();
@@ -1114,10 +1114,6 @@
         img.dataset.tryIdx = String(tried + 1);
         img.src = list[tried];
       } else {
-        if (img.parentElement && img.parentElement.classList.contains("bg-black")) {
-          img.parentElement.classList.remove("bg-black");
-          img.parentElement.classList.add("bg-white", "border", "border-slate-100");
-        }
         img.replaceWith(createImgFallback(titleArg || img.dataset.fbTitle || "BATTERY", subtitleArg || img.dataset.fbSub || ""));
       }
     }
@@ -1129,560 +1125,363 @@
     }
 
     // =========================================================================
-    // 3. COMPLETE BATTERY & SERVICE CATALOGUE (AMARON & EXIDE)
+    // 3. FALLBACK CATALOGUE — ALIGNED TO OFFICIAL GOOGLE SHEET PART CODES & MRPs
+    //    (Replaced automatically by Google Sheet "Live Catalogue" on page load)
     // =========================================================================
     const CATALOGUE = [
-      // --- 4-WHEELER: AMARON PRO (66M: 36F+30P) ---
-      { id: "AAM-PR-00050B20L", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 50B20L (35Ah)", ah: "35 Ah", mrp: 5650, rebate: 950, warranty: "66M (36F+30P)", fits: "Maruti Swift (2012+), Dzire, Baleno, WagonR, Alto, Celerio, Ignis, Ciaz, Ertiga, Brezza (P), Honda City (P), Amaze (P), Jazz (P), Toyota Glanza, Innova (P)" },
-      { id: "AAM-PR-00050B20R", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 50B20R (35Ah)", ah: "35 Ah", mrp: 5650, rebate: 950, warranty: "66M (36F+30P)", fits: "Maruti Swift (Upto 2012), Omni, A-Star, Esteem, Hyundai Santro Xing (Old), Tata Nano, Indica (P), Altroz XE/XM (P)" },
-      { id: "AAM-PR-0055B24LS", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 55B24LS (45Ah)", ah: "45 Ah", mrp: 6850, rebate: 1150, warranty: "66M (36F+30P)", fits: "Honda City (D), Amaze (D), Jazz (D), WR-V (D), Civic, CR-V, Accord, Hyundai Accent (P), Getz 1.3/1.4 (P), Toyota Yaris AT, Etios Cross (D), Corolla Altis (2017 P)" },
-      { id: "AAM-PR-0000DIN45", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN45 (45Ah)", ah: "45 Ah", mrp: 6950, rebate: 1150, warranty: "66M (36F+30P)", fits: "VW Polo 1.2 (P), Ameo (P), Vento (2017 P), Ford Figo, Fiesta, EcoSport (Before 2016), Fiat Punto (P), Linea (P)" },
-      { id: "AAM-PR-0000DIN50", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN50 (50Ah)", ah: "50 Ah", mrp: 7550, rebate: 1300, warranty: "66M (36F+30P)", fits: "Kia Sonet, Seltos (P), Maruti Swift/Dzire/Baleno/Brezza (Diesel 2015+), Hyundai Grand i10 NIOS (D), Aura (D), Mahindra Verito (P)" },
-      { id: "AAM-PR-0000DIN60", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN60 / DIN66 (66Ah)", ah: "66 Ah", mrp: 9250, rebate: 1650, warranty: "66M (36F+30P)", fits: "Kia Seltos (D), Hyundai Venue (D), Verna (D 2017+), Elantra (P), VW Polo (D), Vento (D), Skoda Rapid, Octavia (P), Mahindra XUV300, Renault Duster" },
-      { id: "AAM-PR-574102069", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN74 574102069 (74Ah)", ah: "74 Ah", mrp: 11450, rebate: 1950, warranty: "66M (36F+30P)", fits: "Tata Harrier (BS4), Jeep Compass, Skoda Octavia (D), Superb (D), Laura, Kodiaq, VW Jetta, Passat, Ford Endeavour (2018+), BMW X3, Audi Q3/Q7 (3.0 D)" },
-      { id: "AAM-PR-600109087", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN100 600109087 (100Ah)", ah: "100 Ah", mrp: 15850, rebate: 2650, warranty: "66M (36F+30P)", fits: "Mercedes-Benz C/E/S/GL/M/G-Class, BMW 3/5/6/7 Series, X5, X7, Audi A3/A4/A5/A6/A8/Q5/Q7, Jaguar XF/XJ/F-Pace, Porsche Cayenne" },
+      // --- 2-WHEELER: AMARON PRO RIDER & EXIDE XPLORE ---
+      { id: "ABR-PR-12APBTX25", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTX25", ah: "2.5 Ah", mrp: 1202, rebate: 150, warranty: "48M (24F+24P)", fits: "Kick-Start Bikes: Bajaj CT100/Platina/Boxer (KS), Hero Splendor/HF Deluxe/Passion (KS), Honda Shine/Unicorn (KS), TVS Star City (KS)" },
+      { id: "ABR-PR-APBTZ4L", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ4L", ah: "3-4 Ah", mrp: 1361, rebate: 200, warranty: "48M (24F+24P)", fits: "Honda Activa 3G/4G/5G/6G, Dio, Grazia, Shine (ES), Hero Splendor+/HF Deluxe/Passion Pro (ES), Suzuki Access 125 BS6, Burgman, Gixxer 150 BS6" },
+      { id: "ABR-PR-APBTZ5L", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ5L", ah: "4-5 Ah", mrp: 1622, rebate: 250, warranty: "48M (24F+24P)", fits: "Bajaj Pulsar 125/135/150/NS160, Platina/CT110/Discover (ES), Activa 125 BS6, Hornet 160, Unicorn BS6, TVS Jupiter BS6, NTORQ BS6, Yamaha FZ V3, R15 V3, MT-15" },
+      { id: "ABR-PR-12APBTX50", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTX50", ah: "5 Ah", mrp: 1705, rebate: 250, warranty: "48M (24F+24P)", fits: "TVS Jupiter (BS4), Scooty Pep+, Yamaha Fascino, RayZR, FZ16 (Old), Suzuki Access 125 (BS4), Vespa (ES), Activa (Upto 2012), Royal Enfield (KS)" },
+      { id: "ABR-PR-12APBTX7R", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTX7R", ah: "7 Ah", mrp: 1792, rebate: 350, warranty: "48M (24F+24P)", fits: "Yamaha YZF-R3, FZ25 FI, Fazer 25 FI, Mahindra Rodeo / Duro" },
+      { id: "ABR-PR-APBTZ7L", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ7L", ah: "6-7 Ah", mrp: 2117, rebate: 300, warranty: "48M (24F+24P)", fits: "TVS Apache RTR 160/180/200 (BS4), Honda CBR 150/250R, CB300R, Hero Xpulse 200, Karizma ZMR, Suzuki Gixxer 250, Yamaha FZ 25 (BS6)" },
+      { id: "ABR-PR-APBTZ9R", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ9R", ah: "8-9 Ah", mrp: 2536, rebate: 400, warranty: "48M (24F+24P)", fits: "Royal Enfield Classic 350, Bullet 350 ES, Himalayan, Bajaj Pulsar 220F/NS200/RS200, Dominar 250/400, KTM Duke, TVS Apache RTR BS6 & RR310, Jawa, Benelli" },
+      { id: "EX-XLTZ4", brand: "Exide", series: "Xplore", category: "2-Wheeler", model: "Exide Xplore XLTZ4", ah: "4 Ah", mrp: 1380, rebate: 200, warranty: "48M (24F+24P)", fits: "Honda Activa 3G/4G/5G/6G, Dio, Shine (ES), Hero Splendor+/Passion Pro (ES), Suzuki Access 125 BS6, Burgman" },
+      { id: "EX-XLTZ9", brand: "Exide", series: "Xplore", category: "2-Wheeler", model: "Exide Xplore XLTZ9", ah: "9 Ah", mrp: 2550, rebate: 400, warranty: "48M (24F+24P)", fits: "Royal Enfield Classic 350, Bullet ES, Himalayan, Pulsar 220F/NS200, Dominar 400, KTM Duke, Apache BS6, Jawa" },
+
+      // --- 4-WHEELER: AMARON PRO ---
+      { id: "AAM-PR-00050B20L", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 50B20L", ah: "35 Ah", mrp: 6438, rebate: 950, warranty: "66M (36F+30P)", fits: "Maruti Swift (2012+), Dzire, Baleno, WagonR, Alto, Celerio, Ignis, Ciaz, Ertiga, Brezza (P), Honda City (P), Amaze (P), Jazz (P), Toyota Glanza, Innova (P)" },
+      { id: "AAM-PR-00050B20R", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 50B20R", ah: "35 Ah", mrp: 6438, rebate: 950, warranty: "66M (36F+30P)", fits: "Maruti Swift (Upto 2012), Omni, A-Star, Esteem, Hyundai Santro Xing (Old), Tata Nano, Indica (P), Altroz XE/XM (P)" },
+      { id: "AAM-PR-0055B24LS", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO 55B24LS", ah: "45 Ah", mrp: 9765, rebate: 1150, warranty: "66M (36F+30P)", fits: "Honda City (D), Amaze (D), Jazz (D), WR-V (D), Civic, CR-V, Accord, Hyundai Accent (P), Getz 1.3/1.4 (P), Toyota Yaris AT, Corolla Altis (2017 P)" },
+      { id: "AAM-PR-574102069", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN74", ah: "74 Ah", mrp: 14350, rebate: 1950, warranty: "66M (36F+30P)", fits: "Tata Harrier (BS4), Jeep Compass, Skoda Octavia/Superb/Kodiaq (D), VW Jetta, Passat, Ford Endeavour (2018+), BMW X3, Audi Q3/Q7 (3.0 D)" },
+      { id: "AAM-PR-600109087", brand: "Amaron", series: "PRO", category: "4-Wheeler", model: "Amaron PRO DIN100", ah: "100 Ah", mrp: 24019, rebate: 2650, warranty: "66M (36F+30P)", fits: "Mercedes-Benz C/E/S/GL/M/G-Class, BMW 3/5/6/7 Series, X5, X7, Audi A3/A4/A5/A6/A8/Q5/Q7, Jaguar XF/XJ/F-Pace" },
 
       // --- 4-WHEELER: AMARON FLO ---
-      { id: "AAM-FL-00042B20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 42B20L / 36B20L (35Ah)", ah: "35 Ah", mrp: 5150, rebate: 950, warranty: "72M (36F+36P)", fits: "Maruti Swift (2012+), Dzire, Baleno, WagonR, Alto, Celerio, Ignis, Ciaz, Ertiga, Brezza (P), Honda City (P), Amaze (P), Jazz (P), Toyota Glanza, Etios (P)" },
-      { id: "AAM-FL-00042B20R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 42B20R (35Ah)", ah: "35 Ah", mrp: 5150, rebate: 950, warranty: "72M (36F+36P)", fits: "Maruti Swift (Upto 2012), Omni, A-Star, Esteem, Hyundai Santro Xing (Old), Tata Nano, Indica (P), Altroz XE/XM (P)" },
-      { id: "AAM-FL-BH38B20R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO BH38B20R (35Ah)", ah: "35 Ah", mrp: 5050, rebate: 950, warranty: "72M (36F+36P)", fits: "Hyundai Eon 0.8L (Petrol), Renault Kwid (R-Terminal Variant)" },
-      { id: "AAM-FL-BH40B20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO BH40B20L (40Ah)", ah: "40 Ah", mrp: 5450, rebate: 1000, warranty: "72M (36F+36P)", fits: "Hyundai i10, Grand i10 (P), Grand i10 NIOS (P), Xcent (P), Aura (P), Elite i20 (2015+ P), Venue (P), Verna (2017+ P), Santro (2018+), Renault Kwid, Datsun Redi-Go" },
-      { id: "AAM-FL-BH45D20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO BH45D20L (45Ah)", ah: "45 Ah", mrp: 6150, rebate: 1150, warranty: "60M (30F+30P)", fits: "Hyundai Creta (Petrol 2020), i20 (2008–14 P), i20 Facelift (2018+ P), Fluidic Verna (P), Grand i10 (Diesel 2013–19), Xcent (Diesel), Getz 1.1" },
-      { id: "AAM-FL-00050B24L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 50B24L (50Ah)", ah: "50 Ah", mrp: 6650, rebate: 1250, warranty: "60M (30F+30P)", fits: "Nissan Magnite (Petrol 2020), Renault Triber RXZ (Petrol), Maruti Celerio (Diesel), Baleno RS (Petrol), Eeco Ambulance (Diesel)" },
-      { id: "AAM-FL-545106036", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN45 545106036 (45Ah)", ah: "45 Ah", mrp: 6350, rebate: 1150, warranty: "60M (30F+30P)", fits: "VW Polo 1.2 (P), Ameo (P), Vento (2017 P), Ford Figo, Fiesta, EcoSport (Before 2016), Fiat Punto (P), Linea (P)" },
-      { id: "AAM-FL-550114042", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN50L 550114042 (50Ah)", ah: "50 Ah", mrp: 6950, rebate: 1300, warranty: "60M (30F+30P)", fits: "Kia Sonet (All Variants), Kia Seltos (Petrol), Maruti Swift / Dzire / Baleno / Brezza / Ciaz / Ertiga / Ritz / Ignis (Diesel 2015+), Hyundai Grand i10 NIOS (D), Aura (D), Renault Duster 110PS (D), Mahindra Verito (P), Ford Aspire/Freestyle (P)" },
-      { id: "AAM-FL-550113042", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN50R 550113042 (50Ah)", ah: "50 Ah", mrp: 6950, rebate: 1300, warranty: "60M (30F+30P)", fits: "Tata Tiago (Petrol 2018+), Tata Tigor (Petrol 2018+) — Right-Side Positive Terminal" },
-      { id: "AAM-FL-555111054", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN55L 555111054 (55Ah)", ah: "55 Ah", mrp: 7550, rebate: 1400, warranty: "60M (30F+30P)", fits: "Tata Tiago (Diesel), Tigor (Diesel), Zest (Diesel), Bolt (Diesel), Toyota Platinum Etios (Diesel)" },
-      { id: "AAM-FL-555112054", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN55R 555112054 (55Ah)", ah: "55 Ah", mrp: 7550, rebate: 1400, warranty: "60M (30F+30P)", fits: "Tata Nexon (Diesel 2018+), Ford EcoSport (Diesel 2017+), Freestyle (Diesel), Figo Aspire (Diesel)" },
-      { id: "AAM-FL-565106590", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN65 565106590 (65Ah)", ah: "65 Ah", mrp: 8450, rebate: 1600, warranty: "60M (30F+30P)", fits: "Toyota Innova Crysta (Diesel 2016+), Fortuner (Diesel 2017+), Maruti Swift/Dzire/Baleno/Ertiga (Diesel Upto 2014), S-Cross 1.6 (D), Grand Vitara (P)" },
-      { id: "AAM-FL-566112060", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN66 566112060 (66Ah)", ah: "66 Ah", mrp: 8650, rebate: 1650, warranty: "60M (30F+30P)", fits: "Kia Seltos (Diesel), Hyundai Venue (Diesel), Verna (Diesel 2017+), Elantra (Petrol), Mahindra XUV300 (P & D), VW Polo (D), Vento (P & D), Skoda Rapid, Octavia (P), Renault Duster (P & 80PS D)" },
-      { id: "AAM-FL-580112073", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN80 580112073 (80Ah)", ah: "80 Ah", mrp: 10650, rebate: 1950, warranty: "60M (30F+30P)", fits: "Toyota Fortuner (Petrol AT 2017), Chevrolet Cruze (D), Captiva (D), BMW X1, Mercedes A-Class, Volvo XC60 (D)" },
-      { id: "AAM-FL-00080D23L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 80D23L (55Ah)", ah: "55 Ah", mrp: 7650, rebate: 1450, warranty: "60M (30F+30P)", fits: "MG Hector, Toyota Etios (Diesel), Etios Liva (Diesel), Corolla 1.4L (Diesel), Camry (Petrol)" },
-      { id: "AAM-FL-BH90D23L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO BH90D23L (70Ah)", ah: "70 Ah", mrp: 8950, rebate: 1700, warranty: "60M (30F+30P)", fits: "Hyundai Creta (Diesel 2020), i20 / Elite i20 / Active (Diesel), Verna (Fluidic Diesel), Elantra (Diesel), Xcent Prime (D), Toyota Corolla Altis (Diesel), Camry AT" },
-      { id: "AAM-FL-00095D26R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 95D26R (65Ah)", ah: "65 Ah", mrp: 8350, rebate: 1650, warranty: "60M (30F+30P)", fits: "Mahindra Scorpio (D), Bolero (D), Xylo (D), Thar (D), Tata Indica/Indigo/Manza/Vista (D), Chevrolet Tavera/Enjoy (D)" },
-      { id: "AAM-FL-00095D26L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 95D26L (65Ah)", ah: "65 Ah", mrp: 8350, rebate: 1650, warranty: "60M (30F+30P)", fits: "Toyota Innova (Diesel Old), Toyota Qualis (Petrol & Diesel)" },
-      { id: "AAM-FL-00105D26R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 105D26R (72Ah)", ah: "72 Ah", mrp: 9150, rebate: 1800, warranty: "60M (30F+30P)", fits: "Mahindra Scorpio / Bolero / Quanto / TUV300 Plus (Micro Hybrid Start-Stop Diesel)" },
-      { id: "AAM-FL-00105D31R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 105D31R (86Ah)", ah: "86 Ah", mrp: 10250, rebate: 2150, warranty: "60M (30F+30P)", fits: "Tata Safari Dicor, Sumo Grande, Venture (D), Sumo Gold BS3, Mahindra Bolero (2000 D), Force Traveller / Trax" },
-      { id: "AAM-FL-00105D31L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 105D31L (86Ah)", ah: "86 Ah", mrp: 10250, rebate: 2150, warranty: "60M (30F+30P)", fits: "Toyota Fortuner (Diesel Old), Land Cruiser, Tata Safari Storme, Hexa, Aria, Xenon, Hyundai Tucson (D), Santa Fe (D)" },
-      { id: "AAM-FL-00135D31R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 135D31R (90Ah)", ah: "90 Ah", mrp: 10950, rebate: 2300, warranty: "60M (30F+30P)", fits: "Mahindra XUV500 (Diesel), TUV300 AT (Diesel), SsangYong Rexton (D)" },
+      { id: "AAM-FL-00042B20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 42B20L", ah: "35 Ah", mrp: 5843, rebate: 950, warranty: "72M (36F+36P)", fits: "Maruti Swift (2012+), Dzire, Baleno, WagonR, Alto, Celerio, Ignis, Ciaz, Ertiga, Brezza (P), Honda City (P), Amaze (P), Toyota Glanza, Etios (P)" },
+      { id: "AAM-FL-00042B20R", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 42B20R", ah: "35 Ah", mrp: 5843, rebate: 950, warranty: "72M (36F+36P)", fits: "Maruti Swift (Upto 2012), Omni, A-Star, Esteem, Hyundai Santro Xing (Old), Tata Nano, Indica (P), Altroz XE/XM (P)" },
+      { id: "AAM-FL-0BH40B20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO BH40B20L", ah: "40 Ah", mrp: 6237, rebate: 1000, warranty: "72M (36F+36P)", fits: "Hyundai i10, Grand i10 (P), Grand i10 NIOS (P), Xcent (P), Aura (P), Elite i20 (2015+ P), Venue (P), Verna (2017+ P), Santro (2018+), Renault Kwid, Datsun Redi-Go" },
+      { id: "AAM-FL-0BH45D20L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO BH45D20L", ah: "45 Ah", mrp: 8186, rebate: 1150, warranty: "60M (30F+30P)", fits: "Hyundai Creta (P 2020), i20 (2008–14 P), i20 Facelift (P), Fluidic Verna (P), Grand i10 (D 2013–19), Xcent (D)" },
+      { id: "AAM-FL-0BH90D23L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO BH90D23L", ah: "70 Ah", mrp: 8931, rebate: 1700, warranty: "60M (30F+30P)", fits: "Hyundai Creta (D 2020), i20/Elite i20/Active (D), Fluidic Verna (D), Elantra (D), Xcent Prime (D), Toyota Corolla Altis (D), Camry AT" },
+      { id: "AAM-FL-545106036", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN45 (545106036)", ah: "45 Ah", mrp: 7621, rebate: 1150, warranty: "60M (30F+30P)", fits: "VW Polo 1.2 (P), Ameo (P), Vento (2017 P), Ford Figo, Fiesta, EcoSport (Before 2016), Fiat Punto/Linea (P)" },
+      { id: "AAM-FL-550114042", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN50 (550114042)", ah: "50 Ah", mrp: 8395, rebate: 1300, warranty: "60M (30F+30P)", fits: "Kia Sonet (All Variants), Kia Seltos (P), Maruti Swift/Dzire/Baleno/Brezza/Ciaz/Ertiga (Diesel 2015+), Hyundai Grand i10 NIOS (D), Aura (D), Renault Duster 110PS (D)" },
+      { id: "AAM-FL-550113042", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN50 (550113042)", ah: "50 Ah", mrp: 8395, rebate: 1300, warranty: "60M (30F+30P)", fits: "Tata Tiago (Petrol 2018+), Tata Tigor (Petrol 2018+) — Right-Side Positive Terminal" },
+      { id: "AAM-FL-555111054", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN55 (555111054)", ah: "55 Ah", mrp: 9560, rebate: 1400, warranty: "60M (30F+30P)", fits: "Tata Tiago (D), Tigor (D), Zest (D), Bolt (D), Toyota Platinum Etios (D)" },
+      { id: "AAM-FL-555112054", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN55 (555112054)", ah: "55 Ah", mrp: 9560, rebate: 1400, warranty: "60M (30F+30P)", fits: "Tata Nexon (D 2018+), Ford EcoSport (D 2017+), Freestyle (D), Figo Aspire (D)" },
+      { id: "AAM-FL-565106590", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN65 (565106590)", ah: "65 Ah", mrp: 9837, rebate: 1600, warranty: "60M (30F+30P)", fits: "Toyota Innova Crysta (D 2016+), Fortuner (D 2017+), Maruti Swift/Dzire/Baleno/Ertiga (Diesel Upto 2014), S-Cross 1.6 (D)" },
+      { id: "AAM-FL-566112060", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN66 (566112060)", ah: "66 Ah", mrp: 9770, rebate: 1650, warranty: "60M (30F+30P)", fits: "Kia Seltos (D), Hyundai Venue (D), Verna (D 2017+), Mahindra XUV300, VW Polo/Vento (D), Skoda Rapid, Renault Duster" },
+      { id: "AAM-FL-580112073", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO DIN80 (580112073)", ah: "80 Ah", mrp: 14603, rebate: 1950, warranty: "60M (30F+30P)", fits: "Toyota Fortuner (P AT), Chevrolet Cruze (D), Captiva (D), BMW X1, Mercedes A-Class" },
+      { id: "AAM-FL-00080D23L", brand: "Amaron", series: "FLO", category: "4-Wheeler", model: "Amaron FLO 80D23L", ah: "55 Ah", mrp: 8490, rebate: 1450, warranty: "60M (30F+30P)", fits: "MG Hector, Toyota Etios (D), Etios Liva (D)" },
 
-      // --- 4-WHEELER: AMARON GO ---
-      { id: "AAM-GO-00038B20L", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 38B20L (35Ah)", ah: "35 Ah", mrp: 4550, rebate: 950, warranty: "60M (30F+30P)", fits: "Maruti Alto, WagonR, Swift (2012+), Dzire, Baleno, Celerio, Eeco, Honda City (P), Amaze (P), Toyota Glanza, Etios (P)" },
-      { id: "AAM-GO-00038B20R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 38B20R (35Ah)", ah: "35 Ah", mrp: 4550, rebate: 950, warranty: "60M (30F+30P)", fits: "Maruti Swift (Upto 2012), Omni, A-Star, Esteem, Hyundai Santro Xing (Old), Tata Nano, Indica (P)" },
-      { id: "AAM-GO-00034B20R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 34B20R (32Ah)", ah: "32 Ah", mrp: 4250, rebate: 850, warranty: "60M (30F+30P)", fits: "Maruti Alto K10 (Petrol), WagonR Stingray (Petrol), Maruti Ritz (Petrol), Maruti 800 Non-AC" },
+      // --- 4-WHEELER: AMARON GO & EXIDE MILEAGE ---
+      { id: "AAM-GO-00034B20R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 34B20R", ah: "32-35 Ah", mrp: 4972, rebate: 850, warranty: "60M (30F+30P)", fits: "Maruti Alto K10 (P), WagonR Stingray (P), Ritz (P), 800 Non-AC" },
+      { id: "AAM-GO-00038B20L", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 38B20L", ah: "35 Ah", mrp: 5267, rebate: 950, warranty: "60M (30F+30P)", fits: "Maruti Alto, WagonR, Swift (2012+), Dzire, Baleno, Celerio, Eeco, Honda City (P), Amaze (P), Toyota Glanza" },
+      { id: "AAM-GO-00038B20R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 38B20R", ah: "35 Ah", mrp: 5267, rebate: 950, warranty: "60M (30F+30P)", fits: "Maruti Swift (Upto 2012), Omni, A-Star, Esteem, Hyundai Santro Xing (Old), Tata Nano, Indica (P)" },
+      { id: "AAMGO--0BH38B20R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO BH38B20R", ah: "35 Ah", mrp: 5805, rebate: 950, warranty: "60M (30F+30P)", fits: "Hyundai Eon 0.8L (Petrol), Renault Kwid (R-Terminal)" },
+      { id: "AAMGO--00050B24L", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 50B24L", ah: "50 Ah", mrp: 7946, rebate: 1250, warranty: "48M (24F+24P)", fits: "Nissan Magnite (P), Renault Triber RXZ (P), Maruti Celerio (D), Baleno RS (P)" },
+      { id: "AAM-GO-00095D26R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 95D26R", ah: "65 Ah", mrp: 9111, rebate: 1650, warranty: "48M (24F+24P)", fits: "Mahindra Scorpio (D), Bolero (D), Xylo (D), Thar (D), Tata Indica/Indigo/Manza/Vista (D)" },
+      { id: "AAM-GO-00095D26L", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 95D26L", ah: "65 Ah", mrp: 9111, rebate: 1650, warranty: "48M (24F+24P)", fits: "Toyota Innova (Diesel Old), Toyota Qualis" },
+      { id: "AAMGO--00105D26R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 105D26R", ah: "72 Ah", mrp: 10062, rebate: 1800, warranty: "48M (24F+24P)", fits: "Mahindra Scorpio / Bolero / Quanto / TUV300 Plus (Micro Hybrid Diesel)" },
+      { id: "AAMGO--00105D31R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 105D31R", ah: "86 Ah", mrp: 9814, rebate: 2150, warranty: "48M (24F+24P)", fits: "Tata Safari Dicor, Sumo Grande, Venture (D), Sumo Gold BS3" },
+      { id: "AAM-GO-00105D31L", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 105D31L", ah: "86 Ah", mrp: 9814, rebate: 2150, warranty: "48M (24F+24P)", fits: "Toyota Fortuner (D Old), Tata Safari Storme, Hexa, Aria, Hyundai Tucson (D), Santa Fe (D)" },
+      { id: "AAMGO--00135D31R", brand: "Amaron", series: "GO", category: "4-Wheeler", model: "Amaron GO 135D31R", ah: "90 Ah", mrp: 10740, rebate: 2300, warranty: "48M (24F+24P)", fits: "Mahindra XUV500 (Diesel), TUV300 AT (Diesel)" },
+      { id: "EX-ML38B20L", brand: "Exide", series: "Mileage", category: "4-Wheeler", model: "Exide Mileage ML38B20L", ah: "35 Ah", mrp: 5400, rebate: 950, warranty: "60M (30F+30P)", fits: "Maruti Swift (2012+), Dzire, Baleno, WagonR, Alto, Celerio, Eeco, Honda City (P), Amaze (P)" },
+      { id: "EX-MLDIN55", brand: "Exide", series: "Mileage", category: "4-Wheeler", model: "Exide Mileage MLDIN55", ah: "55 Ah", mrp: 9400, rebate: 1400, warranty: "60M (30F+30P)", fits: "Tata Nexon (D), Tiago (D), Tigor (D), Zest (D), Ford EcoSport (D 2017+)" },
 
-      // --- 4-WHEELER: EXIDE MILEAGE ---
-      { id: "EXD-ML-38B20L", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage ML38B20L (35Ah)", ah: "35 Ah", mrp: 4850, rebate: 950, warranty: "60M (30F+30P)", fits: "Maruti Swift (2012+), Dzire, Baleno, WagonR, Alto, Celerio, Eeco, Honda City (P), Amaze (P)" },
-      { id: "EXD-ML-38B20R", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage ML38B20R (35Ah)", ah: "35 Ah", mrp: 4850, rebate: 950, warranty: "60M (30F+30P)", fits: "Maruti Swift (Upto 2012), Omni, Hyundai Santro Xing (Old), Tata Nano, Indica (P)" },
-      { id: "EXD-ML-40B20L", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage ML40B20L (40Ah)", ah: "40 Ah", mrp: 5250, rebate: 1000, warranty: "60M (30F+30P)", fits: "Hyundai i10, Grand i10 (P), Grand i10 NIOS (P), Xcent (P), Aura (P), Elite i20 (P), Venue (P), Santro (2018+)" },
-      { id: "EXD-ML-DIN45", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MLDIN45 (45Ah)", ah: "45 Ah", mrp: 6250, rebate: 1150, warranty: "60M (30F+30P)", fits: "Hyundai Creta (P), i20 (P), VW Polo (P), Ameo (P), Ford Figo, EcoSport (Old)" },
-      { id: "EXD-ML-DIN50", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MLDIN50 (50Ah)", ah: "50 Ah", mrp: 6850, rebate: 1300, warranty: "60M (30F+30P)", fits: "Kia Sonet, Seltos (P), Maruti Swift/Dzire/Baleno/Brezza (Diesel 2015+), Hyundai Grand i10 NIOS (D), Aura (D)" },
-      { id: "EXD-ML-DIN55", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MLDIN55 (55Ah)", ah: "55 Ah", mrp: 7450, rebate: 1400, warranty: "60M (30F+30P)", fits: "Tata Nexon (D), Tiago (D), Tigor (D), Zest (D), Ford EcoSport (D 2017+)" },
-      { id: "EXD-ML-DIN60", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MLDIN60 (60Ah)", ah: "60 Ah", mrp: 8250, rebate: 1600, warranty: "60M (30F+30P)", fits: "Toyota Innova Crysta (D), Fortuner (D 2017+), Maruti Swift/Dzire/Ertiga (Old Diesel)" },
-      { id: "EXD-ML-DIN66", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MLDIN66 (66Ah)", ah: "66 Ah", mrp: 8550, rebate: 1650, warranty: "60M (30F+30P)", fits: "Kia Seltos (D), Hyundai Venue (D), Verna (D 2017+), Mahindra XUV300, VW Polo/Vento (D), Skoda Rapid" },
-      { id: "EXD-ML-DIN74", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MLDIN74 (74Ah)", ah: "74 Ah", mrp: 10450, rebate: 1950, warranty: "60M (30F+30P)", fits: "Tata Harrier, Jeep Compass, Skoda Octavia/Superb/Kodiaq (D), VW Jetta/Passat, Ford Endeavour" },
-      { id: "EXD-ML-DIN80", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MLDIN80 (80Ah)", ah: "80 Ah", mrp: 10550, rebate: 1950, warranty: "60M (30F+30P)", fits: "Toyota Fortuner (P AT), Chevrolet Cruze (D), BMW X1, Mercedes A-Class" },
-      { id: "EXD-ML-DIN100", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage MLDIN100 (100Ah)", ah: "100 Ah", mrp: 14850, rebate: 2650, warranty: "60M (30F+30P)", fits: "Mercedes-Benz, BMW, Audi, Jaguar, Porsche Luxury Cars & SUVs" },
-      { id: "EXD-ML-70D23L", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage ML70D23L (70Ah)", ah: "70 Ah", mrp: 8750, rebate: 1700, warranty: "60M (30F+30P)", fits: "Hyundai Creta (D 2020), i20 (D), Verna (D), Elantra (D), Toyota Corolla Altis (D)" },
-      { id: "EXD-ML-95D26R", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage ML95D26R (65Ah)", ah: "65 Ah", mrp: 8150, rebate: 1650, warranty: "60M (30F+30P)", fits: "Mahindra Scorpio (D), Bolero (D), Xylo (D), Thar (D), Tata Indica/Vista (D)" },
-      { id: "EXD-ML-105D31R", brand: "Exide", series: "MILEAGE", category: "4-Wheeler", model: "Exide Mileage ML105D31R (86Ah)", ah: "86 Ah", mrp: 9950, rebate: 2150, warranty: "60M (30F+30P)", fits: "Tata Safari Dicor, Sumo Grande, Mahindra XUV500 (D), Toyota Fortuner (Old D)" },
+      // --- COMMERCIAL / 3W / TRACTOR ---
+      { id: "AAM-BL-BL0030RMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", isCommercial: true, model: "Amaron BLACK (New) BL30RMF", ah: "32 Ah", mrp: 3907, rebate: 850, warranty: "18M (18F)", fits: "3-Wheelers: Bajaj RE (2S/4S/CNG/LPG/Diesel), RE Compact, Maxima, TVS King, Atul Shakti CNG" },
+      { id: "AAM-BL-BL0040RMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", isCommercial: true, model: "Amaron BLACK (New) BL40RMF", ah: "35 Ah", mrp: 4246, rebate: 950, warranty: "18M (18F)", fits: "Piaggio APE 501/City/Xtra (CNG & LPG), Atul Shakti Delivery/Passenger, Maruti Super Carry" },
+      { id: "AAM-BL-BL0040LMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", isCommercial: true, model: "Amaron BLACK (New) BL40LMF", ah: "35 Ah", mrp: 4246, rebate: 950, warranty: "18M (18F)", fits: "Tata Ace, Tata Ace HT, Tata Magic (35Ah L-Terminal)" },
+      { id: "AAM-BL-BL0060RMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", isCommercial: true, model: "Amaron BLACK (New) BL60RMF", ah: "60 Ah", mrp: 6633, rebate: 1500, warranty: "18M (18F)", fits: "Ashok Leyland Dost, Mahindra Gio, Maxximo, Alfa/Champion 3W, Bajaj Mega Max (D)" },
+      { id: "AAM-BL-BL0070RMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", isCommercial: true, model: "Amaron BLACK (New) BL70RMF", ah: "65 Ah", mrp: 7946, rebate: 1650, warranty: "18M (18F)", fits: "Tata Super Ace, Ace Iris/Zip, Mahindra Load King" },
+      { id: "AAM-BL-BL0080RMF", brand: "Amaron", series: "BLACK (New)", category: "4-Wheeler", isCommercial: true, model: "Amaron BLACK (New) BL80RMF", ah: "75-80 Ah", mrp: 8091, rebate: 1900, warranty: "18M (18F)", fits: "Tata 407/SFC 407/410/207, Ashok Leyland Partner, Eicher Pro, Tractors (30–50 HP)" },
+      { id: "AAM-HW-HC620D31R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", isCommercial: true, model: "Amaron HIWAY HC620D31R", ah: "80 Ah", mrp: 9082, rebate: 2050, warranty: "24M (18F+6P)", fits: "Ashok Leyland Partner, Boss 913, Eicher Pro 10.50–11.10, BharatBenz" },
+      { id: "AAM-HW-NT700E41R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", isCommercial: true, model: "Amaron HIWAY NT700E41R", ah: "100 Ah", mrp: 11430, rebate: 2650, warranty: "24M (18F+6P)", fits: "Tata LPT 1613/2518, LPS 4018, Ashok Leyland Captain, Force Traveller, JCB" },
+      { id: "AAM-HW-NT800F51R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", isCommercial: true, model: "Amaron HIWAY NT800F51R", ah: "120 Ah", mrp: 14287, rebate: 3150, warranty: "24M (18F+6P)", fits: "Tata 1109/1512/1613, Ashok Leyland 3118/3518, BharatBenz, JCB 3DX/4DX" },
+      { id: "AAM-HW-NTX00D04R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", isCommercial: true, model: "Amaron HIWAY NTX00D04R", ah: "150 Ah", mrp: 18454, rebate: 3850, warranty: "24M (18F+6P)", fits: "Tata LPT 2518/3118/3723, Ashok Leyland Bus, Volvo Bus, Cummins DG" },
+      { id: "AAM-HR-TR500D31R", brand: "Amaron", series: "HARVEST", category: "4-Wheeler", isCommercial: true, model: "Amaron HARVEST TR500D31R", ah: "75-80 Ah", mrp: 8989, rebate: 1950, warranty: "36M (18F+18P)", fits: "Tractors: Mahindra Yuvo, Eicher, Farmtrac, Powertrac, Sonalika, Massey Ferguson, New Holland" },
 
-      // --- 2-WHEELER: AMARON PRO RIDER & EXIDE XPLORE ---
-      { id: "AAM-2W-APBTX25", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTX25 (2.5Ah)", ah: "2.5 Ah", mrp: 1202, rebate: 150, warranty: "48M (24F+24P)", fits: "Kick-Start Bikes: Bajaj CT100/Platina/Boxer (KS), Hero Splendor/HF Deluxe/Passion (KS), Honda Shine/Unicorn (KS), TVS Star City/Victor (KS), Yamaha Crux/RX100" },
-      { id: "AAM-2W-APBTZ4L", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ4L (3Ah)", ah: "3 Ah", mrp: 1410, rebate: 200, warranty: "48M (24F+24P)", fits: "Honda Activa 3G/4G/5G/6G (ES), Dio, Grazia, Aviator, Activa 125 (Upto 2019), Shine (ES), Livo, Hero Splendor+/HF Deluxe/Passion Pro (ES), Suzuki Access 125 BS6, Burgman, Gixxer 150 BS6, TVS XL100 i-Touch" },
-      { id: "AAM-2W-APBTZ5L", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ5L (4Ah)", ah: "4 Ah", mrp: 1625, rebate: 250, warranty: "48M (24F+24P)", fits: "Bajaj Pulsar 125/135/150/NS160, Platina/CT110/Discover (ES), Avenger 150/160, Honda Activa 125 BS6, Hornet 160, Unicorn BS6, TVS Jupiter BS6, NTORQ 125 BS6, Yamaha FZ V3, R15 V3, MT-15, Hero Pleasure+, Maestro Edge, Destini 125" },
-      { id: "AAM-2W-APBTX50", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTX50 (5Ah)", ah: "5 Ah", mrp: 1850, rebate: 250, warranty: "48M (24F+24P)", fits: "TVS Jupiter (BS4), Scooty Pep+, Yamaha Fascino, RayZR, FZ16/FZS (Old), Suzuki Access 125 (BS4), Piaggio Vespa (ES), Honda Activa (Upto 2012), Royal Enfield Kick-Start" },
-      { id: "AAM-2W-APBTZ7L", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ7L (6Ah)", ah: "6 Ah", mrp: 2290, rebate: 300, warranty: "48M (24F+24P)", fits: "TVS Apache RTR 160/180/200 (BS4), Honda CBR 150/250R, CB300R, Hero Xpulse 200, Karizma ZMR, Suzuki Gixxer 250, Yamaha FZ25 / FZS 25 (BS6)" },
-      { id: "AAM-2W-APBTX7R", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTX7R (7Ah)", ah: "7 Ah", mrp: 2490, rebate: 350, warranty: "48M (24F+24P)", fits: "Yamaha YZF-R3, FZ25 FI, Fazer 25 FI, Mahindra Rodeo / Duro" },
-      { id: "AAM-2W-APBTZ9R", brand: "Amaron", series: "Pro Rider", category: "2-Wheeler", model: "Amaron Pro Rider APBTZ9R (8Ah)", ah: "8 Ah", mrp: 2890, rebate: 400, warranty: "48M (24F+24P)", fits: "Royal Enfield Classic 350, Bullet 350 ES, Electra, Thunderbird, Himalayan 410, Bajaj Pulsar 220F/NS200/RS200, Dominar 250/400, KTM Duke/RC 125–390, TVS Apache RTR BS6 & RR310, Jawa, Benelli" },
-      { id: "EXD-XP-TZ4", brand: "Exide", series: "XPLORE", category: "2-Wheeler", model: "Exide Xplore XLTZ4 (3Ah)", ah: "3 Ah", mrp: 1380, rebate: 200, warranty: "48M (24F+24P)", fits: "Honda Activa 3G/4G/5G/6G, Dio, Shine (ES), Hero Splendor+/Passion Pro (ES), Suzuki Access 125 BS6, Burgman" },
-      { id: "EXD-XP-TZ5", brand: "Exide", series: "XPLORE", category: "2-Wheeler", model: "Exide Xplore XLTZ5 (4Ah)", ah: "4 Ah", mrp: 1590, rebate: 250, warranty: "48M (24F+24P)", fits: "Bajaj Pulsar 125/150/NS160, Activa 125 BS6, TVS Jupiter BS6, NTORQ 125, Yamaha FZ V3, R15 V3, MT-15" },
-      { id: "EXD-XP-TZ7", brand: "Exide", series: "XPLORE", category: "2-Wheeler", model: "Exide Xplore XLTZ7 (6Ah)", ah: "6 Ah", mrp: 2240, rebate: 300, warranty: "48M (24F+24P)", fits: "TVS Apache RTR 160/180/200 (BS4), Honda CBR 150/250R, Hero Xpulse, Suzuki Gixxer 250, Yamaha FZ25" },
-      { id: "EXD-XP-TZ9", brand: "Exide", series: "XPLORE", category: "2-Wheeler", model: "Exide Xplore XLTZ9 (8Ah)", ah: "8 Ah", mrp: 2820, rebate: 400, warranty: "48M (24F+24P)", fits: "Royal Enfield Classic 350, Bullet ES, Himalayan, Pulsar 220F/NS200, Dominar 400, KTM Duke/RC, Apache BS6, Jawa" },
-
-      // --- COMMERCIAL / 3W / TRACTOR (LISTED UNDER 4-WHEELER / COMMERCIAL) ---
-      { id: "AAM-FR-0FR300RMF", brand: "Amaron", series: "FRESH", category: "4-Wheeler", isCommercial: true, model: "Amaron FRESH FR300RMF (32Ah - 3W)", ah: "32 Ah", mrp: 4150, rebate: 850, warranty: "12M (12F)", fits: "3-Wheelers: Bajaj RE (2S/4S/CNG/LPG/Diesel), RE Compact, Maxima, TVS King Deluxe/Duramax, Atul Shakti CNG" },
-      { id: "AAM-FR-0FR400RMF", brand: "Amaron", series: "FRESH", category: "4-Wheeler", isCommercial: true, model: "Amaron FRESH FR400RMF (35Ah - 3W/LCV)", ah: "35 Ah", mrp: 4450, rebate: 950, warranty: "12M (12F)", fits: "Piaggio APE 501 / City / City Plus / DX / Xtra LDX (CNG & LPG), Atul Shakti Delivery/Passenger (CNG/LPG), Maruti Super Carry" },
-      { id: "AAM-FR-0FR400LMF", brand: "Amaron", series: "FRESH", category: "4-Wheeler", isCommercial: true, model: "Amaron FRESH FR400LMF (35Ah - LCV)", ah: "35 Ah", mrp: 4450, rebate: 950, warranty: "12M (12F)", fits: "Tata Ace, Tata Ace HT, Tata Magic (35Ah L-Terminal)" },
-      { id: "AAM-BL-00BL600R", brand: "Amaron", series: "BLACK", category: "4-Wheeler", isCommercial: true, model: "Amaron BLACK BL600R / FR650RMF (60Ah)", ah: "60 Ah", mrp: 6850, rebate: 1500, warranty: "18M (18F)", fits: "Ashok Leyland Dost (Strong/Lite/CNG/Xpress), Mahindra Gio, Maxximo, Alfa/Champion 3W, Bajaj Mega Max (D), Atul GEM Cargo (D)" },
-      { id: "AAM-BL-00BL700R", brand: "Amaron", series: "BLACK", category: "4-Wheeler", isCommercial: true, model: "Amaron BLACK BL700R (65Ah - LCV)", ah: "65 Ah", mrp: 7350, rebate: 1650, warranty: "18M (18F)", fits: "Tata Super Ace, Ace Iris/Zip, Mahindra Load King" },
-      { id: "AAM-BL-00BL800R", brand: "Amaron", series: "BLACK", category: "4-Wheeler", isCommercial: true, model: "Amaron BLACK BL800R (75Ah - LCV/Tractor)", ah: "75 Ah", mrp: 8450, rebate: 1900, warranty: "18M (18F)", fits: "Tata 407, SFC 407, 410, 207, Ashok Leyland Partner, Eicher Pro 10.50–11.10, Tractors (30–50 HP)" },
-      { id: "AAM-HW-HC620D31R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", isCommercial: true, model: "Amaron HIWAY HC620D31R (80Ah - Truck)", ah: "80 Ah", mrp: 9450, rebate: 2050, warranty: "24M (18F+6P)", fits: "Ashok Leyland Partner, Boss 913, Eicher Pro 10.50/10.75/11.10, BharatBenz 914R/1214R/1617R, SML Isuzu" },
-      { id: "AAM-HW-NT700E41R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", isCommercial: true, model: "Amaron HIWAY NT700E41R (100Ah - Heavy)", ah: "100 Ah", mrp: 11850, rebate: 2650, warranty: "24M (18F+6P)", fits: "Tata LPT 1613, 2518, LPS 4018, Ashok Leyland Captain, Force Traveller 26-Seater, JCB 2DX/3DXL" },
-      { id: "AAM-HW-NT800F51R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", isCommercial: true, model: "Amaron HIWAY NT800F51R (120Ah - HCV)", ah: "120 Ah", mrp: 13950, rebate: 3150, warranty: "24M (18F+6P)", fits: "Tata 1109/1512/1613, Ashok Leyland 3118/3518/4923, BharatBenz 2523R/3123R, JCB 3DX/4DX" },
-      { id: "AAM-HW-NTX00D04R", brand: "Amaron", series: "HIWAY", category: "4-Wheeler", isCommercial: true, model: "Amaron HIWAY NTX00D04R (150Ah - HCV/Bus)", ah: "150 Ah", mrp: 16950, rebate: 3850, warranty: "24M (18F+6P)", fits: "Tata LPT 2518/3118/3723, Ashok Leyland Viking/Lynx Bus, BharatBenz 2823R/3523R, Volvo Bus, Cummins DG" },
-      { id: "AAM-HV-TR500D31R", brand: "Amaron", series: "HARVEST", category: "4-Wheeler", isCommercial: true, model: "Amaron HARVEST TR500D31R (75Ah - Tractor)", ah: "75 Ah", mrp: 8750, rebate: 1950, warranty: "36M (18F+18P)", fits: "Tractors: Mahindra Yuvo, Eicher, Escorts/Farmtrac/Powertrac, Sonalika, Massey Ferguson, New Holland, Preet" },
-
-      // --- HOME INVERTER (TALL TUBULAR) ---
-      { id: "AAM-CR-CR15000", brand: "Amaron", series: "CURRENT", category: "Home Inverter", model: "Amaron Current CR15000 (150Ah Tubular)", ah: "150 Ah", mrp: 16450, rebate: 3800, warranty: "60M (36F+24P)", fits: "Home & Office Sine-Wave / Square-Wave Inverters (Luminous, Microtek, Exide, Amaron, Livguard, V-Guard)" },
-      { id: "AAM-CR-CR18000", brand: "Amaron", series: "CURRENT", category: "Home Inverter", model: "Amaron Current CR18000 (180Ah Tubular)", ah: "180 Ah", mrp: 18950, rebate: 4300, warranty: "60M (36F+24P)", fits: "Long-Backup Home & WFH UPS Setups (150Ah–220Ah Compatible Inverters)" },
-      { id: "AAM-CR-CR20000", brand: "Amaron", series: "CURRENT", category: "Home Inverter", model: "Amaron Current CR20000 (200Ah Tubular)", ah: "200 Ah", mrp: 20850, rebate: 4700, warranty: "60M (36F+24P)", fits: "Maximum-Backup Homes, Clinics, Shops & Offices (All 12V Tubular Inverters)" },
-      { id: "EXD-IT-IT500", brand: "Exide", series: "INVATUBULAR", category: "Home Inverter", model: "Exide InvaTubular IT500 (150Ah)", ah: "150 Ah", mrp: 16850, rebate: 3800, warranty: "66M (48F+18P)", fits: "All 12V Home & Office Inverters (Luminous, Microtek, Exide, Sukam, V-Guard)" },
-      { id: "EXD-IT-IT750", brand: "Exide", series: "INVATUBULAR", category: "Home Inverter", model: "Exide InvaTubular IT750 (200Ah)", ah: "200 Ah", mrp: 21250, rebate: 4700, warranty: "66M (48F+18P)", fits: "Heavy-Duty Long Backup Home & Commercial UPS Systems" },
+      // --- HOME INVERTER ---
+      { id: "AM-CR-150TT", brand: "Amaron", series: "Current", category: "Home Inverter", model: "Amaron Current CR-TT150 (150 Ah)", ah: "150 Ah", mrp: 17900, rebate: 3800, warranty: "60M (36F+24P)", fits: "All 12V Home & Office Inverters (Luminous, Microtek, Exide, Amaron, Livguard, V-Guard)" },
+      { id: "AM-CR-165TT", brand: "Amaron", series: "Current", category: "Home Inverter", model: "Amaron Current CR-TT165 (165 Ah)", ah: "165 Ah", mrp: 19400, rebate: 4000, warranty: "60M (36F+24P)", fits: "Long-Backup Home & WFH UPS Setups (150Ah–220Ah Compatible Inverters)" },
+      { id: "EX-IMTT1500", brand: "Exide", series: "InvaMaster", category: "Home Inverter", model: "Exide InvaMaster IMTT1500 (150 Ah)", ah: "150 Ah", mrp: 17500, rebate: 3800, warranty: "48M (36F+12P)", fits: "All 12V Home & Office Inverters (Luminous, Microtek, Exide, Sukam)" },
+      { id: "EX-IT500", brand: "Exide", series: "InvaTubular", category: "Home Inverter", model: "Exide InvaTubular IT500 (150 Ah)", ah: "150 Ah", mrp: 18600, rebate: 3800, warranty: "66M (48F+18P)", fits: "All 12V Home & Office Inverters (Luminous, Microtek, Exide, Sukam, V-Guard)" },
+      { id: "EX-IT750", brand: "Exide", series: "InvaTubular", category: "Home Inverter", model: "Exide InvaTubular IT750 (200 Ah)", ah: "200 Ah", mrp: 22900, rebate: 4700, warranty: "66M (48F+18P)", fits: "Heavy-Duty Long Backup Home, Clinics, Shops & Commercial UPS Systems" },
 
       // --- DOORSTEP SERVICES ---
-      { id: "SRV-JUMP-START", brand: "AARS Service", series: "Emergency", category: "Services", model: "Emergency Car Jump-Start Service", ah: "12V Jump-Start", mrp: 500, rebate: 0, warranty: "On-Spot Alternator & Battery Health Check", fits: "All Petrol, Diesel & Luxury Cars across Kolkata (35Ah–100Ah) • ECU-Safe Booster + Voltage Test", isService: true, requiresVehicleNumber: true },
-      { id: "SRV-INV-HEALTH", brand: "AARS Service", series: "Maintenance", category: "Services", model: "Inverter Health Check & Distilled Water Top-Up", ah: "100Ah–220Ah", mrp: 750, rebate: 0, warranty: "DM Distilled Water + Gravity & Load Test", fits: "All Home Tubular & Flat-Plate Inverter Batteries • Distilled water top-up, hydrometer test & terminal cleaning", isService: true, requiresVehicleNumber: false },
+      { id: "SRV-JUMPSTART", brand: "AARS Service", series: "Emergency", category: "Services", model: "Emergency Car Jump-Start", ah: "12V Jump-Start", mrp: 500, rebate: 0, warranty: "On-Spot Alternator & Battery Health Check", fits: "All Petrol, Diesel & Luxury Cars across Kolkata (35Ah–100Ah) • ECU-Safe Booster + Voltage Test", isService: true, requiresVehicleNumber: true },
+      { id: "SRV-INV-HEALTH", brand: "AARS Service", series: "Maintenance", category: "Services", model: "Inverter Health Check & Distilled Water Top-Up", ah: "Full Servicing", mrp: 750, rebate: 0, warranty: "DM Distilled Water + Gravity & Load Test", fits: "All Home Tubular & Flat-Plate Inverter Batteries • Distilled water top-up, hydrometer test & terminal cleaning", isService: true, requiresVehicleNumber: false },
     ];
 
     // =========================================================================
-    // 4. OFFICIAL 9-PAGE AMARON APPLICATION CHART — INDIVIDUAL VEHICLES (NO STACKING)
+    // 4. OFFICIAL 9-PAGE AMARON APPLICATION CHART — INDIVIDUAL VEHICLES
     // =========================================================================
     const VEHICLE_FITMENT_LIST = [
       // --- MARUTI SUZUKI ---
       { category: "4-Wheeler", brand: "Maruti Suzuki", model: "800 (Non-AC / Non-LPG)", spec: "32Ah • 34B20R", codes: ["AAM-GO-00034B20R"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "800 MPFI (AC / LPG)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "A-Star (Petrol)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Alto (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Alto 800 (Petrol / CNG)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "800 MPFI (AC / LPG)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "A-Star (Petrol)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Alto (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Alto 800 (Petrol / CNG)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
       { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Alto K10 (Petrol)", spec: "32Ah • 34B20R", codes: ["AAM-GO-00034B20R"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Baleno (Petrol - Upto 2014)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Baleno (Petrol - 2015 Onwards)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Baleno RS (Petrol)", spec: "50Ah • 50B24L", codes: ["AAM-FL-00050B24L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Baleno (Diesel - Upto 2014)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590", "EXD-ML-DIN60"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Baleno (Diesel - 2015 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Celerio (Petrol / CNG)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Celerio (Diesel)", spec: "50Ah • 50B24L", codes: ["AAM-FL-00050B24L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ciaz (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ciaz (Diesel - 2015 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Dzire (Petrol - 2012 Onwards)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Dzire Tour (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Dzire (Diesel - Upto 2014)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590", "EXD-ML-DIN60"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Dzire (Diesel - 2015 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Eeco (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Eeco Ambulance (Diesel)", spec: "50Ah • 50B24L", codes: ["AAM-FL-00050B24L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ertiga (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ertiga (Diesel - Upto 2014)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590", "EXD-ML-DIN60"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ertiga (Diesel - 2015 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Esteem (Petrol / Diesel)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Grand Vitara (Petrol)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590", "EXD-ML-DIN60"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Gypsy (Petrol)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ignis (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ignis (Diesel - 2015 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Omni (Petrol / CNG)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Baleno (Petrol - Upto 2014)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Baleno (Petrol - 2015 Onwards)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Baleno RS (Petrol)", spec: "50Ah • 50B24L", codes: ["AAMGO--00050B24L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Baleno (Diesel - Upto 2014)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Baleno (Diesel - 2015 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Celerio (Petrol / CNG)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Celerio (Diesel)", spec: "50Ah • 50B24L", codes: ["AAMGO--00050B24L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ciaz (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ciaz (Diesel - 2015 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Dzire (Petrol - 2012 Onwards)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Dzire Tour (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Dzire (Diesel - Upto 2014)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Dzire (Diesel - 2015 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Eeco (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Eeco Ambulance (Diesel)", spec: "50Ah • 50B24L", codes: ["AAMGO--00050B24L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ertiga (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ertiga (Diesel - Upto 2014)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ertiga (Diesel - 2015 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Esteem / Gypsy (Petrol)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Grand Vitara (Petrol)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ignis (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ignis (Diesel - 2015 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Omni (Petrol / CNG)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R"] },
       { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ritz (Petrol)", spec: "32Ah • 34B20R", codes: ["AAM-GO-00034B20R"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ritz (Diesel - Upto 2014)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590", "EXD-ML-DIN60"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ritz (Diesel - 2015 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "S-Cross (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "S-Cross (Diesel - 1300cc)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "S-Cross (Diesel - 1600cc)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590", "EXD-ML-DIN60"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "S-Presso (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Swift (Petrol - Upto 2012)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Swift (Petrol - 2012 Onwards)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Swift (Diesel - Upto 2014)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590", "EXD-ML-DIN60"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Swift (Diesel - 2015 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Swift Dzire (Petrol - Upto 2012)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "SX4 (Petrol)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "SX4 (Diesel)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590", "EXD-ML-DIN60"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Vitara Brezza (Petrol - 2020)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Vitara Brezza (Diesel)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "WagonR (Petrol / CNG)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ritz (Diesel - Upto 2014)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Ritz (Diesel - 2015 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "S-Cross (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "S-Cross (Diesel - 1300cc)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "S-Cross (Diesel - 1600cc)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "S-Presso (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Swift (Petrol - Upto 2012)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Swift (Petrol - 2012 Onwards)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Swift (Diesel - Upto 2014)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Swift (Diesel - 2015 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "SX4 (Petrol)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "SX4 (Diesel)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Vitara Brezza (Petrol - 2020)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Vitara Brezza (Diesel)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "WagonR (Petrol / CNG)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
       { category: "4-Wheeler", brand: "Maruti Suzuki", model: "WagonR Stingray (Petrol)", spec: "32Ah • 34B20R", codes: ["AAM-GO-00034B20R"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Zen (Petrol / Diesel)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Zen Estilo (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
+      { category: "4-Wheeler", brand: "Maruti Suzuki", model: "Zen / Zen Estilo (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
 
       // --- HYUNDAI ---
       { category: "4-Wheeler", brand: "Hyundai", model: "Accent (Petrol)", spec: "45Ah • 55B24LS", codes: ["AAM-PR-0055B24LS"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Accent CRDi (Diesel)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Aura (Petrol - 2020 Onwards)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-BH40B20L", "EXD-ML-40B20L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Aura (Diesel - 2020 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Creta (Petrol - 2020)", spec: "45Ah • BH45D20L", codes: ["AAM-FL-BH45D20L", "EXD-ML-DIN45"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Creta (Diesel - 2020)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-BH90D23L", "EXD-ML-70D23L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Elantra (Petrol - 2016 Onwards)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Elantra (Diesel - 2016 Onwards)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-BH90D23L", "EXD-ML-70D23L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Elantra 1.6 SX (Diesel)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069", "EXD-ML-DIN74"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Elite i20 (Petrol - 2015 Onwards)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-BH40B20L", "EXD-ML-40B20L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Elite i20 (Diesel)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-BH90D23L", "EXD-ML-70D23L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Eon 0.8L (Petrol)", spec: "35Ah • BH38B20R", codes: ["AAM-FL-BH38B20R"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Fluidic Verna (Diesel - 2011 to 2017)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-BH90D23L", "EXD-ML-70D23L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Getz 1.1L (Petrol / Diesel)", spec: "45Ah • BH45D20L", codes: ["AAM-FL-BH45D20L", "EXD-ML-DIN45"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Accent CRDi (Diesel)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Aura (Petrol - 2020 Onwards)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-0BH40B20L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Aura (Diesel - 2020 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Creta (Petrol - 2020)", spec: "45Ah • BH45D20L", codes: ["AAM-FL-0BH45D20L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Creta (Diesel - 2020)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-0BH90D23L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Elantra (Petrol - 2016 Onwards)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Elantra (Diesel - 2016 Onwards)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-0BH90D23L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Elantra 1.6 SX (Diesel)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Elite i20 (Petrol - 2015 Onwards)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-0BH40B20L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Elite i20 (Diesel)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-0BH90D23L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Eon 0.8L (Petrol)", spec: "35Ah • BH38B20R", codes: ["AAMGO--0BH38B20R"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Fluidic Verna (Diesel - 2011 to 2017)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-0BH90D23L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Getz 1.1L (Petrol / Diesel)", spec: "45Ah • BH45D20L", codes: ["AAM-FL-0BH45D20L"] },
       { category: "4-Wheeler", brand: "Hyundai", model: "Getz 1.3L / 1.4L (Petrol)", spec: "45Ah • 55B24LS", codes: ["AAM-PR-0055B24LS"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Grand i10 (Petrol - 2013 to 2019)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-BH40B20L", "EXD-ML-40B20L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Grand i10 (Diesel - 2013 to 2019)", spec: "45Ah • BH45D20L", codes: ["AAM-FL-BH45D20L", "EXD-ML-DIN45"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Grand i10 NIOS (Petrol - 2019 Onwards)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-BH40B20L", "EXD-ML-40B20L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Grand i10 NIOS (Diesel - 2019 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "i10 (Petrol / LPG)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-BH40B20L", "EXD-ML-40B20L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "i20 (Petrol - 2008 to 2014)", spec: "45Ah • BH45D20L", codes: ["AAM-FL-BH45D20L", "EXD-ML-DIN45"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "i20 (Diesel - 2008 to 2014)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-BH90D23L", "EXD-ML-70D23L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "i20 Active (Diesel - 2015 to 2020)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-BH90D23L", "EXD-ML-70D23L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "i20 Facelift (Petrol - 2018 Onwards)", spec: "45Ah • BH45D20L", codes: ["AAM-FL-BH45D20L", "EXD-ML-DIN45"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Santa Fe (Diesel - 2011 to 2016)", spec: "86Ah • 105D31L", codes: ["AAM-FL-00105D31L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Santro (Petrol - 1998 to 2014)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Santro Xing (Petrol - 2003 to 2015)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Santro (Petrol / CNG - 2018 Onwards)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-BH40B20L", "EXD-ML-40B20L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Tucson (Petrol - 2016)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Tucson (Diesel - 2016 Onwards)", spec: "86Ah • 105D31L", codes: ["AAM-FL-00105D31L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Venue (Petrol - 2019)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-BH40B20L", "EXD-ML-40B20L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Venue (Diesel - 2019)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Verna (Petrol - Before 2017 / Fluidic)", spec: "45Ah • BH45D20L", codes: ["AAM-FL-BH45D20L", "EXD-ML-DIN45"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Verna (Petrol - 2017 Onwards)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-BH40B20L", "EXD-ML-40B20L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Verna (Diesel - 2017 Onwards)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Xcent (Petrol)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-BH40B20L", "EXD-ML-40B20L"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Xcent (Diesel)", spec: "45Ah • BH45D20L", codes: ["AAM-FL-BH45D20L", "EXD-ML-DIN45"] },
-      { category: "4-Wheeler", brand: "Hyundai", model: "Xcent Prime (Diesel - 2017 Onwards)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-BH90D23L", "EXD-ML-70D23L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Grand i10 (Petrol - 2013 to 2019)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-0BH40B20L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Grand i10 (Diesel - 2013 to 2019)", spec: "45Ah • BH45D20L", codes: ["AAM-FL-0BH45D20L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Grand i10 NIOS (Petrol - 2019 Onwards)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-0BH40B20L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Grand i10 NIOS (Diesel - 2019 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "i10 (Petrol / LPG)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-0BH40B20L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "i20 (Petrol - 2008 to 2014)", spec: "45Ah • BH45D20L", codes: ["AAM-FL-0BH45D20L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "i20 (Diesel - 2008 to 2014)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-0BH90D23L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "i20 Active (Diesel)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-0BH90D23L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "i20 Facelift (Petrol - 2018 Onwards)", spec: "45Ah • BH45D20L", codes: ["AAM-FL-0BH45D20L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Santa Fe (Diesel)", spec: "86Ah • 105D31L", codes: ["AAM-GO-00105D31L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Santro / Santro Xing (Petrol - Old)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Santro (Petrol / CNG - 2018 Onwards)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-0BH40B20L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Tucson (Petrol - 2016)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Tucson (Diesel - 2016 Onwards)", spec: "86Ah • 105D31L", codes: ["AAM-GO-00105D31L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Venue (Petrol - 2019)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-0BH40B20L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Venue (Diesel - 2019)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Verna (Petrol - Before 2017 / Fluidic)", spec: "45Ah • BH45D20L", codes: ["AAM-FL-0BH45D20L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Verna (Petrol - 2017 Onwards)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-0BH40B20L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Verna (Diesel - 2017 Onwards)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Xcent (Petrol)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-0BH40B20L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Xcent (Diesel)", spec: "45Ah • BH45D20L", codes: ["AAM-FL-0BH45D20L"] },
+      { category: "4-Wheeler", brand: "Hyundai", model: "Xcent Prime (Diesel - 2017 Onwards)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-0BH90D23L"] },
 
       // --- KIA ---
-      { category: "4-Wheeler", brand: "Kia", model: "Seltos (Petrol - 2019)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Kia", model: "Seltos (Diesel - 2019)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Kia", model: "Sonet (All Variants)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
+      { category: "4-Wheeler", brand: "Kia", model: "Seltos (Petrol - 2019)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
+      { category: "4-Wheeler", brand: "Kia", model: "Seltos (Diesel - 2019)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060"] },
+      { category: "4-Wheeler", brand: "Kia", model: "Sonet (All Variants)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
 
       // --- TATA ---
-      { category: "4-Wheeler", brand: "Tata", model: "Altroz XE / XM (Petrol BS6 - 2020)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Aria (Diesel)", spec: "86Ah • 105D31L", codes: ["AAM-FL-00105D31L"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Bolt (Diesel)", spec: "55Ah • 555111054", codes: ["AAM-FL-555111054", "EXD-ML-DIN55"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Harrier (Diesel BSIV - 2019)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069", "EXD-ML-DIN74"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Hexa (Diesel)", spec: "86Ah • 105D31L", codes: ["AAM-FL-00105D31L"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Indica (Petrol)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Indica (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-FL-00095D26R", "EXD-ML-95D26R"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Indigo (Petrol)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Indigo (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-FL-00095D26R", "EXD-ML-95D26R"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Manza (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-FL-00095D26R", "EXD-ML-95D26R"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Marina (Petrol)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Nano (Petrol)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R", "EXD-ML-38B20R"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Nexon (Diesel - 2018)", spec: "55Ah • 555112054", codes: ["AAM-FL-555112054", "EXD-ML-DIN55"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Safari Dicor (Diesel)", spec: "86Ah • 105D31R", codes: ["AAM-FL-00105D31R", "EXD-ML-105D31R"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Safari Storme (Diesel)", spec: "86Ah • 105D31L", codes: ["AAM-FL-00105D31L"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Spacio (Diesel)", spec: "75Ah / 86Ah • 105D31R / BL800R", codes: ["AAM-FL-00105D31R", "AAM-BL-00BL800R", "EXD-ML-105D31R"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Sumo Gold BS3 (Diesel)", spec: "86Ah • 105D31R", codes: ["AAM-FL-00105D31R", "EXD-ML-105D31R"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Sumo Gold BS4 (Diesel)", spec: "75Ah / 86Ah • 105D31R / BL800R", codes: ["AAM-FL-00105D31R", "AAM-BL-00BL800R", "EXD-ML-105D31R"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Sumo Grande (Diesel)", spec: "86Ah • 105D31R", codes: ["AAM-FL-00105D31R", "EXD-ML-105D31R"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Sumo Venture (Diesel)", spec: "86Ah • 105D31R", codes: ["AAM-FL-00105D31R", "EXD-ML-105D31R"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Altroz XE / XM (Petrol BS6 - 2020)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Aria (Diesel)", spec: "86Ah • 105D31L", codes: ["AAM-GO-00105D31L"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Bolt (Diesel)", spec: "55Ah • 555111054", codes: ["AAM-FL-555111054", "EX-MLDIN55"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Harrier (Diesel BSIV - 2019)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Hexa (Diesel)", spec: "86Ah • 105D31L", codes: ["AAM-GO-00105D31L"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Indica (Petrol)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Indica (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-GO-00095D26R"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Indigo (Petrol)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Indigo (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-GO-00095D26R"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Manza (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-GO-00095D26R"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Nano (Petrol)", spec: "35Ah • 42B20R / 50B20R", codes: ["AAM-FL-00042B20R", "AAM-PR-00050B20R", "AAM-GO-00038B20R"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Nexon (Diesel - 2018)", spec: "55Ah • 555112054", codes: ["AAM-FL-555112054", "EX-MLDIN55"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Safari Dicor (Diesel)", spec: "86Ah • 105D31R", codes: ["AAMGO--00105D31R"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Safari Storme (Diesel)", spec: "86Ah • 105D31L", codes: ["AAM-GO-00105D31L"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Sumo Gold / Grande / Venture (Diesel)", spec: "86Ah • 105D31R", codes: ["AAMGO--00105D31R", "AAM-BL-BL0080RMF"] },
       { category: "4-Wheeler", brand: "Tata", model: "Tiago (Petrol - 2018)", spec: "50Ah • 550113042 (Right Terminal)", codes: ["AAM-FL-550113042"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Tiago (Diesel)", spec: "55Ah • 555111054", codes: ["AAM-FL-555111054", "EXD-ML-DIN55"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Tiago (Diesel)", spec: "55Ah • 555111054", codes: ["AAM-FL-555111054", "EX-MLDIN55"] },
       { category: "4-Wheeler", brand: "Tata", model: "Tigor (Petrol - 2018)", spec: "50Ah • 550113042 (Right Terminal)", codes: ["AAM-FL-550113042"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Tigor (Diesel - 2017)", spec: "55Ah • 555111054", codes: ["AAM-FL-555111054", "EXD-ML-DIN55"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Vista (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-FL-00095D26R", "EXD-ML-95D26R"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Xenon (Diesel)", spec: "86Ah • 105D31L", codes: ["AAM-FL-00105D31L"] },
-      { category: "4-Wheeler", brand: "Tata", model: "Zest (Diesel - 2014 Onwards)", spec: "55Ah • 555111054", codes: ["AAM-FL-555111054", "EXD-ML-DIN55"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Tigor (Diesel - 2017)", spec: "55Ah • 555111054", codes: ["AAM-FL-555111054", "EX-MLDIN55"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Vista (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-GO-00095D26R"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Xenon (Diesel)", spec: "86Ah • 105D31L", codes: ["AAM-GO-00105D31L"] },
+      { category: "4-Wheeler", brand: "Tata", model: "Zest (Diesel)", spec: "55Ah • 555111054", codes: ["AAM-FL-555111054", "EX-MLDIN55"] },
 
       // --- HONDA ---
-      { category: "4-Wheeler", brand: "Honda", model: "Accord (Petrol - Upto 2006)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-BH90D23L", "EXD-ML-70D23L"] },
+      { category: "4-Wheeler", brand: "Honda", model: "Accord (Petrol - Upto 2006)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-0BH90D23L"] },
       { category: "4-Wheeler", brand: "Honda", model: "Accord (Petrol - 2007 Onwards)", spec: "45Ah • 55B24LS", codes: ["AAM-PR-0055B24LS"] },
-      { category: "4-Wheeler", brand: "Honda", model: "Amaze (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
+      { category: "4-Wheeler", brand: "Honda", model: "Amaze (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
       { category: "4-Wheeler", brand: "Honda", model: "Amaze (Diesel)", spec: "45Ah • 55B24LS", codes: ["AAM-PR-0055B24LS"] },
-      { category: "4-Wheeler", brand: "Honda", model: "BR-V (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
+      { category: "4-Wheeler", brand: "Honda", model: "BR-V (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
       { category: "4-Wheeler", brand: "Honda", model: "BR-V (Diesel)", spec: "45Ah • 55B24LS", codes: ["AAM-PR-0055B24LS"] },
-      { category: "4-Wheeler", brand: "Honda", model: "Brio (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Honda", model: "City (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
+      { category: "4-Wheeler", brand: "Honda", model: "Brio (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Honda", model: "City (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
       { category: "4-Wheeler", brand: "Honda", model: "City (Diesel)", spec: "45Ah • 55B24LS", codes: ["AAM-PR-0055B24LS"] },
-      { category: "4-Wheeler", brand: "Honda", model: "Civic (Petrol / Diesel)", spec: "45Ah • 55B24LS", codes: ["AAM-PR-0055B24LS"] },
-      { category: "4-Wheeler", brand: "Honda", model: "CR-V (Petrol / Diesel)", spec: "45Ah • 55B24LS", codes: ["AAM-PR-0055B24LS"] },
-      { category: "4-Wheeler", brand: "Honda", model: "Jazz (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
+      { category: "4-Wheeler", brand: "Honda", model: "Civic / CR-V", spec: "45Ah • 55B24LS", codes: ["AAM-PR-0055B24LS"] },
+      { category: "4-Wheeler", brand: "Honda", model: "Jazz (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
       { category: "4-Wheeler", brand: "Honda", model: "Jazz (Diesel)", spec: "45Ah • 55B24LS", codes: ["AAM-PR-0055B24LS"] },
-      { category: "4-Wheeler", brand: "Honda", model: "Mobilio (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
+      { category: "4-Wheeler", brand: "Honda", model: "Mobilio (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
       { category: "4-Wheeler", brand: "Honda", model: "Mobilio (Diesel)", spec: "45Ah • 55B24LS", codes: ["AAM-PR-0055B24LS"] },
-      { category: "4-Wheeler", brand: "Honda", model: "WR-V (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
+      { category: "4-Wheeler", brand: "Honda", model: "WR-V (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
       { category: "4-Wheeler", brand: "Honda", model: "WR-V (Diesel)", spec: "45Ah • 55B24LS", codes: ["AAM-PR-0055B24LS"] },
 
       // --- TOYOTA ---
-      { category: "4-Wheeler", brand: "Toyota", model: "Camry (Petrol AT)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-BH90D23L", "EXD-ML-70D23L"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Corolla (Petrol - Upto 2016)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Corolla Altis (Petrol - Upto 2016)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
+      { category: "4-Wheeler", brand: "Toyota", model: "Camry (Petrol AT)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-0BH90D23L"] },
+      { category: "4-Wheeler", brand: "Toyota", model: "Corolla Altis (Petrol - Upto 2016)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
       { category: "4-Wheeler", brand: "Toyota", model: "Corolla Altis (Petrol - 2017)", spec: "45Ah • 55B24LS", codes: ["AAM-PR-0055B24LS"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Corolla Altis (Diesel - 2017)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-BH90D23L", "EXD-ML-70D23L"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Etios (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Etios (Diesel)", spec: "55Ah • 80D23L", codes: ["AAM-FL-00080D23L"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Etios Cross (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Etios Cross (Diesel)", spec: "45Ah • 55B24LS", codes: ["AAM-PR-0055B24LS"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Etios Liva (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Etios Liva (Diesel)", spec: "55Ah • 80D23L", codes: ["AAM-FL-00080D23L"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Fortuner (Petrol - 2017 MT)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Fortuner (Petrol - 2017 AT)", spec: "80Ah • 580112073", codes: ["AAM-FL-580112073", "EXD-ML-DIN80"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Fortuner (Diesel - Old)", spec: "86Ah • 105D31L", codes: ["AAM-FL-00105D31L"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Fortuner (Diesel - 2017)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590", "EXD-ML-DIN60"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Glanza (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Innova (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Innova (Diesel - Old)", spec: "65Ah • 95D26L", codes: ["AAM-FL-00095D26L"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Innova Crysta (Petrol - 2016)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Innova Crysta (Diesel - 2016)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590", "EXD-ML-DIN60"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Land Cruiser Prado (Diesel)", spec: "86Ah • 105D31L", codes: ["AAM-FL-00105D31L"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Platinum Etios (Diesel)", spec: "55Ah • 555111054", codes: ["AAM-FL-555111054", "EXD-ML-DIN55"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Qualis (Petrol / Diesel)", spec: "65Ah • 95D26L", codes: ["AAM-FL-00095D26L"] },
-      { category: "4-Wheeler", brand: "Toyota", model: "Yaris (Petrol MT)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EXD-ML-38B20L"] },
+      { category: "4-Wheeler", brand: "Toyota", model: "Corolla Altis (Diesel - 2017)", spec: "70Ah • BH90D23L", codes: ["AAM-FL-0BH90D23L"] },
+      { category: "4-Wheeler", brand: "Toyota", model: "Etios / Etios Liva (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Toyota", model: "Etios / Etios Liva (Diesel)", spec: "55Ah • 80D23L", codes: ["AAM-FL-00080D23L"] },
+      { category: "4-Wheeler", brand: "Toyota", model: "Platinum Etios (Diesel)", spec: "55Ah • 555111054", codes: ["AAM-FL-555111054", "EX-MLDIN55"] },
+      { category: "4-Wheeler", brand: "Toyota", model: "Fortuner (Petrol - 2017 MT)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060"] },
+      { category: "4-Wheeler", brand: "Toyota", model: "Fortuner (Petrol - 2017 AT)", spec: "80Ah • 580112073", codes: ["AAM-FL-580112073"] },
+      { category: "4-Wheeler", brand: "Toyota", model: "Fortuner (Diesel - Old)", spec: "86Ah • 105D31L", codes: ["AAM-GO-00105D31L"] },
+      { category: "4-Wheeler", brand: "Toyota", model: "Fortuner (Diesel - 2017)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590"] },
+      { category: "4-Wheeler", brand: "Toyota", model: "Glanza (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Toyota", model: "Innova (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Toyota", model: "Innova (Diesel - Old) / Qualis", spec: "65Ah • 95D26L", codes: ["AAM-GO-00095D26L"] },
+      { category: "4-Wheeler", brand: "Toyota", model: "Innova Crysta (Petrol - 2016)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
+      { category: "4-Wheeler", brand: "Toyota", model: "Innova Crysta (Diesel - 2016)", spec: "65Ah • 565106590", codes: ["AAM-FL-565106590"] },
+      { category: "4-Wheeler", brand: "Toyota", model: "Yaris (Petrol MT)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L", "EX-ML38B20L"] },
       { category: "4-Wheeler", brand: "Toyota", model: "Yaris (Petrol AT)", spec: "45Ah • 55B24LS", codes: ["AAM-PR-0055B24LS"] },
 
       // --- MAHINDRA ---
-      { category: "4-Wheeler", brand: "Mahindra", model: "Bolero (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-FL-00095D26R", "EXD-ML-95D26R"] },
-      { category: "4-Wheeler", brand: "Mahindra", model: "Bolero (Micro Hybrid Start-Stop Diesel)", spec: "72Ah • 105D26R", codes: ["AAM-FL-00105D26R"] },
-      { category: "4-Wheeler", brand: "Mahindra", model: "Logan (Petrol)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Mahindra", model: "Quanto (Micro Hybrid Diesel)", spec: "72Ah • 105D26R", codes: ["AAM-FL-00105D26R"] },
-      { category: "4-Wheeler", brand: "Mahindra", model: "Scorpio (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-FL-00095D26R", "EXD-ML-95D26R"] },
-      { category: "4-Wheeler", brand: "Mahindra", model: "Scorpio (Micro Hybrid Start-Stop Diesel)", spec: "72Ah • 105D26R", codes: ["AAM-FL-00105D26R"] },
-      { category: "4-Wheeler", brand: "Mahindra", model: "Thar (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-FL-00095D26R", "EXD-ML-95D26R"] },
-      { category: "4-Wheeler", brand: "Mahindra", model: "TUV300 AT (Diesel)", spec: "90Ah • 135D31R", codes: ["AAM-FL-00135D31R", "EXD-ML-105D31R"] },
-      { category: "4-Wheeler", brand: "Mahindra", model: "TUV300 Plus (Micro Hybrid Diesel)", spec: "72Ah • 105D26R", codes: ["AAM-FL-00105D26R"] },
-      { category: "4-Wheeler", brand: "Mahindra", model: "Verito (Petrol)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Mahindra", model: "Verito (Diesel)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Mahindra", model: "Verito Vibe (Diesel)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Mahindra", model: "XUV300 (Petrol - 2019)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Mahindra", model: "XUV300 AMT (Diesel - 2019)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Mahindra", model: "XUV500 (Diesel)", spec: "90Ah • 135D31R", codes: ["AAM-FL-00135D31R", "EXD-ML-105D31R"] },
-      { category: "4-Wheeler", brand: "Mahindra", model: "Xylo (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-FL-00095D26R", "EXD-ML-95D26R"] },
+      { category: "4-Wheeler", brand: "Mahindra", model: "Bolero (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-GO-00095D26R"] },
+      { category: "4-Wheeler", brand: "Mahindra", model: "Bolero (Micro Hybrid Diesel)", spec: "72Ah • 105D26R", codes: ["AAMGO--00105D26R"] },
+      { category: "4-Wheeler", brand: "Mahindra", model: "Scorpio (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-GO-00095D26R"] },
+      { category: "4-Wheeler", brand: "Mahindra", model: "Scorpio (Micro Hybrid Diesel)", spec: "72Ah • 105D26R", codes: ["AAMGO--00105D26R"] },
+      { category: "4-Wheeler", brand: "Mahindra", model: "Thar (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-GO-00095D26R"] },
+      { category: "4-Wheeler", brand: "Mahindra", model: "TUV300 AT (Diesel)", spec: "90Ah • 135D31R", codes: ["AAMGO--00135D31R"] },
+      { category: "4-Wheeler", brand: "Mahindra", model: "TUV300 Plus (Micro Hybrid Diesel)", spec: "72Ah • 105D26R", codes: ["AAMGO--00105D26R"] },
+      { category: "4-Wheeler", brand: "Mahindra", model: "Verito (Petrol) / Logan", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
+      { category: "4-Wheeler", brand: "Mahindra", model: "Verito (Diesel)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060"] },
+      { category: "4-Wheeler", brand: "Mahindra", model: "XUV300 (Petrol / Diesel - 2019)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060"] },
+      { category: "4-Wheeler", brand: "Mahindra", model: "XUV500 (Diesel)", spec: "90Ah • 135D31R", codes: ["AAMGO--00135D31R"] },
+      { category: "4-Wheeler", brand: "Mahindra", model: "Xylo (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-GO-00095D26R"] },
 
       // --- RENAULT / NISSAN / MG / FORD / VW / SKODA / JEEP / CHEVROLET / LUXURY ---
-      { category: "4-Wheeler", brand: "Renault", model: "Duster 1.5L (Petrol)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Renault", model: "Duster 80PS (Diesel)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Renault", model: "Duster 110PS (Diesel)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Renault", model: "Kwid (Petrol)", spec: "35Ah • BH40B20L / BH38B20R", codes: ["AAM-FL-BH40B20L", "AAM-FL-BH38B20R"] },
-      { category: "4-Wheeler", brand: "Renault", model: "Lodgy (Diesel)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Renault", model: "Pulse (Diesel)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Renault", model: "Triber (Petrol - RXE / RXL / RXT)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L"] },
-      { category: "4-Wheeler", brand: "Renault", model: "Triber (Petrol - RXZ)", spec: "50Ah • 50B24L", codes: ["AAM-FL-00050B24L"] },
-      { category: "4-Wheeler", brand: "Nissan", model: "Datsun GO (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L"] },
-      { category: "4-Wheeler", brand: "Nissan", model: "Datsun GO+ (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L"] },
-      { category: "4-Wheeler", brand: "Nissan", model: "Datsun Redi-Go (Petrol)", spec: "35Ah • BH40B20L", codes: ["AAM-FL-BH40B20L"] },
-      { category: "4-Wheeler", brand: "Nissan", model: "Kicks (Petrol / Diesel - 2019)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Nissan", model: "Magnite (Petrol - 2020)", spec: "50Ah • 50B24L", codes: ["AAM-FL-00050B24L"] },
-      { category: "4-Wheeler", brand: "Nissan", model: "Micra 1.2L (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L"] },
-      { category: "4-Wheeler", brand: "Nissan", model: "Sunny 1.2L (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L"] },
-      { category: "4-Wheeler", brand: "Nissan", model: "Sunny 1.5L (Diesel)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Nissan", model: "Terrano (Petrol / Diesel)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
+      { category: "4-Wheeler", brand: "Renault", model: "Duster 1.5L (Petrol) / 80PS (Diesel)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060"] },
+      { category: "4-Wheeler", brand: "Renault", model: "Duster 110PS (Diesel)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
+      { category: "4-Wheeler", brand: "Renault", model: "Kwid (Petrol)", spec: "35Ah–40Ah • BH40B20L / BH38B20R", codes: ["AAM-FL-0BH40B20L", "AAMGO--0BH38B20R"] },
+      { category: "4-Wheeler", brand: "Renault", model: "Lodgy (Diesel)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060"] },
+      { category: "4-Wheeler", brand: "Renault", model: "Triber (RXE / RXL / RXT)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L"] },
+      { category: "4-Wheeler", brand: "Renault", model: "Triber (RXZ)", spec: "50Ah • 50B24L", codes: ["AAMGO--00050B24L"] },
+      { category: "4-Wheeler", brand: "Nissan", model: "Datsun GO / GO+ / Micra / Sunny (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L"] },
+      { category: "4-Wheeler", brand: "Nissan", model: "Datsun Redi-Go (Petrol)", spec: "40Ah • BH40B20L", codes: ["AAM-FL-0BH40B20L"] },
+      { category: "4-Wheeler", brand: "Nissan", model: "Kicks / Terrano / Sunny 1.5L (Diesel)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060"] },
+      { category: "4-Wheeler", brand: "Nissan", model: "Magnite (Petrol - 2020)", spec: "50Ah • 50B24L", codes: ["AAMGO--00050B24L"] },
       { category: "4-Wheeler", brand: "MG", model: "Hector", spec: "55Ah • 80D23L", codes: ["AAM-FL-00080D23L"] },
-      { category: "4-Wheeler", brand: "Ford", model: "EcoSport (Petrol / Diesel - Before 2016)", spec: "45Ah • 545106036", codes: ["AAM-FL-545106036", "AAM-PR-0000DIN45", "EXD-ML-DIN45"] },
-      { category: "4-Wheeler", brand: "Ford", model: "EcoSport (Diesel - 2017 Onwards)", spec: "55Ah • 555112054", codes: ["AAM-FL-555112054", "EXD-ML-DIN55"] },
-      { category: "4-Wheeler", brand: "Ford", model: "Endeavour (Diesel - 2018 Onwards)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069", "EXD-ML-DIN74"] },
-      { category: "4-Wheeler", brand: "Ford", model: "Fiesta (Petrol / Diesel)", spec: "45Ah • 545106036", codes: ["AAM-FL-545106036", "AAM-PR-0000DIN45", "EXD-ML-DIN45"] },
-      { category: "4-Wheeler", brand: "Ford", model: "Fiesta Classic (Petrol / Diesel)", spec: "45Ah • 545106036", codes: ["AAM-FL-545106036", "AAM-PR-0000DIN45", "EXD-ML-DIN45"] },
-      { category: "4-Wheeler", brand: "Ford", model: "Figo (Petrol / Diesel)", spec: "45Ah • 545106036", codes: ["AAM-FL-545106036", "AAM-PR-0000DIN45", "EXD-ML-DIN45"] },
-      { category: "4-Wheeler", brand: "Ford", model: "Figo Aspire (Petrol / Diesel)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Ford", model: "Freestyle (Petrol - 2018 Onwards)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Ford", model: "Freestyle (Diesel - 2018 Onwards)", spec: "55Ah • 555112054", codes: ["AAM-FL-555112054", "EXD-ML-DIN55"] },
-      { category: "4-Wheeler", brand: "Volkswagen", model: "Ameo (Petrol)", spec: "45Ah • 545106036", codes: ["AAM-FL-545106036", "AAM-PR-0000DIN45", "EXD-ML-DIN45"] },
-      { category: "4-Wheeler", brand: "Volkswagen", model: "Jetta (Petrol / Diesel)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069", "EXD-ML-DIN74"] },
-      { category: "4-Wheeler", brand: "Volkswagen", model: "Passat (Petrol / Diesel)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069", "EXD-ML-DIN74"] },
-      { category: "4-Wheeler", brand: "Volkswagen", model: "Polo 1.2L (Petrol)", spec: "45Ah • 545106036", codes: ["AAM-FL-545106036", "AAM-PR-0000DIN45", "EXD-ML-DIN45"] },
-      { category: "4-Wheeler", brand: "Volkswagen", model: "Polo 1.2L (Diesel)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Volkswagen", model: "Vento 1.6L (Petrol / Diesel)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Volkswagen", model: "Vento (Petrol - 2017)", spec: "45Ah • 545106036", codes: ["AAM-FL-545106036", "AAM-PR-0000DIN45", "EXD-ML-DIN45"] },
-      { category: "4-Wheeler", brand: "Skoda", model: "Fabia (Petrol)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Skoda", model: "Kodiaq (Diesel)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069", "EXD-ML-DIN74"] },
-      { category: "4-Wheeler", brand: "Skoda", model: "Laura (Diesel)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069", "EXD-ML-DIN74"] },
-      { category: "4-Wheeler", brand: "Skoda", model: "Octavia (Petrol)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Skoda", model: "Octavia (Diesel)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069", "EXD-ML-DIN74"] },
-      { category: "4-Wheeler", brand: "Skoda", model: "Rapid (Petrol / Diesel)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060", "AAM-PR-0000DIN60", "EXD-ML-DIN66"] },
-      { category: "4-Wheeler", brand: "Skoda", model: "Superb (Diesel)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069", "EXD-ML-DIN74"] },
-      { category: "4-Wheeler", brand: "Jeep", model: "Compass (2017)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069", "EXD-ML-DIN74"] },
-      { category: "4-Wheeler", brand: "Jeep", model: "Grand Cherokee (Diesel)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069", "EXD-ML-DIN74"] },
-      { category: "4-Wheeler", brand: "Jeep", model: "Wrangler Unlimited (Petrol)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069", "EXD-ML-DIN74"] },
-      { category: "4-Wheeler", brand: "Chevrolet", model: "Beat (Diesel)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "Chevrolet", model: "Captiva (Diesel)", spec: "80Ah • 580112073", codes: ["AAM-FL-580112073", "EXD-ML-DIN80"] },
-      { category: "4-Wheeler", brand: "Chevrolet", model: "Cruze (Diesel)", spec: "80Ah • 580112073", codes: ["AAM-FL-580112073", "EXD-ML-DIN80"] },
-      { category: "4-Wheeler", brand: "Chevrolet", model: "Enjoy (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-FL-00095D26R", "EXD-ML-95D26R"] },
-      { category: "4-Wheeler", brand: "Chevrolet", model: "Sail (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-FL-00095D26R", "EXD-ML-95D26R"] },
+      { category: "4-Wheeler", brand: "Ford", model: "EcoSport (Before 2016) / Figo / Fiesta", spec: "45Ah • 545106036", codes: ["AAM-FL-545106036"] },
+      { category: "4-Wheeler", brand: "Ford", model: "EcoSport (Diesel - 2017+) / Freestyle (D)", spec: "55Ah • 555112054", codes: ["AAM-FL-555112054", "EX-MLDIN55"] },
+      { category: "4-Wheeler", brand: "Ford", model: "Endeavour (Diesel - 2018+)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069"] },
+      { category: "4-Wheeler", brand: "Ford", model: "Figo Aspire / Freestyle (Petrol)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
+      { category: "4-Wheeler", brand: "Volkswagen", model: "Polo 1.2L (Petrol) / Ameo / Vento (2017 P)", spec: "45Ah • 545106036", codes: ["AAM-FL-545106036"] },
+      { category: "4-Wheeler", brand: "Volkswagen", model: "Polo 1.2L (Diesel) / Vento 1.6L", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060"] },
+      { category: "4-Wheeler", brand: "Volkswagen", model: "Jetta / Passat", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069"] },
+      { category: "4-Wheeler", brand: "Skoda", model: "Rapid / Fabia / Octavia (Petrol)", spec: "66Ah • 566112060", codes: ["AAM-FL-566112060"] },
+      { category: "4-Wheeler", brand: "Skoda", model: "Octavia / Superb / Laura / Kodiaq (Diesel)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069"] },
+      { category: "4-Wheeler", brand: "Jeep", model: "Compass / Grand Cherokee / Wrangler", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069"] },
+      { category: "4-Wheeler", brand: "Chevrolet", model: "Beat (Diesel) / U-VA (Petrol)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042"] },
+      { category: "4-Wheeler", brand: "Chevrolet", model: "Cruze / Captiva (Diesel)", spec: "80Ah • 580112073", codes: ["AAM-FL-580112073"] },
+      { category: "4-Wheeler", brand: "Chevrolet", model: "Enjoy / Sail / Tavera (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-GO-00095D26R"] },
       { category: "4-Wheeler", brand: "Chevrolet", model: "Spark (Petrol)", spec: "35Ah • 42B20L / 50B20L", codes: ["AAM-FL-00042B20L", "AAM-PR-00050B20L", "AAM-GO-00038B20L"] },
-      { category: "4-Wheeler", brand: "Chevrolet", model: "Tavera (Diesel)", spec: "65Ah • 95D26R", codes: ["AAM-FL-00095D26R", "EXD-ML-95D26R"] },
-      { category: "4-Wheeler", brand: "Chevrolet", model: "U-VA (Petrol)", spec: "50Ah • 550114042", codes: ["AAM-FL-550114042", "AAM-PR-0000DIN50", "EXD-ML-DIN50"] },
-      { category: "4-Wheeler", brand: "BMW", model: "3 Series (Petrol / Diesel)", spec: "100Ah • 600109087 (DIN100)", codes: ["AAM-PR-600109087", "EXD-ML-DIN100"] },
-      { category: "4-Wheeler", brand: "BMW", model: "5 Series (Petrol / Diesel)", spec: "100Ah • 600109087 (DIN100)", codes: ["AAM-PR-600109087", "EXD-ML-DIN100"] },
-      { category: "4-Wheeler", brand: "BMW", model: "7 Series (Petrol / Diesel)", spec: "100Ah • 600109087 (DIN100)", codes: ["AAM-PR-600109087", "EXD-ML-DIN100"] },
-      { category: "4-Wheeler", brand: "BMW", model: "X1 (Petrol / Diesel)", spec: "80Ah • 580112073", codes: ["AAM-FL-580112073", "EXD-ML-DIN80"] },
-      { category: "4-Wheeler", brand: "BMW", model: "X3 (Petrol / Diesel)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069", "EXD-ML-DIN74"] },
-      { category: "4-Wheeler", brand: "BMW", model: "X4 (Petrol)", spec: "80Ah • 580112073", codes: ["AAM-FL-580112073", "EXD-ML-DIN80"] },
-      { category: "4-Wheeler", brand: "BMW", model: "X5 (Petrol / Diesel)", spec: "100Ah • 600109087 (DIN100)", codes: ["AAM-PR-600109087", "EXD-ML-DIN100"] },
-      { category: "4-Wheeler", brand: "BMW", model: "X7 (Petrol / Diesel)", spec: "100Ah • 600109087 (DIN100)", codes: ["AAM-PR-600109087", "EXD-ML-DIN100"] },
-      { category: "4-Wheeler", brand: "Mercedes-Benz", model: "A-Class (Petrol / Diesel)", spec: "80Ah • 580112073", codes: ["AAM-FL-580112073", "EXD-ML-DIN80"] },
-      { category: "4-Wheeler", brand: "Mercedes-Benz", model: "C-Class", spec: "100Ah • 600109087 (DIN100)", codes: ["AAM-PR-600109087", "EXD-ML-DIN100"] },
-      { category: "4-Wheeler", brand: "Mercedes-Benz", model: "E-Class", spec: "100Ah • 600109087 (DIN100)", codes: ["AAM-PR-600109087", "EXD-ML-DIN100"] },
-      { category: "4-Wheeler", brand: "Mercedes-Benz", model: "S-Class", spec: "100Ah • 600109087 (DIN100)", codes: ["AAM-PR-600109087", "EXD-ML-DIN100"] },
-      { category: "4-Wheeler", brand: "Mercedes-Benz", model: "GL / M / G-Class SUV", spec: "100Ah • 600109087 (DIN100)", codes: ["AAM-PR-600109087", "EXD-ML-DIN100"] },
-      { category: "4-Wheeler", brand: "Audi", model: "A3 / A4 / A5 / A6 / A8L", spec: "100Ah • 600109087 (DIN100)", codes: ["AAM-PR-600109087", "EXD-ML-DIN100"] },
-      { category: "4-Wheeler", brand: "Audi", model: "A7 3.0 (Diesel)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069", "EXD-ML-DIN74"] },
-      { category: "4-Wheeler", brand: "Audi", model: "Q3 (Petrol)", spec: "100Ah • 600109087 (DIN100)", codes: ["AAM-PR-600109087", "EXD-ML-DIN100"] },
-      { category: "4-Wheeler", brand: "Audi", model: "Q3 (Diesel Quattro)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069", "EXD-ML-DIN74"] },
-      { category: "4-Wheeler", brand: "Audi", model: "Q5 (Petrol / Diesel)", spec: "100Ah • 600109087 (DIN100)", codes: ["AAM-PR-600109087", "EXD-ML-DIN100"] },
-      { category: "4-Wheeler", brand: "Audi", model: "Q7 (Petrol / Diesel)", spec: "100Ah • 600109087 (DIN100)", codes: ["AAM-PR-600109087", "EXD-ML-DIN100"] },
-      { category: "4-Wheeler", brand: "Audi", model: "Q7 3.0 (Diesel)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069", "EXD-ML-DIN74"] },
+      { category: "4-Wheeler", brand: "BMW", model: "3 / 5 / 7 Series / X5 / X7", spec: "100Ah • 600109087 (DIN100)", codes: ["AAM-PR-600109087"] },
+      { category: "4-Wheeler", brand: "BMW", model: "X1 / X4", spec: "80Ah • 580112073", codes: ["AAM-FL-580112073"] },
+      { category: "4-Wheeler", brand: "BMW", model: "X3", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069"] },
+      { category: "4-Wheeler", brand: "Mercedes-Benz", model: "A-Class", spec: "80Ah • 580112073", codes: ["AAM-FL-580112073"] },
+      { category: "4-Wheeler", brand: "Mercedes-Benz", model: "C / E / S / GL / M / G-Class", spec: "100Ah • 600109087 (DIN100)", codes: ["AAM-PR-600109087"] },
+      { category: "4-Wheeler", brand: "Audi", model: "A3 / A4 / A5 / A6 / A8L / Q5 / Q7", spec: "100Ah • 600109087 (DIN100)", codes: ["AAM-PR-600109087"] },
+      { category: "4-Wheeler", brand: "Audi", model: "Q3 / Q7 / A7 (3.0 Diesel)", spec: "74Ah • 574102069", codes: ["AAM-PR-574102069"] },
 
-      // --- 2-WHEELERS (INDIVIDUAL MODELS) ---
-      { category: "2-Wheeler", brand: "Honda", model: "Activa (Upto 2012)", spec: "5Ah • APBTX50", codes: ["AAM-2W-APBTX50"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Activa 3G (ES)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Activa 4G (ES)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Activa 5G (ES)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Activa 6G (ES)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Activa i", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Activa 125 (Upto 2019)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Activa 125 (BS6)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Aviator (ES)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Honda", model: "CB Hornet 160", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Honda", model: "CB Unicorn 160", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Honda", model: "CB Unicorn (BS6)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Honda", model: "CB300R", spec: "6Ah • APBTZ7L", codes: ["AAM-2W-APBTZ7L", "EXD-XP-TZ7"] },
-      { category: "2-Wheeler", brand: "Honda", model: "CBR 150", spec: "6Ah • APBTZ7L", codes: ["AAM-2W-APBTZ7L", "EXD-XP-TZ7"] },
-      { category: "2-Wheeler", brand: "Honda", model: "CBR 250R", spec: "6Ah • APBTZ7L", codes: ["AAM-2W-APBTZ7L", "EXD-XP-TZ7"] },
-      { category: "2-Wheeler", brand: "Honda", model: "CD110 / Navi", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Cliq", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Dio (ES)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Dream Neo", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Dream Yuga (KS)", spec: "2.5Ah • APBTX25", codes: ["AAM-2W-APBTX25"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Grazia (ES)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Grazia Std (BS6)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Livo", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Shine (KS)", spec: "2.5Ah • APBTX25", codes: ["AAM-2W-APBTX25"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Shine (ES)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Shine SP", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Honda", model: "Unicorn (KS)", spec: "2.5Ah • APBTX25", codes: ["AAM-2W-APBTX25"] },
-      { category: "2-Wheeler", brand: "Honda", model: "X-Blade (BS6)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
+      // --- 2-WHEELERS ---
+      { category: "2-Wheeler", brand: "Honda", model: "Activa (Upto 2012)", spec: "5Ah • APBTX50", codes: ["ABR-PR-12APBTX50"] },
+      { category: "2-Wheeler", brand: "Honda", model: "Activa 3G (ES)", spec: "3-4Ah • APBTZ4L", codes: ["ABR-PR-APBTZ4L", "EX-XLTZ4"] },
+      { category: "2-Wheeler", brand: "Honda", model: "Activa 4G (ES)", spec: "3-4Ah • APBTZ4L", codes: ["ABR-PR-APBTZ4L", "EX-XLTZ4"] },
+      { category: "2-Wheeler", brand: "Honda", model: "Activa 5G (ES)", spec: "3-4Ah • APBTZ4L", codes: ["ABR-PR-APBTZ4L", "EX-XLTZ4"] },
+      { category: "2-Wheeler", brand: "Honda", model: "Activa 6G (ES)", spec: "3-4Ah • APBTZ4L", codes: ["ABR-PR-APBTZ4L", "EX-XLTZ4"] },
+      { category: "2-Wheeler", brand: "Honda", model: "Activa 125 (Upto 2019)", spec: "3-4Ah • APBTZ4L", codes: ["ABR-PR-APBTZ4L", "EX-XLTZ4"] },
+      { category: "2-Wheeler", brand: "Honda", model: "Activa 125 (BS6)", spec: "4-5Ah • APBTZ5L", codes: ["ABR-PR-APBTZ5L"] },
+      { category: "2-Wheeler", brand: "Honda", model: "Aviator / Dio / Grazia / Activa i (ES)", spec: "3-4Ah • APBTZ4L", codes: ["ABR-PR-APBTZ4L", "EX-XLTZ4"] },
+      { category: "2-Wheeler", brand: "Honda", model: "CB Hornet 160 / CB Unicorn BS6 / X-Blade", spec: "4-5Ah • APBTZ5L", codes: ["ABR-PR-APBTZ5L"] },
+      { category: "2-Wheeler", brand: "Honda", model: "CBR 150 / CBR 250R / CB300R", spec: "6-7Ah • APBTZ7L", codes: ["ABR-PR-APBTZ7L"] },
+      { category: "2-Wheeler", brand: "Honda", model: "Shine / Unicorn / Dream Yuga (KS)", spec: "2.5Ah • APBTX25", codes: ["ABR-PR-12APBTX25"] },
+      { category: "2-Wheeler", brand: "Honda", model: "Shine / Shine SP / Livo / CD110 (ES)", spec: "3-4Ah • APBTZ4L", codes: ["ABR-PR-APBTZ4L", "EX-XLTZ4"] },
 
-      { category: "2-Wheeler", brand: "Hero", model: "CBZ Xtreme (ES)", spec: "6Ah • APBTZ7L", codes: ["AAM-2W-APBTZ7L", "EXD-XP-TZ7"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Destini 125 (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Duet (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Glamour (ES - BS4)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Glamour (BS6)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Hero", model: "HF Deluxe (KS)", spec: "2.5Ah • APBTX25", codes: ["AAM-2W-APBTX25"] },
-      { category: "2-Wheeler", brand: "Hero", model: "HF Deluxe (ES)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Hunk (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Karizma ZMR (ES)", spec: "6Ah • APBTZ7L", codes: ["AAM-2W-APBTZ7L", "EXD-XP-TZ7"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Maestro (Old ES)", spec: "5Ah • APBTX50", codes: ["AAM-2W-APBTX50"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Maestro BS6", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Maestro Edge 125", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Passion (KS)", spec: "2.5Ah • APBTX25", codes: ["AAM-2W-APBTX25"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Passion Pro (ES)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Pleasure (Old ES)", spec: "5Ah • APBTX50", codes: ["AAM-2W-APBTX50"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Pleasure+ (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Splendor (KS)", spec: "2.5Ah • APBTX25", codes: ["AAM-2W-APBTX25"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Splendor+ / Splendor Pro / iSmart (ES)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Super Splendor (BS6)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Xpulse 200 (ES)", spec: "6Ah • APBTZ7L", codes: ["AAM-2W-APBTZ7L", "EXD-XP-TZ7"] },
-      { category: "2-Wheeler", brand: "Hero", model: "Xtreme / Xtreme Sports", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
+      { category: "2-Wheeler", brand: "Hero", model: "Destini 125 / Duet / Pleasure+ / Maestro BS6", spec: "4-5Ah • APBTZ5L", codes: ["ABR-PR-APBTZ5L"] },
+      { category: "2-Wheeler", brand: "Hero", model: "Glamour / Super Splendor (BS6)", spec: "4-5Ah • APBTZ5L", codes: ["ABR-PR-APBTZ5L"] },
+      { category: "2-Wheeler", brand: "Hero", model: "HF Deluxe / Passion / Splendor (KS)", spec: "2.5Ah • APBTX25", codes: ["ABR-PR-12APBTX25"] },
+      { category: "2-Wheeler", brand: "Hero", model: "Splendor+ / HF Deluxe / Passion Pro (ES)", spec: "3-4Ah • APBTZ4L", codes: ["ABR-PR-APBTZ4L", "EX-XLTZ4"] },
+      { category: "2-Wheeler", brand: "Hero", model: "Pleasure / Maestro (Old ES)", spec: "5Ah • APBTX50", codes: ["ABR-PR-12APBTX50"] },
+      { category: "2-Wheeler", brand: "Hero", model: "Xpulse 200 / Karizma ZMR / CBZ Xtreme (ES)", spec: "6-7Ah • APBTZ7L", codes: ["ABR-PR-APBTZ7L"] },
+      { category: "2-Wheeler", brand: "Hero", model: "Xtreme / Hunk (ES)", spec: "4-5Ah • APBTZ5L", codes: ["ABR-PR-APBTZ5L"] },
 
-      { category: "2-Wheeler", brand: "Bajaj", model: "Avenger 150 (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Avenger 160 Street (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Avenger 180 (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Avenger 200 (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Avenger 220 Cruise (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Boxer (KS)", spec: "2.5Ah • APBTX25", codes: ["AAM-2W-APBTX25"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "CT100 (KS)", spec: "2.5Ah • APBTX25", codes: ["AAM-2W-APBTX25"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "CT100 (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "CT110 (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "CT125 (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Discover (KS)", spec: "2.5Ah • APBTX25", codes: ["AAM-2W-APBTX25"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Discover 100 (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Discover 125 (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Discover 150 (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Dominar 250 (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Dominar 400 (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Platina (KS)", spec: "2.5Ah • APBTX25", codes: ["AAM-2W-APBTX25"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Platina 100 (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Platina 110 H-Gear (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Pulsar 125 (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Pulsar 135LS (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Pulsar 150 (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Pulsar NS160 (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Pulsar 180F Neon (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Pulsar 220F (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Pulsar NS200 (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "Pulsar RS200 (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "V12 (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Bajaj", model: "V15 (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
+      { category: "2-Wheeler", brand: "Bajaj", model: "Avenger 150 / 160 Street (ES)", spec: "4-5Ah • APBTZ5L", codes: ["ABR-PR-APBTZ5L"] },
+      { category: "2-Wheeler", brand: "Bajaj", model: "Avenger 180 / 200 / 220 Cruise (ES)", spec: "8-9Ah • APBTZ9R", codes: ["ABR-PR-APBTZ9R", "EX-XLTZ9"] },
+      { category: "2-Wheeler", brand: "Bajaj", model: "CT100 / Platina / Boxer / Discover (KS)", spec: "2.5Ah • APBTX25", codes: ["ABR-PR-12APBTX25"] },
+      { category: "2-Wheeler", brand: "Bajaj", model: "CT100 / CT110 / Platina / Discover (ES)", spec: "4-5Ah • APBTZ5L", codes: ["ABR-PR-APBTZ5L"] },
+      { category: "2-Wheeler", brand: "Bajaj", model: "Dominar 250 / Dominar 400 (ES)", spec: "8-9Ah • APBTZ9R", codes: ["ABR-PR-APBTZ9R", "EX-XLTZ9"] },
+      { category: "2-Wheeler", brand: "Bajaj", model: "Pulsar 125 / 135LS / 150 / NS160 (ES)", spec: "4-5Ah • APBTZ5L", codes: ["ABR-PR-APBTZ5L"] },
+      { category: "2-Wheeler", brand: "Bajaj", model: "Pulsar 180F / 220F / NS200 / RS200 (ES)", spec: "8-9Ah • APBTZ9R", codes: ["ABR-PR-APBTZ9R", "EX-XLTZ9"] },
 
-      { category: "2-Wheeler", brand: "KTM", model: "Duke 125 (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "KTM", model: "Duke 200 (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "KTM", model: "Duke 250 (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "KTM", model: "Duke 390 (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
+      { category: "2-Wheeler", brand: "KTM", model: "Duke 125 / 200 / 250 / 390 (ES)", spec: "8-9Ah • APBTZ9R", codes: ["ABR-PR-APBTZ9R", "EX-XLTZ9"] },
 
-      { category: "2-Wheeler", brand: "TVS", model: "Apache RTR 160 (BS4)", spec: "6Ah • APBTZ7L", codes: ["AAM-2W-APBTZ7L", "EXD-XP-TZ7"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Apache RTR 160 4V (BS4)", spec: "6Ah • APBTZ7L", codes: ["AAM-2W-APBTZ7L", "EXD-XP-TZ7"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Apache RTR 180 (BS4)", spec: "6Ah • APBTZ7L", codes: ["AAM-2W-APBTZ7L", "EXD-XP-TZ7"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Apache RTR 200 4V (BS4)", spec: "6Ah • APBTZ7L", codes: ["AAM-2W-APBTZ7L", "EXD-XP-TZ7"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Apache RTR 160 (BS6)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Apache RTR 160 4V (BS6)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Apache RTR 180 (BS6)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Apache RTR 200 4V (BS6)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Apache RR 310 (BS6)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Jupiter (BS4)", spec: "5Ah • APBTX50", codes: ["AAM-2W-APBTX50"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Jupiter (BS6)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Jupiter Classic (BS6)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "TVS", model: "NTORQ 125 (BS4)", spec: "5Ah • APBTX50", codes: ["AAM-2W-APBTX50"] },
-      { category: "2-Wheeler", brand: "TVS", model: "NTORQ 125 (BS6)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Radeon (BS4)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Radeon (BS6)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Scooty Pep+ (BS6)", spec: "5Ah • APBTX50", codes: ["AAM-2W-APBTX50"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Sport (BS6)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Star City (KS)", spec: "2.5Ah • APBTX25", codes: ["AAM-2W-APBTX25"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Star City+ (BS6)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Victor (KS)", spec: "2.5Ah • APBTX25", codes: ["AAM-2W-APBTX25"] },
-      { category: "2-Wheeler", brand: "TVS", model: "XL 100 i-Touch Start", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "TVS", model: "Zest 110 (BS4)", spec: "5Ah • APBTX50", codes: ["AAM-2W-APBTX50"] },
+      { category: "2-Wheeler", brand: "TVS", model: "Apache RTR 160 / 180 / 200 (BS4)", spec: "6-7Ah • APBTZ7L", codes: ["ABR-PR-APBTZ7L"] },
+      { category: "2-Wheeler", brand: "TVS", model: "Apache RTR 160 / 180 / 200 / RR 310 (BS6)", spec: "8-9Ah • APBTZ9R", codes: ["ABR-PR-APBTZ9R", "EX-XLTZ9"] },
+      { category: "2-Wheeler", brand: "TVS", model: "Jupiter / NTORQ 125 / Zest (BS4) / Scooty Pep+", spec: "5Ah • APBTX50", codes: ["ABR-PR-12APBTX50"] },
+      { category: "2-Wheeler", brand: "TVS", model: "Jupiter / NTORQ 125 / Radeon / Star City+ (BS6)", spec: "4-5Ah • APBTZ5L", codes: ["ABR-PR-APBTZ5L"] },
+      { category: "2-Wheeler", brand: "TVS", model: "Star City / Victor (KS)", spec: "2.5Ah • APBTX25", codes: ["ABR-PR-12APBTX25"] },
+      { category: "2-Wheeler", brand: "TVS", model: "XL 100 i-Touch Start / Radeon (BS4)", spec: "3-4Ah • APBTZ4L", codes: ["ABR-PR-APBTZ4L", "EX-XLTZ4"] },
 
-      { category: "2-Wheeler", brand: "Suzuki", model: "Access 125 (BS4)", spec: "5Ah • APBTX50", codes: ["AAM-2W-APBTX50"] },
-      { category: "2-Wheeler", brand: "Suzuki", model: "Access 125 (BS6)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Suzuki", model: "Burgman Street 125 (BS6)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Suzuki", model: "Gixxer 150 (BS6)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Suzuki", model: "Gixxer SF 150 (BS6)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Suzuki", model: "Gixxer 250 / SF 250 (BS6)", spec: "6Ah • APBTZ7L", codes: ["AAM-2W-APBTZ7L", "EXD-XP-TZ7"] },
-      { category: "2-Wheeler", brand: "Suzuki", model: "Intruder 150 (BS6)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Suzuki", model: "Let's (ES)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Suzuki", model: "Swish 125", spec: "5Ah • APBTX50", codes: ["AAM-2W-APBTX50"] },
+      { category: "2-Wheeler", brand: "Suzuki", model: "Access 125 (BS4) / Swish 125", spec: "5Ah • APBTX50", codes: ["ABR-PR-12APBTX50"] },
+      { category: "2-Wheeler", brand: "Suzuki", model: "Access 125 / Burgman / Gixxer 150 (BS6)", spec: "3-4Ah • APBTZ4L", codes: ["ABR-PR-APBTZ4L", "EX-XLTZ4"] },
+      { category: "2-Wheeler", brand: "Suzuki", model: "Gixxer 250 / SF 250 (BS6)", spec: "6-7Ah • APBTZ7L", codes: ["ABR-PR-APBTZ7L"] },
 
-      { category: "2-Wheeler", brand: "Yamaha", model: "Alpha", spec: "5Ah • APBTX50", codes: ["AAM-2W-APBTX50"] },
-      { category: "2-Wheeler", brand: "Yamaha", model: "Crux (KS)", spec: "2.5Ah • APBTX25", codes: ["AAM-2W-APBTX25"] },
-      { category: "2-Wheeler", brand: "Yamaha", model: "Fascino / Fascino 125 FI (BS6)", spec: "5Ah • APBTX50", codes: ["AAM-2W-APBTX50"] },
-      { category: "2-Wheeler", brand: "Yamaha", model: "FZ16 / FZS (ES - BS4)", spec: "5Ah • APBTX50", codes: ["AAM-2W-APBTX50"] },
-      { category: "2-Wheeler", brand: "Yamaha", model: "FZ V3 (BS6)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Yamaha", model: "FZS V3 (BS6)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Yamaha", model: "FZ 25 / FZS 25 (BS6)", spec: "6Ah • APBTZ7L", codes: ["AAM-2W-APBTZ7L", "EXD-XP-TZ7"] },
-      { category: "2-Wheeler", brand: "Yamaha", model: "MT-15 (BS6)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Yamaha", model: "RayZR / RayZR 125 FI (BS6)", spec: "5Ah • APBTX50", codes: ["AAM-2W-APBTX50"] },
-      { category: "2-Wheeler", brand: "Yamaha", model: "RX100 / RX135 (KS)", spec: "2.5Ah • APBTX25", codes: ["AAM-2W-APBTX25"] },
-      { category: "2-Wheeler", brand: "Yamaha", model: "YZF-R15 V3 (BS6)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Yamaha", model: "YZF-R3", spec: "7Ah • APBTX7R", codes: ["AAM-2W-APBTX7R"] },
+      { category: "2-Wheeler", brand: "Yamaha", model: "Crux / RX100 / RX135 (KS)", spec: "2.5Ah • APBTX25", codes: ["ABR-PR-12APBTX25"] },
+      { category: "2-Wheeler", brand: "Yamaha", model: "Fascino / RayZR / Alpha / FZ16 (Old)", spec: "5Ah • APBTX50", codes: ["ABR-PR-12APBTX50"] },
+      { category: "2-Wheeler", brand: "Yamaha", model: "FZ V3 / FZS V3 / MT-15 / YZF-R15 V3 (BS6)", spec: "4-5Ah • APBTZ5L", codes: ["ABR-PR-APBTZ5L"] },
+      { category: "2-Wheeler", brand: "Yamaha", model: "FZ 25 / FZS 25 (BS6)", spec: "6-7Ah • APBTZ7L", codes: ["ABR-PR-APBTZ7L"] },
+      { category: "2-Wheeler", brand: "Yamaha", model: "YZF-R3", spec: "7Ah • APBTX7R", codes: ["ABR-PR-12APBTX7R"] },
 
-      { category: "2-Wheeler", brand: "Royal Enfield", model: "Bullet 350 (KS)", spec: "5Ah • APBTX50", codes: ["AAM-2W-APBTX50"] },
-      { category: "2-Wheeler", brand: "Royal Enfield", model: "Bullet 350 (ES BS6)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Royal Enfield", model: "Bullet 500 (KS)", spec: "5Ah • APBTX50", codes: ["AAM-2W-APBTX50"] },
-      { category: "2-Wheeler", brand: "Royal Enfield", model: "Classic 350 (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Royal Enfield", model: "Electra 350 (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Royal Enfield", model: "Himalayan 410 (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Royal Enfield", model: "Thunderbird 350 (ES)", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
+      { category: "2-Wheeler", brand: "Royal Enfield", model: "Bullet 350 / 500 (KS)", spec: "5Ah • APBTX50", codes: ["ABR-PR-12APBTX50"] },
+      { category: "2-Wheeler", brand: "Royal Enfield", model: "Classic 350 / Bullet 350 ES / Himalayan 410", spec: "8-9Ah • APBTZ9R", codes: ["ABR-PR-APBTZ9R", "EX-XLTZ9"] },
+      { category: "2-Wheeler", brand: "Jawa", model: "Jawa / Forty Two / Perak", spec: "8-9Ah • APBTZ9R", codes: ["ABR-PR-APBTZ9R", "EX-XLTZ9"] },
+      { category: "2-Wheeler", brand: "Benelli", model: "Imperiale 400 / TNT 300 / TRK 502", spec: "8-9Ah • APBTZ9R", codes: ["ABR-PR-APBTZ9R", "EX-XLTZ9"] },
+      { category: "2-Wheeler", brand: "Piaggio", model: "Aprilia SR 125 (ES)", spec: "4-5Ah • APBTZ5L", codes: ["ABR-PR-APBTZ5L"] },
+      { category: "2-Wheeler", brand: "Piaggio", model: "Vespa (ES)", spec: "5Ah • APBTX50", codes: ["ABR-PR-12APBTX50"] },
 
-      { category: "2-Wheeler", brand: "Jawa", model: "Jawa", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Jawa", model: "Jawa Forty Two", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Jawa", model: "Jawa Perak", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-
-      { category: "2-Wheeler", brand: "Benelli", model: "Imperiale 400", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Benelli", model: "TNT 300 / 302R", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-      { category: "2-Wheeler", brand: "Benelli", model: "TRK 502", spec: "8Ah • APBTZ9R", codes: ["AAM-2W-APBTZ9R", "EXD-XP-TZ9"] },
-
-      { category: "2-Wheeler", brand: "Piaggio", model: "Aprilia SR 125 (KS)", spec: "3Ah • APBTZ4L", codes: ["AAM-2W-APBTZ4L", "EXD-XP-TZ4"] },
-      { category: "2-Wheeler", brand: "Piaggio", model: "Aprilia SR 125 (ES)", spec: "4Ah • APBTZ5L", codes: ["AAM-2W-APBTZ5L", "EXD-XP-TZ5"] },
-      { category: "2-Wheeler", brand: "Piaggio", model: "Vespa (ES)", spec: "5Ah • APBTX50", codes: ["AAM-2W-APBTX50"] },
-
-      // --- COMMERCIAL / 3-WHEELERS / TRACTORS (INDIVIDUAL MODELS) ---
-      { category: "Commercial", brand: "Bajaj (3-Wheeler)", model: "RE (2S / 4S / CNG / LPG / Diesel)", spec: "32Ah • FR300RMF", codes: ["AAM-FR-0FR300RMF"] },
-      { category: "Commercial", brand: "Bajaj (3-Wheeler)", model: "RE Compact", spec: "32Ah • FR300RMF", codes: ["AAM-FR-0FR300RMF"] },
-      { category: "Commercial", brand: "Bajaj (3-Wheeler)", model: "Maxima / Maxima C", spec: "32Ah • FR300RMF", codes: ["AAM-FR-0FR300RMF"] },
-      { category: "Commercial", brand: "Bajaj (3-Wheeler)", model: "Mega Max (Diesel)", spec: "60Ah • BL600R / FR650RMF", codes: ["AAM-BL-00BL600R"] },
-      { category: "Commercial", brand: "Piaggio (3-Wheeler)", model: "APE 501 (CNG)", spec: "35Ah • FR400RMF", codes: ["AAM-FR-0FR400RMF"] },
-      { category: "Commercial", brand: "Piaggio (3-Wheeler)", model: "APE City (CNG & LPG)", spec: "35Ah • FR400RMF", codes: ["AAM-FR-0FR400RMF"] },
-      { category: "Commercial", brand: "Piaggio (3-Wheeler)", model: "APE City Plus (CNG & LPG)", spec: "35Ah • FR400RMF", codes: ["AAM-FR-0FR400RMF"] },
-      { category: "Commercial", brand: "Piaggio (3-Wheeler)", model: "APE Xtra LDX (CNG)", spec: "35Ah • FR400RMF", codes: ["AAM-FR-0FR400RMF"] },
-      { category: "Commercial", brand: "Atul Auto (3-Wheeler)", model: "Atul Shakti Pick-up Van Standard (CNG)", spec: "32Ah • FR300RMF", codes: ["AAM-FR-0FR300RMF"] },
-      { category: "Commercial", brand: "Atul Auto (3-Wheeler)", model: "Atul Shakti Delivery Van / Passenger (CNG & LPG)", spec: "35Ah • FR400RMF", codes: ["AAM-FR-0FR400RMF"] },
-      { category: "Commercial", brand: "Atul Auto (3-Wheeler)", model: "Atul GEM Cargo (Diesel)", spec: "60Ah • BL600R / FR650RMF", codes: ["AAM-BL-00BL600R"] },
-      { category: "Commercial", brand: "Mahindra (3W & LCV)", model: "Alfa (3-Wheeler)", spec: "60Ah • BL600R / FR650RMF", codes: ["AAM-BL-00BL600R"] },
-      { category: "Commercial", brand: "Mahindra (3W & LCV)", model: "Champion (3-Wheeler)", spec: "60Ah • BL600R / FR650RMF", codes: ["AAM-BL-00BL600R"] },
-      { category: "Commercial", brand: "Mahindra (3W & LCV)", model: "Gio", spec: "60Ah • BL600R / FR650RMF", codes: ["AAM-BL-00BL600R"] },
-      { category: "Commercial", brand: "Mahindra (3W & LCV)", model: "Maxximo", spec: "60Ah • BL600R / FR650RMF", codes: ["AAM-BL-00BL600R"] },
-      { category: "Commercial", brand: "Mahindra (3W & LCV)", model: "Load King", spec: "65Ah • BL700R", codes: ["AAM-BL-00BL700R"] },
-      { category: "Commercial", brand: "TVS (3-Wheeler)", model: "TVS King Deluxe (Petrol & LPG)", spec: "32Ah • FR300RMF", codes: ["AAM-FR-0FR300RMF"] },
-      { category: "Commercial", brand: "TVS (3-Wheeler)", model: "TVS King Duramax (Petrol & LPG)", spec: "32Ah • FR300RMF", codes: ["AAM-FR-0FR300RMF"] },
-      { category: "Commercial", brand: "Tata (Commercial)", model: "Ace / Ace HT", spec: "35Ah • FR400LMF", codes: ["AAM-FR-0FR400LMF"] },
-      { category: "Commercial", brand: "Tata (Commercial)", model: "Magic", spec: "35Ah • FR400LMF", codes: ["AAM-FR-0FR400LMF"] },
-      { category: "Commercial", brand: "Tata (Commercial)", model: "Super Ace", spec: "65Ah • BL700R", codes: ["AAM-BL-00BL700R"] },
-      { category: "Commercial", brand: "Tata (Commercial)", model: "Ace Iris / Zip", spec: "65Ah • BL700R", codes: ["AAM-BL-00BL700R"] },
-      { category: "Commercial", brand: "Tata (Commercial)", model: "407 / SFC 407 / 410 / 207", spec: "75Ah • BL800R", codes: ["AAM-BL-00BL800R"] },
+      // --- COMMERCIAL / 3-WHEELERS / TRACTORS ---
+      { category: "Commercial", brand: "Bajaj (3-Wheeler)", model: "RE / RE Compact / Maxima (CNG / LPG / Petrol)", spec: "32Ah • BL30RMF / BL300RMF", codes: ["AAM-BL-BL0030RMF", "AAM-BL-BL0300RMF"] },
+      { category: "Commercial", brand: "Bajaj (3-Wheeler)", model: "Mega Max (Diesel)", spec: "60Ah • BL60RMF / BL600RMF", codes: ["AAM-BL-BL0060RMF", "AAM-BL-0BL600RMF"] },
+      { category: "Commercial", brand: "Piaggio (3-Wheeler)", model: "APE 501 / City / City Plus / Xtra (CNG & LPG)", spec: "35Ah • BL40RMF / BL400RMF", codes: ["AAM-BL-BL0040RMF", "AAM-BL-0BL400RMF"] },
+      { category: "Commercial", brand: "Atul Auto (3-Wheeler)", model: "Atul Shakti CNG / LPG / GEM Cargo", spec: "32Ah–60Ah • BLACK", codes: ["AAM-BL-BL0030RMF", "AAM-BL-BL0040RMF", "AAM-BL-BL0060RMF"] },
+      { category: "Commercial", brand: "TVS (3-Wheeler)", model: "TVS King Deluxe / Duramax", spec: "32Ah • BL30RMF", codes: ["AAM-BL-BL0030RMF"] },
+      { category: "Commercial", brand: "Mahindra (3W & LCV)", model: "Alfa / Champion / Gio / Maxximo", spec: "60Ah • BL60RMF", codes: ["AAM-BL-BL0060RMF"] },
+      { category: "Commercial", brand: "Mahindra (3W & LCV)", model: "Load King", spec: "65Ah • BL70RMF", codes: ["AAM-BL-BL0070RMF"] },
+      { category: "Commercial", brand: "Tata (Commercial)", model: "Ace / Ace HT / Magic", spec: "35Ah • BL40LMF", codes: ["AAM-BL-BL0040LMF"] },
+      { category: "Commercial", brand: "Tata (Commercial)", model: "Super Ace / Ace Iris / Zip", spec: "65Ah • BL70RMF", codes: ["AAM-BL-BL0070RMF"] },
+      { category: "Commercial", brand: "Tata (Commercial)", model: "407 / SFC 407 / 410 / 207", spec: "75Ah • BL80RMF", codes: ["AAM-BL-BL0080RMF"] },
       { category: "Commercial", brand: "Tata (Commercial)", model: "LPT 1613 / 2518 / 3118 / LPS 4018", spec: "100Ah–150Ah • HIWAY", codes: ["AAM-HW-NT700E41R", "AAM-HW-NT800F51R", "AAM-HW-NTX00D04R"] },
-      { category: "Commercial", brand: "Ashok Leyland", model: "Dost (Strong / Lite / Plus / CNG / Xpress)", spec: "60Ah • BL600R", codes: ["AAM-BL-00BL600R"] },
-      { category: "Commercial", brand: "Ashok Leyland", model: "Partner (4 Tyre / 6 Tyre)", spec: "80Ah • HC620D31R / BL800R", codes: ["AAM-HW-HC620D31R", "AAM-BL-00BL800R"] },
-      { category: "Commercial", brand: "Ashok Leyland", model: "Boss 913 Tipper", spec: "80Ah • HC620D31R", codes: ["AAM-HW-HC620D31R"] },
-      { category: "Commercial", brand: "Maruti Suzuki (LCV)", model: "Super Carry (Petrol / CNG / Diesel)", spec: "35Ah • FR400RMF", codes: ["AAM-FR-0FR400RMF"] },
-      { category: "Commercial", brand: "Tractors", model: "Eicher (25–48 HP)", spec: "75Ah • HARVEST TR500D31R / BL800R", codes: ["AAM-HV-TR500D31R", "AAM-BL-00BL800R"] },
-      { category: "Commercial", brand: "Tractors", model: "Escorts / Farmtrac / Powertrac (25–41 HP)", spec: "75Ah • HARVEST TR500D31R / BL800R", codes: ["AAM-HV-TR500D31R", "AAM-BL-00BL800R"] },
-      { category: "Commercial", brand: "Tractors", model: "Mahindra Yuvo (15–45 HP)", spec: "75Ah • HARVEST TR500D31R / BL800R", codes: ["AAM-HV-TR500D31R", "AAM-BL-00BL800R"] },
-      { category: "Commercial", brand: "Tractors", model: "Massey Ferguson (18–58 HP)", spec: "75Ah • HARVEST TR500D31R / BL800R", codes: ["AAM-HV-TR500D31R", "AAM-BL-00BL800R"] },
-      { category: "Commercial", brand: "Tractors", model: "New Holland 3030 / 3110 (35 HP)", spec: "75Ah • HARVEST TR500D31R / BL800R", codes: ["AAM-HV-TR500D31R", "AAM-BL-00BL800R"] },
-      { category: "Commercial", brand: "Tractors", model: "Sonalika (30–39 HP)", spec: "75Ah • HARVEST TR500D31R / BL800R", codes: ["AAM-HV-TR500D31R", "AAM-BL-00BL800R"] },
-      { category: "Commercial", brand: "Tractors", model: "Preet 3549 (35 HP)", spec: "75Ah • HARVEST TR500D31R / BL800R", codes: ["AAM-HV-TR500D31R", "AAM-BL-00BL800R"] },
+      { category: "Commercial", brand: "Ashok Leyland", model: "Dost (Strong / Lite / CNG / Xpress)", spec: "60Ah • BL60RMF", codes: ["AAM-BL-BL0060RMF"] },
+      { category: "Commercial", brand: "Ashok Leyland", model: "Partner / Boss 913", spec: "80Ah • HC620D31R / BL80RMF", codes: ["AAM-HW-HC620D31R", "AAM-BL-BL0080RMF"] },
+      { category: "Commercial", brand: "Maruti Suzuki (LCV)", model: "Super Carry (Petrol / CNG / Diesel)", spec: "35Ah • BL40RMF", codes: ["AAM-BL-BL0040RMF"] },
+      { category: "Commercial", brand: "Tractors", model: "Mahindra / Eicher / Sonalika / Massey / New Holland (30–50 HP)", spec: "75Ah • HARVEST TR500D31R", codes: ["AAM-HR-TR500D31R", "AAM-BL-BL0080RMF"] },
     ];
 
     // =========================================================================
@@ -2093,7 +1892,7 @@
     }
 
     // =========================================================================
-    // 8. LIVE GOOGLE SHEETS CMS SYNC (PRICES, SETTINGS & VEHICLE FITMENT)
+    // 8. LIVE GOOGLE SHEETS CMS SYNC (SINGLE SOURCE OF TRUTH + SMART MATCHING)
     // =========================================================================
     function postToGoogleSheet(type, payload) {
       if (!GOOGLE_SHEET_WEBHOOK_URL) return Promise.resolve({ ok: false });
@@ -2110,13 +1909,62 @@
       return String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     }
 
+    function inferCodeBrand(code) {
+      const c = String(code || "").toUpperCase().trim();
+      if (/^(EXD|EX)[-_]/i.test(c)) return "exide";
+      if (/^(AAM|ABR|AMS|AM)[-_]/i.test(c) || c.startsWith("AAMGO")) return "amaron";
+      if (/^SRV/i.test(c)) return "service";
+      return "";
+    }
+
+    function extractCorePartCode(code) {
+      let s = String(code || "").toUpperCase().trim();
+      // Strip standard brand/series prefixes
+      s = s.replace(/^(AAMGO--|AAM-[A-Z0-9]{2}-|ABR-[A-Z0-9]{2}-|AMS-[A-Z0-9]{2}-|AM-[A-Z0-9]{2}-|EXD-[A-Z0-9]{2}-|EX-)/i, "");
+      s = s.replace(/[^A-Z0-9]/g, "");
+      // Normalize leading zeros, 12V bike prefixes (12APBTX50 -> APBTX50), and Exide XL/ML prefixes
+      s = s.replace(/^0+/, "");
+      s = s.replace(/^12(?=APBT)/, "");
+      s = s.replace(/^(XL|ML)(?=[A-Z0-9]{3,})/, "");
+      return s;
+    }
+
+    const CODE_EQUIVALENTS = {
+      "FR300RMF": ["BL0030RMF", "BL30RMF", "BL0300RMF", "BL300RMF"],
+      "FR400RMF": ["BL0040RMF", "BL40RMF", "BL400RMF"],
+      "FR400LMF": ["BL0040LMF", "BL40LMF", "BL400LMF"],
+      "BL600R": ["BL0060RMF", "BL60RMF", "BL600RMF"],
+      "BL700R": ["BL0070RMF", "BL70RMF", "BL700RMF"],
+      "BL800R": ["BL0080RMF", "BL80RMF", "BL800RMF"],
+    };
+
+    function codeMatchesItem(targetCode, item) {
+      const targetNorm = normalizeCodeKey(targetCode);
+      const itemNorm = normalizeCodeKey(item.id);
+      if (!targetNorm || !itemNorm) return false;
+      if (targetNorm === itemNorm) return true;
+
+      // Enforce strict brand isolation when brand is known
+      const targetBrand = inferCodeBrand(targetCode);
+      const itemBrand = String(item.brand || "").toLowerCase();
+      if (targetBrand && targetBrand !== "service" && !itemBrand.includes(targetBrand)) {
+        return false;
+      }
+
+      const targetCore = extractCorePartCode(targetCode);
+      const itemCore = extractCorePartCode(item.id);
+      if (!targetCore || !itemCore) return false;
+      if (targetCore === itemCore) return true;
+
+      // Check commercial code aliases (e.g. old FR300RMF -> sheet BL0030RMF)
+      const aliases = CODE_EQUIVALENTS[targetCore];
+      if (aliases && aliases.includes(itemCore)) return true;
+
+      return false;
+    }
+
     function findCatalogueItemsByCode(code) {
-      const target = normalizeCodeKey(code);
-      if (!target) return [];
-      return CATALOGUE.filter((item) => {
-        const idNorm = normalizeCodeKey(item.id);
-        return idNorm === target || idNorm.endsWith(target) || target.endsWith(idNorm);
-      });
+      return CATALOGUE.filter((item) => codeMatchesItem(code, item));
     }
 
     async function loadLiveStoreDataFromSheet() {
@@ -2148,55 +1996,50 @@
           refreshStaticWhatsAppLinks();
         }
 
-        // 2. Smart Merge Live Catalogue (keeps built-in models, maps 3W/Commercial, deduplicates inverter servicing)
+        // 2. GOOGLE SHEET SINGLE SOURCE OF TRUTH:
+        // Replace built-in CATALOGUE completely with live Google Sheet rows (zero ghost MRPs)
         if (Array.isArray(data.catalogue) && data.catalogue.length > 0) {
+          const freshItems = [];
+          const seenNormIds = new Set();
+
           data.catalogue.forEach((row) => {
             if (!row.id || !row.model) return;
-            const normRowId = normalizeCodeKey(row.id);
+            const rawId = String(row.id).trim();
+            const normId = normalizeCodeKey(rawId);
 
-            // Prevent duplicate inverter servicing card if sheet uses old SRV-INV-CHECK ID
-            if (normRowId === "SRVINVCHECK" || normRowId === "SRVINVHEALTH") {
-              const idxSrv = CATALOGUE.findIndex((c) => c.id === "SRV-INV-HEALTH");
-              if (idxSrv >= 0) {
-                CATALOGUE[idxSrv].mrp = Number(row.mrp) || CATALOGUE[idxSrv].mrp;
-                if (row.warranty) CATALOGUE[idxSrv].warranty = row.warranty;
-                if (row.fits) CATALOGUE[idxSrv].fits = row.fits;
-              }
-              return;
-            }
+            // Prevent duplicate service rows if sheet has both SRV-JUMPSTART & SRV-JUMP-START or SRV-INV-CHECK
+            const canonicalKey = (normId === "SRVINVCHECK" || normId === "SRVINVHEALTH")
+              ? "SRVINVHEALTH"
+              : normId;
+            if (seenNormIds.has(canonicalKey)) return;
+            seenNormIds.add(canonicalKey);
 
             const rawCat = String(row.category || "4-Wheeler").trim();
             const isCommRow = /3-?wheel|commercial|tractor|lcv/i.test(rawCat);
             const normalizedCat = isCommRow ? "4-Wheeler" : rawCat;
+            const isSrv = Boolean(row.isService) || normalizedCat === "Services";
 
-            const existingIdx = CATALOGUE.findIndex((c) => normalizeCodeKey(c.id) === normRowId);
-            if (existingIdx >= 0) {
-              if (Number(row.mrp) > 0) CATALOGUE[existingIdx].mrp = Number(row.mrp);
-              if (row.rebate !== undefined && row.rebate !== null && row.rebate !== "" && Number.isFinite(Number(row.rebate))) {
-                CATALOGUE[existingIdx].rebate = Number(row.rebate);
-              }
-              if (row.warranty) CATALOGUE[existingIdx].warranty = row.warranty;
-              if (row.fits) CATALOGUE[existingIdx].fits = row.fits;
-              if (row.model) CATALOGUE[existingIdx].model = row.model;
-              if (isCommRow) CATALOGUE[existingIdx].isCommercial = true;
-            } else {
-              CATALOGUE.push({
-                id: row.id,
-                brand: row.brand || "Amaron",
-                series: row.series || "FLO",
-                category: normalizedCat,
-                isCommercial: isCommRow,
-                model: row.model,
-                ah: row.ah || "",
-                mrp: Number(row.mrp) || 0,
-                rebate: Number(row.rebate) || 0,
-                warranty: row.warranty || "",
-                fits: row.fits || "",
-                isService: Boolean(row.isService),
-                requiresVehicleNumber: row.requiresVehicleNumber !== false,
-              });
-            }
+            freshItems.push({
+              id: rawId,
+              brand: String(row.brand || "Amaron").trim(),
+              series: String(row.series || "FLO").trim(),
+              category: normalizedCat,
+              isCommercial: isCommRow,
+              model: String(row.model).trim(),
+              ah: String(row.ah || "").trim(),
+              mrp: Number(row.mrp) || 0,
+              rebate: Number(row.rebate) || 0,
+              warranty: String(row.warranty || "").trim(),
+              fits: String(row.fits || "").trim(),
+              isService: isSrv,
+              requiresVehicleNumber: row.requiresVehicleNumber !== false,
+            });
           });
+
+          if (freshItems.length > 0) {
+            CATALOGUE.length = 0;
+            freshItems.forEach((it) => CATALOGUE.push(it));
+          }
         }
 
         // 3. Live Vehicle Fitment Sync from Google Sheet
@@ -2288,7 +2131,6 @@
       },
     };
 
-    // Strip /index.html on live domains while keeping subpath hosting (e.g. GitHub Pages project URLs) intact
     function getCleanBasePath() {
       return window.location.pathname.replace(/index\.html?$/i, "") || "/";
     }
@@ -2319,7 +2161,6 @@
     }
 
     function handleNavLinkClick(ev, page) {
-      // Allow Ctrl/Cmd/Shift/middle-click to open links in a new tab naturally
       if (ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button === 1)) {
         return true;
       }
@@ -2604,7 +2445,6 @@
       renderSeriesChips();
       renderCatalogue();
 
-      // Keep the page title, header banner, nav highlight & URL hash synced when switching category tabs
       if (syncRoute && state.currentPage !== "home" && state.currentPage !== "policies") {
         const catToPage = {
           "4-Wheeler": "car",
@@ -2732,24 +2572,21 @@
         if (matched.length > 0) return matched;
       }
 
-      // Case 2: Text search across Vehicle Fitment Chart + Catalogue
+      // Case 2: Text search across Vehicle Fitment Chart + Catalogue (smart code matching)
       if (state.searchQuery) {
         const tokens = state.searchQuery.toLowerCase().split(/\s+/).filter(Boolean);
-        const vehicleMatchedCodes = new Set();
+        const vehicleMatchedCodes = [];
 
         VEHICLE_FITMENT_LIST.forEach((v) => {
           const hay = `${v.brand} ${v.model} ${v.spec} ${v.codes.join(" ")}`.toLowerCase();
           if (tokens.every((t) => hay.includes(t))) {
-            v.codes.forEach((c) => vehicleMatchedCodes.add(normalizeCodeKey(c)));
+            v.codes.forEach((c) => vehicleMatchedCodes.push(c));
           }
         });
 
         return CATALOGUE.filter((item) => {
           if (state.selectedBrand !== "All" && item.brand !== state.selectedBrand) return false;
-          const idNorm = normalizeCodeKey(item.id);
-          for (const vc of vehicleMatchedCodes) {
-            if (idNorm === vc || idNorm.endsWith(vc) || vc.endsWith(idNorm)) return true;
-          }
+          if (vehicleMatchedCodes.some((vc) => codeMatchesItem(vc, item))) return true;
           const itemHay = `${item.id} ${item.brand} ${item.series} ${item.model} ${item.ah} ${item.fits}`.toLowerCase();
           return tokens.every((t) => itemHay.includes(t));
         });
@@ -2809,7 +2646,6 @@
         const imgChain = getSeriesImageChain(item);
         const primaryImg = imgChain[0];
         const fallbackAttr = imgChain.slice(1).join(",");
-        const isBlackBg = primaryImg.includes("amaron-pro-bike");
         const brandBadgeCls = item.brand === "Exide"
           ? "bg-rose-50 text-rose-800 border-rose-200"
           : item.isService
@@ -2871,7 +2707,7 @@
         return `
           <article class="bg-white rounded-2xl border border-slate-200 hover:border-blue-300 p-4 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-3">
             <div class="space-y-2.5">
-              <div class="relative h-40 rounded-xl ${isBlackBg ? "bg-black" : "bg-white border border-slate-100"} flex items-center justify-center overflow-hidden p-2">
+              <div class="relative h-40 rounded-xl bg-white border border-slate-100 flex items-center justify-center overflow-hidden p-2">
                 <img src="${escapeHtml(primaryImg)}"
                      data-fallbacks="${escapeHtml(fallbackAttr)}"
                      data-fb-title="${escapeHtml(item.brand + " " + item.series)}"
@@ -2939,7 +2775,7 @@
       const dLon = toRad(lon2 - lon1);
       const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
       const straightKm = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      return Number((straightKm * 1.25).toFixed(1)); // Road-adjusted Kolkata km
+      return Number((straightKm * 1.25).toFixed(1));
     }
 
     function getDistanceSlabFee(km) {
@@ -3391,7 +3227,6 @@
       renderCatalogue();
       loadLiveStoreDataFromSheet();
 
-      // Normalize /index.html -> / and open the requested hash section cleanly
       const initialPage = resolvePageFromHash(window.location.hash);
       updateBrowserUrl(initialPage, "replace");
       if (initialPage !== "home") {
@@ -3400,7 +3235,6 @@
         document.title = PAGE_META.home.docTitle;
       }
 
-      // Sync UI when user presses Browser Back/Forward or manually changes the URL hash
       window.addEventListener("popstate", (ev) => {
         const target = (ev.state && ev.state.page) || resolvePageFromHash(window.location.hash);
         navigateTo(target, { updateHistory: false, scrollTop: false });
