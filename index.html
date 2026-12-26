@@ -7,9 +7,10 @@
   <meta name="description" content="Genuine Amaron & Exide Car, 2-Wheeler, Commercial & Home Inverter batteries with doorstep delivery in Kolkata (700001–700163). 60-min express delivery under 7 KM, GST bill, instant old battery exchange & ₹500 emergency car jump-start." />
   <link rel="canonical" href="https://aarsenterprise.in/" />
 
-  <!-- Custom AARS Enterprise Favicon -->
-  <link rel="icon" type="image/png" href="[https://aarsenterprise.in/favicon.png](https://aarsenterprise.in/favicon.png)" />
-  <link rel="apple-touch-icon" href="[https://aarsenterprise.in/favicon.png](https://aarsenterprise.in/favicon.png)" />
+  <!-- Custom AARS Enterprise Favicon (PNG for Google Search & Chrome Tab) -->
+  <link rel="icon" type="image/png" sizes="192x192" href="https://aarsenterprise.in/favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="https://aarsenterprise.in/favicon.png" />
+  <link rel="apple-touch-icon" href="https://aarsenterprise.in/favicon.png" />
 
   <!-- Open Graph / WhatsApp Preview -->
   <meta property="og:type" content="website" />
@@ -801,7 +802,7 @@
     </div>
   </div>
 
-  <!-- ==================== CUSTOMER "MY PROFILE" & ORDER HISTORY MODAL ==================== -->
+  <!-- ==================== CUSTOMER "MY PROFILE" & LIVE ORDER TRACKER MODAL ==================== -->
   <div id="profileModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3.5 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto max-h-[92vh] flex flex-col">
       <div class="bg-[#0F3D99] text-white px-5 py-4 flex items-center justify-between shrink-0">
@@ -847,10 +848,15 @@
           </div>
         </form>
 
-        <!-- Past Orders & Warranty History -->
+        <!-- Past Orders, Live Status & Digital Warranty History -->
         <div class="space-y-2">
-          <div class="font-black text-slate-900">🧾 My Orders &amp; Digital Warranty History</div>
-          <div id="profileOrdersList" class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-black text-slate-900">🧾 My Orders &amp; Digital Warranty History</div>
+            <button type="button" onclick="loadCustomerProfileOrders()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold cursor-pointer">
+              🔄 Refresh Status
+            </button>
+          </div>
+          <div id="profileOrdersList" class="space-y-2.5">
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-500">Loading your past orders...</div>
           </div>
         </div>
@@ -940,50 +946,84 @@
     </div>
   </div>
 
-  <!-- ==================== OWNER ADMIN MODAL ==================== -->
-  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3.5 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto max-h-[92vh] flex flex-col">
+  <!-- ==================== OWNER ADMIN MODAL (v3.1 LIVE ORDER FULFILLMENT MANAGER) ==================== -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto max-h-[92vh] flex flex-col">
       <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
         <div>
           <h3 class="text-base font-black">📊 AARS Admin Control Panel</h3>
-          <p class="text-[11px] text-slate-300">Google Sheets Sync, Individual Vehicle Fitment &amp; Excel CSV Exports</p>
+          <p class="text-[11px] text-slate-300">Live Order Dispatch, Fulfillment Tracking, Leads &amp; Google Sheets Sync</p>
         </div>
         <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-black cursor-pointer">×</button>
       </div>
-      <div class="p-5 overflow-y-auto space-y-4 text-xs">
-        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2.5">
-          <div class="font-black text-slate-900">1. Sync Live Catalogue &amp; Individual Vehicle Fitment to Google Sheet</div>
-          <p class="text-slate-600 leading-relaxed">
-            Populates your <strong>Live Catalogue</strong>, <strong>Vehicle Fitment</strong> (individual cars, 2-wheelers, 3-wheelers &amp; trucks from the Amaron Application Chart), and <strong>Store Settings</strong> tabs inside your AARS Enterprise Google Sheet.
-          </p>
-          <button id="syncSheetBtn" type="button" onclick="seedCatalogueToGoogleSheet()"
-                  class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-black transition cursor-pointer shadow-xs">
-            ☁️ Sync Prices, Fitment &amp; Settings to Google Sheet
-          </button>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="bg-slate-100 border-b border-slate-200 px-4 py-2 flex items-center justify-between gap-2 shrink-0 flex-wrap">
+        <div class="flex items-center gap-1.5 text-xs font-extrabold">
+          <button id="adminTabOrdersBtn" type="button" onclick="switchAdminTab('orders')" class="px-3 py-2 rounded-xl bg-slate-900 text-white cursor-pointer">📦 Live Orders</button>
+          <button id="adminTabLeadsBtn" type="button" onclick="switchAdminTab('leads')" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">👥 Leads &amp; CSV</button>
+          <button id="adminTabSyncBtn" type="button" onclick="switchAdminTab('sync')" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">☁️ Sheet Sync</button>
+        </div>
+        <button type="button" onclick="refreshAdminData()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-200 border border-slate-300 text-slate-800 text-[11px] font-extrabold cursor-pointer">
+          🔄 Refresh
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs">
+        <div id="adminStatsSummary" class="bg-blue-50 border border-blue-200 rounded-xl px-3.5 py-2.5 text-[11px] font-extrabold text-[#0F3D99]">
+          Loading live orders &amp; leads from Firestore...
         </div>
 
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="font-black text-slate-900">2. Customer Leads &amp; Orders (Firestore Excel Export)</div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="downloadAdminCsv('leads')" class="px-3 py-2 rounded-xl bg-[#009944] hover:bg-emerald-700 text-white font-extrabold cursor-pointer">
-                📥 Download Leads (Excel CSV)
-              </button>
-              <button type="button" onclick="downloadAdminCsv('orders')" class="px-3 py-2 rounded-xl bg-[#0F3D99] hover:bg-[#0B2A6F] text-white font-extrabold cursor-pointer">
-                📥 Download Orders (Excel CSV)
-              </button>
+        <!-- TAB 1: LIVE ORDERS & FULFILLMENT -->
+        <div id="adminTabOrdersPanel" class="space-y-3">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-[11px] font-extrabold">
+            <button type="button" data-filter="All" onclick="setAdminOrderFilter('All')" class="admin-ord-filter px-3 py-1.5 rounded-lg bg-slate-900 text-white cursor-pointer shrink-0">All</button>
+            <button type="button" data-filter="Confirmed" onclick="setAdminOrderFilter('Confirmed')" class="admin-ord-filter px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 cursor-pointer shrink-0">🟡 Pending / Confirmed</button>
+            <button type="button" data-filter="Technician Dispatched" onclick="setAdminOrderFilter('Technician Dispatched')" class="admin-ord-filter px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 cursor-pointer shrink-0">🚚 Dispatched</button>
+            <button type="button" data-filter="Completed" onclick="setAdminOrderFilter('Completed')" class="admin-ord-filter px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 cursor-pointer shrink-0">✅ Completed</button>
+            <button type="button" data-filter="Cancelled" onclick="setAdminOrderFilter('Cancelled')" class="admin-ord-filter px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 cursor-pointer shrink-0">❌ Cancelled</button>
+          </div>
+          <div id="adminOrdersList" class="space-y-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-slate-500 text-center">Loading orders...</div>
+          </div>
+        </div>
+
+        <!-- TAB 2: LEADS & CSV EXPORTS -->
+        <div id="adminTabLeadsPanel" class="hidden space-y-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-black text-slate-900">Excel CSV Exports (Firestore Backup)</div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="downloadAdminCsv('leads')" class="px-3 py-2 rounded-xl bg-[#009944] hover:bg-emerald-700 text-white font-extrabold cursor-pointer">
+                  📥 Download Leads CSV
+                </button>
+                <button type="button" onclick="downloadAdminCsv('orders')" class="px-3 py-2 rounded-xl bg-[#0F3D99] hover:bg-[#0B2A6F] text-white font-extrabold cursor-pointer">
+                  📥 Download Orders CSV
+                </button>
+              </div>
             </div>
+            <div id="adminRecentLeadsList" class="space-y-1.5 max-h-72 overflow-y-auto"></div>
           </div>
-          <div id="adminStatsSummary" class="text-[11px] font-bold text-slate-600">
-            Click Refresh or open Admin to load latest customer leads and orders.
+        </div>
+
+        <!-- TAB 3: GOOGLE SHEET SYNC -->
+        <div id="adminTabSyncPanel" class="hidden space-y-3">
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2.5">
+            <div class="font-black text-slate-900">Sync Live Catalogue &amp; Individual Vehicle Fitment to Google Sheet</div>
+            <p class="text-slate-600 leading-relaxed">
+              Populates missing rows in your <strong>Live Catalogue</strong>, <strong>Vehicle Fitment</strong>, and <strong>Store Settings</strong> tabs inside your AARS Enterprise Google Sheet without overwriting your custom edited MRPs.
+            </p>
+            <button id="syncSheetBtn" type="button" onclick="seedCatalogueToGoogleSheet()"
+                    class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-black transition cursor-pointer shadow-xs">
+              ☁️ Sync Prices, Fitment &amp; Settings to Google Sheet
+            </button>
           </div>
-          <div id="adminRecentLeadsList" class="space-y-1.5 max-h-52 overflow-y-auto"></div>
         </div>
       </div>
     </div>
   </div>
   <!-- END OF PART 1 — PASTE PART 2 DIRECTLY BELOW THIS LINE -->
-<!-- ==================== MAIN APPLICATION SCRIPT (v3.0.1) ==================== -->
+<!-- ==================== MAIN APPLICATION SCRIPT (v3.1) ==================== -->
   <script>
     // =========================================================================
     // 1. BUSINESS CONFIG, FIREBASE AUTH, LIVE SHEET ENDPOINT & CATEGORY RULES
@@ -1507,10 +1547,14 @@
       checkoutGps: null,
       checkoutDistanceKm: null,
       checkoutDistanceFee: 0,
+      adminTab: "orders",
+      adminOrderFilter: "All",
+      adminOrdersCache: [],
+      adminLeadsCache: [],
     };
 
     // =========================================================================
-    // 6. UTILITY FUNCTIONS (FORMATTING, ESCAPING, TOAST, WHATSAPP)
+    // 6. UTILITY FUNCTIONS (FORMATTING, ESCAPING, STATUS BADGES, TOAST, WHATSAPP)
     // =========================================================================
     function formatINR(num) {
       return "₹" + Math.round(Number(num) || 0).toLocaleString("en-IN");
@@ -1531,6 +1575,46 @@
 
     function buildWhatsAppLink(messageText) {
       return `https://api.whatsapp.com/send?phone=${getWhatsappPhone()}&text=${encodeURIComponent(messageText)}`;
+    }
+
+    function buildCustomerWhatsAppLink(customerPhone, messageText) {
+      const digits = String(customerPhone || "").replace(/\D/g, "");
+      const fullPhone = digits.length === 10 ? "91" + digits : digits;
+      return `https://api.whatsapp.com/send?phone=${fullPhone}&text=${encodeURIComponent(messageText)}`;
+    }
+
+    function getFulfillmentMeta(rawStatus) {
+      const s = String(rawStatus || "Confirmed").trim();
+      if (s === "Technician Dispatched") {
+        return {
+          key: "Technician Dispatched",
+          adminLabel: "🚚 Dispatched",
+          customerLabel: "🚚 Technician On The Way",
+          badgeCls: "bg-blue-100 text-blue-900 border-blue-200",
+        };
+      }
+      if (s === "Completed") {
+        return {
+          key: "Completed",
+          adminLabel: "✅ Completed",
+          customerLabel: "✅ Fulfilled & Completed",
+          badgeCls: "bg-emerald-100 text-emerald-900 border-emerald-200",
+        };
+      }
+      if (s === "Cancelled") {
+        return {
+          key: "Cancelled",
+          adminLabel: "❌ Cancelled",
+          customerLabel: "❌ Cancelled / Refunded",
+          badgeCls: "bg-rose-100 text-rose-900 border-rose-200",
+        };
+      }
+      return {
+        key: "Confirmed",
+        adminLabel: "🟡 Pending Dispatch",
+        customerLabel: "🟡 Confirmed — Preparing Dispatch",
+        badgeCls: "bg-amber-100 text-amber-950 border-amber-200",
+      };
     }
 
     let _toastTimer = null;
@@ -1555,7 +1639,7 @@
     }
 
     // =========================================================================
-    // 7. FIREBASE AUTHENTICATION & FIRESTORE CUSTOMER PROFILES
+    // 7. FIREBASE AUTHENTICATION & FIRESTORE CUSTOMER PROFILES + LIVE ORDERS
     // =========================================================================
     function initFirebaseServices() {
       try {
@@ -1796,6 +1880,65 @@
       }
     }
 
+    async function loadCustomerProfileOrders() {
+      const ordersContainer = document.getElementById("profileOrdersList");
+      if (!ordersContainer || !state.user) return;
+      ordersContainer.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-500">Checking live order &amp; warranty status...</div>`;
+
+      if (!firebaseDb || !state.user.uid) {
+        ordersContainer.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-500">Signed in on this device. Contact +91 70035 14908 anytime for GST invoice or warranty lookup.</div>`;
+        return;
+      }
+
+      try {
+        const snap = await firebaseDb.collection("orders").where("uid", "==", state.user.uid).limit(20).get();
+        if (snap.empty) {
+          ordersContainer.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-500">No online orders yet. Your future orders, dispatch status &amp; warranty records will appear here automatically!</div>`;
+          return;
+        }
+        const list = [];
+        snap.forEach((d) => list.push(d.data()));
+        list.sort((a, b) => String(b.createdAt || b.timestampText || "").localeCompare(String(a.createdAt || a.timestampText || "")));
+
+        ordersContainer.innerHTML = list.map((o) => {
+          const st = getFulfillmentMeta(o.fulfillmentStatus);
+          const balanceText = st.key === "Completed"
+            ? "Settled"
+            : `Bal: ${formatINR(o.balanceOnSpot || 0)}`;
+
+          return `
+            <div class="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-2 shadow-2xs">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="font-black text-slate-900 text-xs sm:text-sm">${escapeHtml(o.batteryModel || "Battery Order")}</div>
+                  <div class="text-[11px] text-slate-500">Order #${escapeHtml(o.orderId || "")} • ${escapeHtml(o.timestampText || "")}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="font-black text-[#0F3D99] text-sm">${formatINR(o.finalPayable || 0)}</div>
+                  <div class="text-[10px] font-bold text-slate-500">Adv: ${formatINR(o.advance || 0)} • ${balanceText}</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg border text-[11px] font-black ${st.badgeCls}">${escapeHtml(st.customerLabel)}</span>
+                <span class="text-[11px] font-bold text-emerald-700">${escapeHtml(o.utr || "Confirmed")}</span>
+              </div>
+
+              ${o.fulfillmentNote ? `
+                <div class="bg-emerald-50/90 border border-emerald-200 rounded-xl px-3 py-2 text-[11px] text-emerald-950">
+                  <div class="font-black">🛡️ AARS Service / Warranty Note:</div>
+                  <div class="font-semibold mt-0.5">${escapeHtml(o.fulfillmentNote)}</div>
+                  ${o.statusUpdatedText ? `<div class="text-[10px] text-emerald-700 mt-0.5">Updated: ${escapeHtml(o.statusUpdatedText)}</div>` : ""}
+                </div>
+              ` : (o.statusUpdatedText ? `<div class="text-[10px] text-slate-400">Status updated: ${escapeHtml(o.statusUpdatedText)}</div>` : "")}
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        ordersContainer.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-500">Signed in on this device. Contact +91 70035 14908 anytime for duplicate GST invoice or warranty lookup.</div>`;
+      }
+    }
+
     async function openProfileModal() {
       if (!state.user) {
         openAuthModal();
@@ -1808,37 +1951,7 @@
       document.getElementById("profPincode").value = state.user.pincode || "";
       document.getElementById("profAddress").value = state.user.address || "";
       document.getElementById("profileModal").classList.remove("hidden");
-
-      const ordersContainer = document.getElementById("profileOrdersList");
-      ordersContainer.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-500">Checking your past orders...</div>`;
-
-      if (firebaseDb && state.user.uid) {
-        try {
-          const snap = await firebaseDb.collection("orders").where("uid", "==", state.user.uid).limit(15).get();
-          if (snap.empty) {
-            ordersContainer.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-500">No online orders yet. Your future orders &amp; warranty records will appear here automatically!</div>`;
-          } else {
-            const list = [];
-            snap.forEach((d) => list.push(d.data()));
-            list.sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
-            ordersContainer.innerHTML = list.map((o) => `
-              <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
-                <div>
-                  <div class="font-black text-slate-900">${escapeHtml(o.batteryModel || "Battery Order")}</div>
-                  <div class="text-[11px] text-slate-500">Order #${escapeHtml(o.orderId || "")} • ${escapeHtml(o.timestampText || "")}</div>
-                  <div class="text-[11px] font-semibold text-emerald-700">${escapeHtml(o.utr || "Confirmed")}</div>
-                </div>
-                <div class="text-right shrink-0">
-                  <div class="font-black text-[#0F3D99]">${formatINR(o.finalPayable || 0)}</div>
-                  <div class="text-[10px] text-slate-500">Adv: ${formatINR(o.advance || 0)}</div>
-                </div>
-              </div>
-            `).join("");
-          }
-        } catch (err) {
-          ordersContainer.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-500">Signed in on this device. Contact +91 70035 14908 anytime for duplicate GST invoice or warranty lookup.</div>`;
-        }
-      }
+      await loadCustomerProfileOrders();
     }
 
     function closeProfileModal() {
@@ -1919,10 +2032,8 @@
 
     function extractCorePartCode(code) {
       let s = String(code || "").toUpperCase().trim();
-      // Strip standard brand/series prefixes
       s = s.replace(/^(AAMGO--|AAM-[A-Z0-9]{2}-|ABR-[A-Z0-9]{2}-|AMS-[A-Z0-9]{2}-|AM-[A-Z0-9]{2}-|EXD-[A-Z0-9]{2}-|EX-)/i, "");
       s = s.replace(/[^A-Z0-9]/g, "");
-      // Normalize leading zeros, 12V bike prefixes (12APBTX50 -> APBTX50), and Exide XL/ML prefixes
       s = s.replace(/^0+/, "");
       s = s.replace(/^12(?=APBT)/, "");
       s = s.replace(/^(XL|ML)(?=[A-Z0-9]{3,})/, "");
@@ -1944,7 +2055,6 @@
       if (!targetNorm || !itemNorm) return false;
       if (targetNorm === itemNorm) return true;
 
-      // Enforce strict brand isolation when brand is known
       const targetBrand = inferCodeBrand(targetCode);
       const itemBrand = String(item.brand || "").toLowerCase();
       if (targetBrand && targetBrand !== "service" && !itemBrand.includes(targetBrand)) {
@@ -1956,7 +2066,6 @@
       if (!targetCore || !itemCore) return false;
       if (targetCore === itemCore) return true;
 
-      // Check commercial code aliases (e.g. old FR300RMF -> sheet BL0030RMF)
       const aliases = CODE_EQUIVALENTS[targetCore];
       if (aliases && aliases.includes(itemCore)) return true;
 
@@ -1997,7 +2106,6 @@
         }
 
         // 2. GOOGLE SHEET SINGLE SOURCE OF TRUTH:
-        // Replace built-in CATALOGUE completely with live Google Sheet rows (zero ghost MRPs)
         if (Array.isArray(data.catalogue) && data.catalogue.length > 0) {
           const freshItems = [];
           const seenNormIds = new Set();
@@ -2007,7 +2115,6 @@
             const rawId = String(row.id).trim();
             const normId = normalizeCodeKey(rawId);
 
-            // Prevent duplicate service rows if sheet has both SRV-JUMPSTART & SRV-JUMP-START or SRV-INV-CHECK
             const canonicalKey = (normId === "SRVINVCHECK" || normId === "SRVINVHEALTH")
               ? "SRVINVHEALTH"
               : normId;
@@ -2557,7 +2664,6 @@
     }
 
     function getFilteredCatalogue() {
-      // Case 1: Specific vehicle selected from the Individual Vehicle Finder
       if (Array.isArray(state.finderMatchedCodes) && state.finderMatchedCodes.length > 0) {
         const matched = [];
         const seenIds = new Set();
@@ -2572,7 +2678,6 @@
         if (matched.length > 0) return matched;
       }
 
-      // Case 2: Text search across Vehicle Fitment Chart + Catalogue (smart code matching)
       if (state.searchQuery) {
         const tokens = state.searchQuery.toLowerCase().split(/\s+/).filter(Boolean);
         const vehicleMatchedCodes = [];
@@ -2592,7 +2697,6 @@
         });
       }
 
-      // Case 3: Standard Category / Brand / Series Browse
       return CATALOGUE.filter((item) => {
         if (item.category !== state.selectedCategory) return false;
         if (state.commercialOnly && !isCommercialSeries(item)) return false;
@@ -2973,6 +3077,8 @@
         address,
         gpsText,
         gpsLink,
+        fulfillmentStatus: "Confirmed",
+        fulfillmentNote: "",
       };
     }
 
@@ -3084,42 +3190,261 @@
     }
 
     // =========================================================================
-    // 14. ADMIN DASHBOARD (GOOGLE SHEET SEEDING & EXCEL CSV DOWNLOADS)
+    // 14. ADMIN DASHBOARD (v3.1 LIVE ORDER FULFILLMENT + LEADS + SHEET SYNC)
     // =========================================================================
+    function switchAdminTab(tab) {
+      state.adminTab = tab;
+      const map = {
+        orders: ["adminTabOrdersBtn", "adminTabOrdersPanel"],
+        leads: ["adminTabLeadsBtn", "adminTabLeadsPanel"],
+        sync: ["adminTabSyncBtn", "adminTabSyncPanel"],
+      };
+      Object.entries(map).forEach(([k, [btnId, panelId]]) => {
+        const btn = document.getElementById(btnId);
+        const panel = document.getElementById(panelId);
+        if (btn) {
+          btn.className = k === tab
+            ? "px-3 py-2 rounded-xl bg-slate-900 text-white cursor-pointer"
+            : "px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer";
+        }
+        if (panel) {
+          if (k === tab) panel.classList.remove("hidden");
+          else panel.classList.add("hidden");
+        }
+      });
+    }
+
+    function setAdminOrderFilter(filterVal) {
+      state.adminOrderFilter = filterVal;
+      document.querySelectorAll(".admin-ord-filter").forEach((btn) => {
+        const active = btn.dataset.filter === filterVal;
+        btn.className = active
+          ? "admin-ord-filter px-3 py-1.5 rounded-lg bg-slate-900 text-white cursor-pointer shrink-0"
+          : "admin-ord-filter px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer shrink-0";
+      });
+      renderAdminOrders();
+    }
+
+    function updateAdminStatsBanner() {
+      const statsEl = document.getElementById("adminStatsSummary");
+      if (!statsEl) return;
+      const orders = state.adminOrdersCache;
+      const leads = state.adminLeadsCache;
+      const pendingCount = orders.filter((o) => {
+        const k = getFulfillmentMeta(o.fulfillmentStatus).key;
+        return k === "Confirmed" || k === "Technician Dispatched";
+      }).length;
+      const completedCount = orders.filter((o) => getFulfillmentMeta(o.fulfillmentStatus).key === "Completed").length;
+      statsEl.textContent = `📦 ${orders.length} Orders (${pendingCount} Active • ${completedCount} Completed) • 👥 ${leads.length} Registered Members`;
+    }
+
+    function renderAdminOrders() {
+      const container = document.getElementById("adminOrdersList");
+      if (!container) return;
+
+      const filtered = state.adminOrdersCache.filter((o) => {
+        if (state.adminOrderFilter === "All") return true;
+        return getFulfillmentMeta(o.fulfillmentStatus).key === state.adminOrderFilter;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-xl p-5 text-center text-slate-500 font-semibold">No orders in "${escapeHtml(state.adminOrderFilter)}" status.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((o) => {
+        const docId = o._docId || o.orderId || "";
+        const domKey = docId.replace(/[^a-zA-Z0-9_-]/g, "");
+        const st = getFulfillmentMeta(o.fulfillmentStatus);
+        const statuses = ["Confirmed", "Technician Dispatched", "Completed", "Cancelled"];
+
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm font-black text-slate-900">#${escapeHtml(o.orderId || docId)}</span>
+                  <span class="px-2 py-0.5 rounded-md border text-[10px] font-black ${st.badgeCls}">${escapeHtml(st.adminLabel)}</span>
+                </div>
+                <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(o.timestampText || "")} • ${escapeHtml(o.slot || "Express")}</div>
+              </div>
+              <div class="text-right">
+                <div class="text-sm font-black text-[#0F3D99]">Bill: ${formatINR(o.finalPayable || 0)}</div>
+                <div class="text-[11px] font-extrabold text-emerald-700">Adv: ${formatINR(o.advance || 0)} • Collect: ${formatINR(o.balanceOnSpot || 0)}</div>
+              </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1 text-[11px] text-slate-700">
+              <div class="font-black text-slate-900 text-xs">${escapeHtml(o.batteryModel || "")} <span class="font-mono font-semibold text-slate-400">(${escapeHtml(o.batteryId || "")})</span></div>
+              <div><strong>Customer:</strong> ${escapeHtml(o.customerName || "")} • <a href="tel:${escapeHtml(o.phone || "")}" class="text-[#0F3D99] font-extrabold underline">${escapeHtml(o.phone || "")}</a></div>
+              <div><strong>Vehicle:</strong> ${escapeHtml(o.vehicle || "")} ${o.vehicleNumber ? `<span class="font-mono font-bold bg-slate-100 px-1.5 py-0.5 rounded">${escapeHtml(o.vehicleNumber)}</span>` : ""} • <strong>Exchange:</strong> ${o.exchangeOld ? "Yes (-" + formatINR(o.rebateAmt || 0) + ")" : "No"}</div>
+              <div><strong>Address:</strong> ${escapeHtml(o.address || "")} (PIN: ${escapeHtml(o.pincode || "")})</div>
+              <div class="text-emerald-800 font-bold"><strong>Payment:</strong> ${escapeHtml(o.utr || "Pending")}</div>
+            </div>
+
+            <!-- 1-Tap Dispatch & Customer Actions -->
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
+              <a href="tel:${escapeHtml(o.phone || "")}" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800">📞 Call Customer</a>
+              ${o.gpsLink ? `<a href="${escapeHtml(o.gpsLink)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#0F3D99]">📍 Open GPS Map</a>` : ""}
+              <button type="button" data-doc-id="${escapeHtml(docId)}" onclick="sendCustomerOrderWhatsApp(this.dataset.docId)" class="px-2.5 py-1.5 rounded-lg bg-[#009944] hover:bg-emerald-700 text-white cursor-pointer">💬 WhatsApp Customer Update</button>
+            </div>
+
+            <!-- Live Fulfillment Status & Warranty Note Editor -->
+            <div class="pt-2 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+              <select id="admSt_${domKey}" class="sm:col-span-4 px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-[11px] font-extrabold text-slate-900 outline-none focus:border-[#0F3D99]">
+                ${statuses.map((s) => `<option value="${escapeHtml(s)}" ${st.key === s ? "selected" : ""}>${escapeHtml(s)}</option>`).join("")}
+              </select>
+              <input id="admNote_${domKey}" type="text" value="${escapeHtml(o.fulfillmentNote || "")}"
+                     placeholder="Warranty serial / technician note (visible to customer)..."
+                     class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-300 bg-white text-[11px] font-semibold outline-none focus:border-[#0F3D99]" />
+              <button type="button" data-doc-id="${escapeHtml(docId)}" data-dom-key="${domKey}"
+                      onclick="updateAdminOrderStatus(this.dataset.docId, this.dataset.domKey, this)"
+                      class="sm:col-span-3 px-3 py-2 rounded-xl bg-[#0F3D99] hover:bg-[#0B2A6F] text-white text-[11px] font-black cursor-pointer shadow-2xs">
+                💾 Save Status
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAdminLeads() {
+      const listEl = document.getElementById("adminRecentLeadsList");
+      if (!listEl) return;
+      listEl.innerHTML = state.adminLeadsCache.slice(0, 30).map((l) => `
+        <div class="bg-white border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-slate-900">${escapeHtml(l.name || "Member")} • <a href="tel:${escapeHtml(l.phone || "")}" class="text-[#0F3D99] underline">${escapeHtml(l.phone || "")}</a></div>
+            <div class="text-[10px] text-slate-500">${escapeHtml(l.email || "")} ${l.vehicle ? "• " + escapeHtml(l.vehicle) : ""}</div>
+          </div>
+          <span class="text-[10px] font-bold text-slate-500 shrink-0">${escapeHtml(l.pincode || "")}</span>
+        </div>
+      `).join("") || `<div class="text-slate-500">No leads yet.</div>`;
+    }
+
+    async function refreshAdminData() {
+      const statsEl = document.getElementById("adminStatsSummary");
+      const ordersEl = document.getElementById("adminOrdersList");
+      if (!firebaseDb) {
+        if (statsEl) statsEl.textContent = "Google Sheet Sync is active. Firestore connection unavailable.";
+        return;
+      }
+
+      if (statsEl) statsEl.textContent = "⏳ Loading latest live orders & leads from Firestore...";
+      try {
+        const [leadsSnap, ordersSnap] = await Promise.all([
+          firebaseDb.collection("users").limit(100).get(),
+          firebaseDb.collection("orders").limit(100).get(),
+        ]);
+
+        const leads = [];
+        leadsSnap.forEach((d) => leads.push({ _docId: d.id, ...d.data() }));
+        leads.sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
+
+        const orders = [];
+        ordersSnap.forEach((d) => orders.push({ _docId: d.id, ...d.data() }));
+        orders.sort((a, b) => String(b.createdAt || b.timestampText || "").localeCompare(String(a.createdAt || a.timestampText || "")));
+
+        state.adminLeadsCache = leads;
+        state.adminOrdersCache = orders;
+        updateAdminStatsBanner();
+        renderAdminOrders();
+        renderAdminLeads();
+      } catch (err) {
+        console.warn("Admin Firestore load error:", err);
+        if (statsEl) statsEl.textContent = "⚠️ Could not read Firestore orders. Check Firestore rules for rahuls421@gmail.com.";
+        if (ordersEl) ordersEl.innerHTML = `<div class="bg-rose-50 border border-rose-200 rounded-xl p-4 text-rose-900 font-semibold">Firestore read error: ${escapeHtml(err.message || "Permission denied")}</div>`;
+      }
+    }
+
+    async function updateAdminOrderStatus(docId, domKey, btnEl) {
+      if (!firebaseDb || !docId) return;
+      const stEl = document.getElementById(`admSt_${domKey}`);
+      const noteEl = document.getElementById(`admNote_${domKey}`);
+      const newStatus = stEl ? stEl.value : "Confirmed";
+      const newNote = noteEl ? noteEl.value.trim() : "";
+
+      const origText = btnEl ? btnEl.textContent : "";
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = "⏳ Saving...";
+      }
+
+      const nowIso = new Date().toISOString();
+      const nowText = new Date().toLocaleString("en-IN");
+      const updatePayload = {
+        fulfillmentStatus: newStatus,
+        fulfillmentNote: newNote,
+        statusUpdatedAt: nowIso,
+        statusUpdatedText: nowText,
+      };
+      if (newStatus === "Completed") {
+        updatePayload.fulfilledAt = nowIso;
+      }
+
+      try {
+        await firebaseDb.collection("orders").doc(docId).set(updatePayload, { merge: true });
+        const cached = state.adminOrdersCache.find((o) => (o._docId || o.orderId) === docId);
+        if (cached) Object.assign(cached, updatePayload);
+        updateAdminStatsBanner();
+        renderAdminOrders();
+        showToast(`✅ Order #${docId} updated to "${newStatus}" — customer sees it live!`);
+      } catch (err) {
+        console.error("Status update error:", err);
+        showToast("⚠️ Failed to update order: " + (err.message || "Check Firestore rules"));
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = origText;
+        }
+      }
+    }
+
+    function sendCustomerOrderWhatsApp(docId) {
+      const o = state.adminOrdersCache.find((x) => (x._docId || x.orderId) === docId);
+      if (!o || !o.phone) {
+        showToast("Customer phone number not found on this order.");
+        return;
+      }
+      const domKey = docId.replace(/[^a-zA-Z0-9_-]/g, "");
+      const stEl = document.getElementById(`admSt_${domKey}`);
+      const noteEl = document.getElementById(`admNote_${domKey}`);
+      const currentStatus = (stEl && stEl.value) || o.fulfillmentStatus || "Confirmed";
+      const currentNote = (noteEl && noteEl.value.trim()) || o.fulfillmentNote || "";
+
+      const statusLine = currentStatus === "Technician Dispatched"
+        ? "🚚 *Our AARS Enterprise technician has been dispatched* and is on the way to your Kolkata location!"
+        : currentStatus === "Completed"
+          ? "✅ *Your order has been Fulfilled & Completed!* Thank you for choosing AARS Enterprise Kolkata."
+          : currentStatus === "Cancelled"
+            ? "❌ Your order status has been updated to *Cancelled / Refunded*."
+            : "🟡 Your order is *Confirmed* and being prepared for dispatch.";
+
+      const msg = [
+        `Hello *${o.customerName || "Customer"}*,`,
+        statusLine,
+        ``,
+        `Order ID: *#${o.orderId || docId}*`,
+        `Item: *${o.batteryModel || ""}*`,
+        currentStatus === "Completed"
+          ? `Total Bill: *${formatINR(o.finalPayable || 0)}* (Settled)`
+          : `Advance Paid: *${formatINR(o.advance || 0)}* | Balance on Spot: *${formatINR(o.balanceOnSpot || 0)}*`,
+        currentNote ? `Warranty / Service Note: *${currentNote}*` : "",
+        ``,
+        `You can view your live order & digital warranty anytime at https://aarsenterprise.in/`,
+        `— *AARS Enterprise* (153A APC Road, Kolkata • 7003514908)`,
+      ].filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== "")).join("\n");
+
+      window.open(buildCustomerWhatsAppLink(o.phone, msg), "_blank", "noopener,noreferrer");
+    }
+
     async function openAdminModal() {
       if (!isOwnerAdmin()) {
         showToast("Admin access is restricted to AARS Enterprise owner.");
         return;
       }
       document.getElementById("adminModal").classList.remove("hidden");
-      const statsEl = document.getElementById("adminStatsSummary");
-      const listEl = document.getElementById("adminRecentLeadsList");
-
-      if (!firebaseDb) {
-        statsEl.textContent = "Google Sheet Sync is active. Firestore local stats unavailable.";
-        return;
-      }
-
-      try {
-        const [leadsSnap, ordersSnap] = await Promise.all([
-          firebaseDb.collection("users").limit(50).get(),
-          firebaseDb.collection("orders").limit(50).get(),
-        ]);
-        statsEl.textContent = `Firestore Records: ${leadsSnap.size} Registered Members • ${ordersSnap.size} Online Orders`;
-        const leads = [];
-        leadsSnap.forEach((d) => leads.push(d.data()));
-        listEl.innerHTML = leads.slice(0, 10).map((l) => `
-          <div class="bg-white border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-            <div>
-              <div class="font-bold text-slate-900">${escapeHtml(l.name || "Member")} • ${escapeHtml(l.phone || "")}</div>
-              <div class="text-[10px] text-slate-500">${escapeHtml(l.email || "")} ${l.vehicle ? "• " + escapeHtml(l.vehicle) : ""}</div>
-            </div>
-            <span class="text-[10px] font-bold text-slate-500">${escapeHtml(l.pincode || "")}</span>
-          </div>
-        `).join("") || `<div class="text-slate-500">No leads yet.</div>`;
-      } catch (err) {
-        statsEl.textContent = "Ready to sync with Google Sheets.";
-      }
+      switchAdminTab(state.adminTab || "orders");
+      await refreshAdminData();
     }
 
     function closeAdminModal() {
